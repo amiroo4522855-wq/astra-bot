@@ -181,7 +181,7 @@ class AstraBot:
             pass
         if self.platform == "telegram" and config.APP_URL:
             try:
-                self.client.set_menu_button(config.APP_URL, config.MINIAPP_TEXT)
+                self.client.set_menu_button(config.CHAT_URL, config.MINIAPP_TEXT)
                 print("✨ دکمه‌ی مینی‌اپ به منوی تلگرام اضافه شد")
             except Exception as exc:                        # دکمه اختیاری است
                 self.db.log("ERROR", "setChatMenuButton", str(exc))

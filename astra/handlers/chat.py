@@ -31,8 +31,8 @@ def _new_code(length: int = 8) -> str:
 
 
 def _app_url(code: str = "") -> str:
-    """آدرسِ مینی‌اپ؛ اگر کد بدهیم، گفتگو خودکار باز می‌شود."""
-    base = (config.APP_URL or "").rstrip("/") + "/"
+    """آدرسِ اپِ مستقلِ پیام‌رسان؛ با کد، گفتگو خودکار باز می‌شود."""
+    base = config.CHAT_URL or ((config.APP_URL or "").rstrip("/") + "/chat.html")
     return f"{base}?mx={code}" if code else base
 
 

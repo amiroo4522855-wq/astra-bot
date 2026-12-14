@@ -1,10 +1,8 @@
-"""تست‌های پیام‌رسانِ آسترا (سمتِ ربات).
+"""تست‌های پیام‌رسان آسترا.
 
-این تست‌ها مطمئن می‌شوند که:
-  • مسیرهای پیام‌رسان در ربات ثبت شده‌اند (بن‌بست ندارد)
-  • کدِ گفتگو امن و کوتاه ساخته می‌شود
-  • لینکِ دعوت درست ساخته می‌شود (‎startapp=mx_<code>‎)
-  • مینی‌اپ پیام‌رسان را واقعاً در خود دارد و ترنسپورتش سالم است
+دو بخش دارد:
+  • سمتِ ربات (مسیرها، ساختِ کد، لینکِ دعوت، دکمه‌های منو)
+  • اپِ مستقلِ پیام‌رسان (docs/chat.html) — کامل و بدونِ وابستگی به جعبه‌ابزار
 """
 from __future__ import annotations
 
@@ -13,8 +11,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-SCRIPT = re.findall(r"<script>(.*?)</script>", HTML, re.S)[0]
+CHAT_HTML = (ROOT / "docs" / "chat.html").read_text(encoding="utf-8")
+CHAT_JS = re.findall(r"<script>(.*?)</script>", CHAT_HTML, re.S)[-1]
+TOOLS_HTML = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
 
 from astra import config  # noqa: E402
 from astra.core.router import CALLBACK_ROUTES  # noqa: E402
@@ -42,7 +41,6 @@ class TestChatCodes(unittest.TestCase):
         for _ in range(30):
             code = chat_handler._new_code()
             self.assertEqual(len(code), 8)
-            self.assertTrue(code.isalnum())
             self.assertRegex(code, r"^[a-z2-9]+$")
 
     def test_codes_are_unique(self):
@@ -55,60 +53,78 @@ class TestChatCodes(unittest.TestCase):
         self.assertIn("?mx=abcd1234", url)
 
 
-class TestChatMiniApp(unittest.TestCase):
-    """مینی‌اپ: پیام‌رسان وصل است و ترنسپورتش درست است."""
+class TestChatIsStandalone(unittest.TestCase):
+    """پیام‌رسان یک اپِ مستقل است، نه بخشی از جعبه‌ابزار."""
 
-    def test_messenger_mounted(self):
-        self.assertIn('id="mx"', HTML)
-        self.assertIn('id="mxCard"', HTML)
-        self.assertIn('id="mxMeBtn"', HTML)
-        for fn in ("function mxOpen(", "function mxClose(", "function mxEnter(",
-                   "function mxSendText(", "function mxOpenSheet(",
-                   "function mxCreateGo(", "function mxHandle("):
-            self.assertIn(fn, SCRIPT, f"{fn} یافت نشد")
+    def test_chat_page_exists(self):
+        self.assertIn("<!DOCTYPE html>", CHAT_HTML)
+        self.assertIn("پیام‌رسان آسترا", CHAT_HTML)
+        self.assertIn("telegram-web-app.js", CHAT_HTML)
 
-    def test_messenger_in_tools_and_rail(self):
-        self.assertIn("{k:'chat'", SCRIPT)
-        self.assertIn("'chat'", SCRIPT)
-        self.assertIn("['chat','پیام‌رسان'", SCRIPT)
+    def test_toolbox_no_longer_embeds_messenger(self):
+        """نسخه‌ی تکراریِ داخلِ مینی‌اپِ ابزارها حذف شده است."""
+        for leftover in ("id=\"mx\"", "mxSendText", "mxCard", "mxSheet"):
+            self.assertNotIn(leftover, TOOLS_HTML,
+                             f"بازمانده‌ی پیام‌رسان در index.html: {leftover}")
 
-    def test_transport_is_parsed_safely(self):
+    def test_core_functions_exist(self):
+        for fn in ("function openChat(", "function showList(", "function sendText(",
+                   "async function pushMsg(", "function renderMsgs(",
+                   "async function sendImage(", "function handle(",
+                   "function setReply(", "function renderList("):
+            self.assertIn(fn, CHAT_JS, f"{fn} یافت نشد")
+
+    def test_app_url_points_to_chat_page(self):
+        """ربات باید اپِ مستقل را باز کند، نه جعبه‌ابزار را."""
+        self.assertTrue(chat_handler._app_url().endswith("/chat.html"),
+                        chat_handler._app_url())
+
+
+class TestChatTransport(unittest.TestCase):
+    def test_relay_and_fallback(self):
+        self.assertIn("ps.pndsn.com", CHAT_JS)
+        self.assertIn("ntfy.sh", CHAT_JS)
+        self.assertIn("function fail(", CHAT_JS)
+
+    def test_jsonp_is_unwrapped(self):
         """پاسخِ subscribe گاهی JSONP می‌شود؛ باید پاک‌سازی شود."""
-        self.assertIn("ps.pndsn.com", SCRIPT)
-        self.assertIn("txt.indexOf('(')+1", SCRIPT)
-        self.assertIn("JSON.parse(txt)", SCRIPT)
+        self.assertIn("txt.indexOf('(')+1", CHAT_JS)
+        self.assertIn("JSON.parse(txt)", CHAT_JS)
 
-    def test_timetoken_goes_in_query_not_path(self):
-        """اگر timetoken در مسیر باشد PubNub پاسخ را JSONP می‌کند."""
-        self.assertIn("'&timetoken='+tt", SCRIPT)
+    def test_timetoken_in_query_not_path(self):
+        self.assertIn("&timetoken=", CHAT_JS)
 
-    def test_fallback_transport_exists(self):
-        self.assertIn("ntfy.sh", SCRIPT)
-        self.assertIn("function mxNetFail(", SCRIPT)
-        self.assertIn("function mxPollChat(", SCRIPT)
 
-    def test_no_innerhtml_with_raw_message(self):
-        """متنِ پیامِ دیگران هرگز نباید خام در HTML تزریق شود."""
-        self.assertIn("function mxEsc(", SCRIPT)
-        # هر جا که پیام‌ها رندر می‌شوند باید از mxEsc عبور کنند
-        render = SCRIPT[SCRIPT.index("function mxRenderMsgs("):]
-        render = render[:render.index("function mxRenderMe(")]
-        self.assertIn("mxEsc(m.t)", render)
-        self.assertNotIn("'+m.t+'", render)
+class TestChatSafety(unittest.TestCase):
+    def test_messages_are_escaped(self):
+        """متنِ پیام‌های دیگران هرگز خام در HTML تزریق نمی‌شود."""
+        self.assertIn("const esc=s=>", CHAT_JS)
+        body = CHAT_JS[CHAT_JS.index("function renderMsgs("):]
+        body = body[:body.index("function scrollDown(")]
+        self.assertIn("esc(m.t)", body)
+        self.assertNotIn("${m.t}", body)
 
-    def test_join_by_code_or_link_exists(self):
-        """کاربر باید بتواند با کدِ خالی یا لینکِ دعوت وارد گفتگو شود."""
-        self.assertIn("function mxCodeFrom(", SCRIPT)
-        self.assertIn("function mxJoinGo(", SCRIPT)
-        self.assertIn('id="mxJoinCode"', HTML)
-        self.assertIn('id="mxJoinGo"', HTML)
-        # پارسِ لینکِ دعوت (?mx= و startapp=mx_)
-        self.assertIn("[?&]mx=([A-Za-z0-9]+)", SCRIPT)
-        self.assertIn("mx_([A-Za-z0-9]+)", SCRIPT)
+    def test_no_emoji_in_the_ui(self):
+        PIC = re.compile("[\U0001F000-\U0001FAFF\u2600-\u26FF\u2700-\u27BF\u2B00-\u2BFF]")
+        self.assertEqual([], PIC.findall(CHAT_HTML))
+
+    def test_every_icon_has_a_symbol(self):
+        used = set(re.findall(r'href="#(i-[a-z0-9-]+)"', CHAT_HTML))
+        sym = set(re.findall(r'<symbol id="(i-[a-z0-9-]+)"', CHAT_HTML))
+        self.assertEqual(sorted(used - sym), [], "آیکون بدون symbol")
+
+    def test_referenced_ids_exist(self):
+        defined = set(re.findall(r'id="([A-Za-z0-9_-]+)"', CHAT_HTML))
+        used = set(re.findall(r"\$\('#([A-Za-z0-9_-]+)'\)", CHAT_JS))
+        self.assertEqual(sorted(used - defined), [], "آیدی تعریف‌نشده")
 
     def test_read_receipt_is_delayed_not_dropped(self):
-        self.assertIn("MX.ackT=setTimeout", SCRIPT)
-        self.assertIn("MX.ackTs", SCRIPT)
+        self.assertIn("S.ackT=setTimeout", CHAT_JS)
+        self.assertIn("S.ackTs", CHAT_JS)
+
+    def test_image_is_shrunk_before_sending(self):
+        self.assertIn("function shrink(", CHAT_JS)
+        self.assertIn("46000", CHAT_JS)
 
 
 if __name__ == "__main__":
