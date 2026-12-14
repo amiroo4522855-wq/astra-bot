@@ -320,6 +320,95 @@ input,textarea{font:inherit}
 .rnd{width:46px;height:46px;border-radius:17px}
 .send{border-radius:17px}
 
+/* ── شاپِ آسترا ── */
+.shop-hero{position:relative;overflow:hidden;margin:2px 0 14px;padding:16px 15px;border-radius:22px;
+ border:1px solid color-mix(in srgb,var(--a1) 26%,var(--line2));
+ background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 16%,transparent) 0%,color-mix(in srgb,var(--ink) 14%,transparent) 55%,transparent 100%);
+ box-shadow:0 18px 44px -30px color-mix(in srgb,var(--a1) 70%,transparent)}
+.shop-hero:after{content:'';position:absolute;width:190px;height:190px;border-radius:50%;top:-110px;left:-60px;
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--a1) 42%,transparent),transparent);
+ filter:blur(8px);pointer-events:none;animation:shGlow 6s ease-in-out infinite alternate}
+@keyframes shGlow{from{transform:translate(0,0) scale(1);opacity:.75}to{transform:translate(16px,12px) scale(1.15);opacity:1}}
+.shop-hero-in{position:relative;display:flex;align-items:center;gap:13px}
+.shop-logo{width:54px;height:54px;border-radius:19px;flex:none;display:grid;place-items:center;
+ background:linear-gradient(140deg,var(--a1),var(--ink));color:#04121d;
+ box-shadow:0 12px 28px -12px color-mix(in srgb,var(--a1) 90%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.shop-logo .ic{width:27px;height:27px;stroke-width:1.9}
+.shop-h1{font-size:16px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:5px;margin:0 0 3px}
+.shop-h1 .vf{width:15px;height:15px}
+.shop-sub{font-size:11.4px;color:var(--mut);line-height:1.9;margin:0}
+.shop-marquee{margin-top:12px;display:flex;gap:7px;overflow:hidden;position:relative}
+.shop-marquee span{flex:none;font-size:10.6px;font-weight:750;padding:5px 10px;border-radius:99px;
+ border:1px solid var(--line);background:var(--panel2);color:color-mix(in srgb,var(--tx) 78%,var(--mut));
+ white-space:nowrap;animation:shPulse 3.4s var(--e) infinite}
+.shop-marquee span:nth-child(2){animation-delay:.5s}
+.shop-marquee span:nth-child(3){animation-delay:1s}
+@keyframes shPulse{0%,100%{opacity:.6;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.shop-item{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+ padding:14px 13px 13px;border-radius:20px;border:1px solid var(--line2);background:var(--panel);
+ text-align:right;font-family:inherit;color:var(--tx);cursor:pointer;
+ transition:transform .24s var(--e2),border-color .26s var(--e),box-shadow .26s var(--e),background .26s var(--e)}
+.shop-item:active{transform:scale(.965)}
+.shop-item:hover{border-color:color-mix(in srgb,var(--a1) 45%,var(--line2));
+ box-shadow:0 16px 36px -26px color-mix(in srgb,var(--a1) 80%,transparent)}
+.shop-item:before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s var(--e);
+ background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--a1) 18%,transparent),transparent 62%);pointer-events:none}
+.shop-item:hover:before{opacity:1}
+.shop-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;
+ background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 28%,transparent),color-mix(in srgb,var(--ink) 22%,transparent));
+ color:var(--a1);border:1px solid color-mix(in srgb,var(--a1) 26%,transparent)}
+.shop-ic .ic{width:21px;height:21px;stroke-width:1.85}
+.shop-item.acc .shop-ic{background:linear-gradient(140deg,var(--a1),var(--ink));color:#04121d;border:0}
+.shop-item.prem .shop-ic{background:linear-gradient(140deg,#fbbf24,#f97316);color:#1a1206;border:0;
+ box-shadow:0 10px 22px -12px rgba(251,191,36,.9)}
+.shop-item.gift .shop-ic{background:linear-gradient(140deg,#f472b6,#a855f7);color:#1b0a1f;border:0;
+ box-shadow:0 10px 22px -12px rgba(168,85,247,.9)}
+.shop-item.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:13px;padding:15px 14px;flex-wrap:wrap}
+.shop-item.wide .shop-ic{width:48px;height:48px;border-radius:17px}
+.shop-item.wide .shop-it-t{font-size:14.6px}
+.shop-item.wide .shop-soon{margin-top:0;margin-inline-start:auto}
+.shop-it-t{font-size:13.4px;font-weight:780;line-height:1.5;letter-spacing:-.1px}
+.shop-it-s{font-size:10.9px;color:var(--mut);line-height:1.8;margin-top:2px}
+.shop-soon{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:10.2px;font-weight:800;
+ padding:4px 9px;border-radius:99px;border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);
+ background:color-mix(in srgb,var(--a1) 13%,transparent);color:var(--a1)}
+.shop-soon i{width:5px;height:5px;border-radius:50%;background:var(--a1);animation:pulse 1.6s infinite}
+.shop-item.prem .shop-soon{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.13);color:#fbbf24}
+.shop-item.prem .shop-soon i{background:#fbbf24}
+.shop-item.gift .shop-soon{border-color:rgba(192,132,252,.45);background:rgba(168,85,247,.14);color:#d8b4fe}
+.shop-item.gift .shop-soon i{background:#d8b4fe}
+.shop-feat{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:14px;
+ border-radius:20px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line2));
+ background:linear-gradient(120deg,rgba(251,191,36,.14),rgba(249,115,22,.07) 55%,transparent)}
+.shop-feat:after{content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 48%,transparent 60%);
+ transform:translateX(-120%);animation:shSheen 4.6s ease-in-out infinite}
+@keyframes shSheen{0%,62%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+.shop-feat .shop-ic{width:46px;height:46px;border-radius:16px;
+ background:linear-gradient(140deg,#fbbf24,#f97316);color:#1a1206;border:0;
+ box-shadow:0 12px 26px -14px rgba(251,191,36,.95)}
+.shop-feat .shop-ic .ic{width:23px;height:23px}
+.shop-ft-t{font-size:14.2px;font-weight:820;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 3px}
+.shop-ft-t .shop-soon{margin:0}
+.shop-ft-s{font-size:11.2px;color:var(--mut);line-height:1.85;margin:0}
+.shop-ft-go{width:32px;height:32px;border-radius:12px;flex:none;display:grid;place-items:center;
+ border:1px solid var(--line);background:var(--panel2);color:var(--tx)}
+.shop-ft-go .ic{width:16px;height:16px;opacity:.75}
+.shop-note{display:flex;gap:9px;align-items:flex-start;margin:14px 2px 2px;padding:12px 13px;
+ border-radius:16px;border:1px dashed var(--line);background:var(--panel2)}
+.shop-note .ic{width:16px;height:16px;color:var(--a1);flex:none;margin-top:2px}
+.shop-note p{margin:0;font-size:11.2px;line-height:1.95;color:var(--mut)}
+.sh-det{display:flex;align-items:center;gap:12px;padding:13px;border-radius:18px;border:1px solid var(--line2);
+ background:var(--panel2);margin-bottom:12px}
+.sh-det .shop-ic{width:46px;height:46px;border-radius:16px}
+.sh-det b{display:block;font-size:14.2px;font-weight:820;margin-bottom:3px}
+.sh-det em{font-style:normal;font-size:11.2px;color:var(--mut);line-height:1.8}
+.sh-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.sh-list li{display:flex;gap:9px;align-items:flex-start;font-size:12.1px;line-height:1.9;
+ padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2)}
+.sh-list li .ic{width:15px;height:15px;color:var(--ok);flex:none;margin-top:3px}
+
 /* ── تب‌بارِ پایین (منوی موبایلی) ── */
 .tabbar{flex:0 0 auto;display:flex;align-items:stretch;gap:1px;position:relative;z-index:2;
  padding:7px 6px calc(8px + env(safe-area-inset-bottom));
@@ -711,6 +800,10 @@ input,textarea{font:inherit}
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.6 3 3.6 5.6 3.6 8.4S14.6 17.4 12 20.4c-2.6-3-3.6-5.6-3.6-8.4S9.4 6.6 12 3.6z"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 8.2l3.7 3 4.8-6 4.8 6 3.7-3-1.6 9.3a1.5 1.5 0 01-1.5 1.2H6.6a1.5 1.5 0 01-1.5-1.2L3.5 8.2z"/><path d="M8 17.6h8"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11.6h15v7.6a1.3 1.3 0 01-1.3 1.3H5.8a1.3 1.3 0 01-1.3-1.3v-7.6z"/><path d="M3.4 7.6h17.2v4H3.4z"/><path d="M12 7.6v12.9"/><path d="M12 7.6S11 3.4 8.6 3.4a2.1 2.1 0 000 4.2H12zM12 7.6s1-4.2 3.4-4.2a2.1 2.1 0 010 4.2H12z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.2"/><path d="M2.6 9.8h18.8"/><path d="M6.4 14.2h4"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.4 12.3l-8 8a1.7 1.7 0 01-2.4 0l-6.3-6.3a1.7 1.7 0 01-.5-1.2V5.4a1.7 1.7 0 011.7-1.7h7.4a1.7 1.7 0 011.2.5l6.9 6.9a1.6 1.6 0 010 1.2z"/><circle cx="8.4" cy="8.4" r="1.5"/></symbol>
 <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 105.6 6.6"/><path d="M4 4.5v4.2h4.2"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.4 8.4a4.6 4.6 0 01-6.5-6.5l8.8-8.8a3.1 3.1 0 014.4 4.4l-8.6 8.6a1.6 1.6 0 01-2.3-2.3l7.8-7.8"/></symbol>
 <symbol id="i-poll" viewBox="0 0 24 24"><path d="M6.5 19v-6.5"/><path d="M12 19V5.5"/><path d="M17.5 19v-9.5"/><path d="M4 19h16"/></symbol>
@@ -912,6 +1005,20 @@ input,textarea{font:inherit}
   <h3><svg class="ic"><use href="#i-key"/></svg> ورود به گفتگوی موجود</h3>
   <div class="field"><input id="joinCode" maxlength="90" placeholder="کدِ گفتگو یا لینکِ دعوت…" style="direction:ltr;text-align:center"><svg class="ic"><use href="#i-key"/></svg></div>
   <div class="acts"><button class="acc" id="joinGo"><svg class="ic"><use href="#i-back"/></svg> ورود به گفتگو</button></div>
+ </div>
+</div>
+
+<!-- شیتِ جزئیاتِ محصولِ شاپ -->
+<div class="sheet" id="shItem" hidden>
+ <div class="sheet-bg" data-close="1"></div>
+ <div class="sheet-in">
+  <div class="grab"></div>
+  <h3 id="shItemHead"><svg class="ic"><use href="#i-bag"/></svg> جزئیات</h3>
+  <div id="shItemBody"></div>
+  <div class="acts">
+   <button class="acc" id="shItemGo"><svg class="ic"><use href="#i-bell"/></svg> خبرم کن</button>
+   <button id="shItemClose"><svg class="ic"><use href="#i-x"/></svg> بستن</button>
+  </div>
  </div>
 </div>
 
@@ -2040,29 +2147,91 @@ function closeProfile(){
  if(kind==='support'){$('#vSupport').hidden=false;buildSupport()}
  else{$('#vShop').hidden=false;buildShop()}}
 
+/* ═════════ شاپِ آسترا ═════════ */
+const SHOP_ITEMS=[
+ {id:'acc',ic:'i-card',t:'خرید و فروش اکانت',s:'اکانت‌های بازی و سرویس‌ها',cls:'acc',wide:1,
+  full:'خرید و فروشِ اکانت',
+  pts:['اکانت‌های بازی و سرویس‌های اشتراکی','فروشِ اکانتِ خودت با قیمتِ منصفانه','پرداختِ امن؛ پول پس از تأییدِ خریدار آزاد می‌شود','پشتیبانیِ رسمیِ آسترا در تمامِ مراحل']},
+ {id:'prem',ic:'i-crown',t:'خرید پریمیوم',s:'اشتراکِ ویژهٔ آسترا',cls:'prem',
+  full:'خریدِ پریمیومِ آسترا',
+  pts:['نشانِ ویژه و ظاهرِ اختصاصیِ پروفایل','گفتگوهای بدونِ محدودیت و ارسالِ سریع‌تر','پشتیبانیِ اولویت‌دار در پیوی','دسترسیِ زودتر به قابلیت‌های تازه']},
+ {id:'gift',ic:'i-gift',t:'گیفت آسترا',s:'کارتِ هدیه برای دوستان',cls:'gift',
+  full:'گیفتِ آسترا — کارتِ هدیه',
+  pts:['کارتِ هدیه با طرح‌های اختصاصیِ آسترا','اهدا به دوستان درونِ پیام‌رسان','قابلِ استفاده برای پریمیوم و خدماتِ شاپ','بدونِ تاریخِ انقضا']}
+];
+
+function shopSoonTag(txt){return '<span class="shop-soon"><i></i>'+esc(txt||'به زودی')+'</span>'}
+
+function shopTile(x,i){
+ return '<button class="shop-item '+x.cls+(x.wide?' wide':'')+'" data-item="'+x.id+'"'
+  +' style="animation:in .34s var(--e) both;animation-delay:'+(i*60)+'ms">'
+  +'<span class="shop-ic"><svg class="ic"><use href="#'+x.ic+'"/></svg></span>'
+  +'<span class="shop-it-t">'+esc(x.t)+'</span>'
+  +'<span class="shop-it-s">'+esc(x.s)+'</span>'
+  +shopSoonTag('به زودی')
+  +'</button>'}
+
 function buildShop(){
  const h=$('#shopBody');if(!h)return;
+ const acc=SHOP_ITEMS[0],rest=SHOP_ITEMS.slice(1);
  h.innerHTML=''
- +'<div class="sup-head" style="background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 15%,transparent),color-mix(in srgb,var(--ink) 11%,transparent))">'
-  +'<div class="sup-ava" style="background:linear-gradient(140deg,var(--a1),var(--ink))"><svg class="ic"><use href="#i-bag"/></svg></div>'
-  +'<div class="sup-tx"><b>شاپ آسترا '+VF+'</b><em>فروشگاهِ رسمی · به‌زودی</em></div>'
+ +'<div class="shop-hero">'
+  +'<div class="shop-hero-in">'
+   +'<div class="shop-logo"><svg class="ic"><use href="#i-bag"/></svg></div>'
+   +'<div style="flex:1;min-width:0">'
+    +'<div class="shop-h1">شاپ آسترا '+VF+'</div>'
+    +'<p class="shop-sub">فروشگاهِ رسمیِ پیام‌رسان آسترا · محصولات و خدماتِ ویژه</p>'
+   +'</div>'
+  +'</div>'
+  +'<div class="shop-marquee"><span>به‌زودی</span><span>پرداختِ امن</span><span>پشتیبانیِ رسمی</span></div>'
  +'</div>'
- +'<div class="card">'
-  +'<button class="lrow2" id="shopProf"><span class="lic violet"><svg class="ic"><use href="#i-user"/></svg></span>'
+
+ +'<div class="sec-t"><svg class="ic"><use href="#i-spark"/></svg> محصولاتِ تازه</div>'
+ +'<div class="shop-grid">'+shopTile(acc,0)+'</div>'
+
+ +'<div class="sec-t" style="margin-top:10px"><svg class="ic"><use href="#i-crown"/></svg> پریمیوم و گیفتِ آسترا</div>'
+ +'<div class="shop-grid">'+rest.map((x,i)=>shopTile(x,i+1)).join('')+'</div>'
+
+ +'<div class="card" style="margin-top:12px">'
+  +'<button class="lrow2" id="shopProf">'
+   +'<span class="lic violet"><svg class="ic"><use href="#i-user"/></svg></span>'
    +'<span class="ltx"><b>پروفایل شاپ آسترا</b><em>رسمی می‌باشد</em></span>'
    +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
-  +'<div class="lrow2" style="pointer-events:none"><span class="lic"><svg class="ic"><use href="#i-bag"/></svg></span>'
-   +'<span class="ltx"><b>محصولات</b><em>در حال ساخت</em></span></div>'
-  +'<div class="lrow2" style="pointer-events:none"><span class="lic"><svg class="ic"><use href="#i-spark"/></svg></span>'
-   +'<span class="ltx"><b>خدماتِ ویژه</b><em>در حال ساخت</em></span></div>'
  +'</div>'
- +'<div class="soon" style="padding-top:20px">'
-  +'<div class="soon-ic"><svg class="ic"><use href="#i-bag"/></svg></div>'
-  +'<h2>در حال ساخت</h2>'
-  +'<p>فروشگاهِ آسترا هنوز آماده نیست.<br>به‌زودی محصولات و خدماتِ ویژه همین‌جا نمایش داده می‌شود.</p>'
-  +'<div class="bar"><i></i></div>'
+
+ +'<div class="shop-note">'
+  +'<svg class="ic"><use href="#i-info"/></svg>'
+  +'<p>محصولاتِ شاپ آسترا مرحله‌به‌مرحله اضافه می‌شوند. هر کدام که آماده شود، همین‌جا قابلِ خرید است؛ تا آن موقع می‌توانی از پشتیبانی بپرسی.</p>'
  +'</div>';
- const sp=$('#shopProf');if(sp)sp.onclick=()=>{buzz();openProfile('shop')}}
+
+ const sp=$('#shopProf');if(sp)sp.onclick=()=>{buzz();openProfile('shop')};
+ h.querySelectorAll('[data-item]').forEach(b=>{b.onclick=()=>{buzz();openShopItem(b.dataset.item)}})}
+
+/* «خبرم کن»: بی‌صدا به فهرستِ علاقه‌مندی‌های دستگاه اضافه می‌شود */
+function notifyShop(x){
+ try{const k='ax_shop_want';const cur=lsJ(k,[]);
+  const has=Array.isArray(cur)&&cur.indexOf(x.id)>=0;
+  if(!has){const nx=(Array.isArray(cur)?cur:[]).concat([x.id]).slice(-20);lsSet(k,JSON.stringify(nx))}
+  closeSheets();toast(has?'از قبل ثبت شده — به‌زودی خبرت می‌کنیم':'ثبت شد — به‌زودی خبرت می‌کنیم')}
+ catch(e){closeSheets();toast('به‌زودی خبرت می‌کنیم')}}
+
+function openShopItem(id){
+ const x=SHOP_ITEMS.find(v=>v.id===id);if(!x)return;
+ const head=$('#shItemHead'),body=$('#shItemBody');
+ if(head)head.innerHTML='<svg class="ic"><use href="#'+x.ic+'"/></svg> '+esc(x.t);
+ if(body){
+  body.innerHTML=''
+  +'<div class="sh-det">'
+   +'<span class="shop-ic '+x.cls+'" style="border:0"><svg class="ic"><use href="#'+x.ic+'"/></svg></span>'
+   +'<span style="flex:1;min-width:0"><b>'+esc(x.full)+'</b>'
+    +'<em>'+esc(x.s)+' · '+shopSoonTag('به زودی')+'</em></span>'
+  +'</div>'
+  +'<ul class="sh-list">'+x.pts.map(p=>'<li><svg class="ic"><use href="#i-check"/></svg><span>'+esc(p)+'</span></li>').join('')+'</ul>'
+  +'<p class="hint">این محصول هنوز فعال نشده است. با «خبرم کن» به‌محضِ آماده‌شدن خبرت می‌کنیم.</p>'}
+ const go=$('#shItemGo'),cl=$('#shItemClose');
+ if(go)go.onclick=()=>{buzz();notifyShop(x)};
+ if(cl)cl.onclick=()=>{buzz();closeSheets()};
+ openSheet('#shItem')}
 
 function buildSoonPages(){
  buildSupport();
