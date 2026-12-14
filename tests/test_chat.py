@@ -142,11 +142,33 @@ class TestMobileMenuAndProfile(unittest.TestCase):
         self.assertIn("openSoon", CHAT_JS)
         self.assertIn("در حال ساخت", CHAT_JS)
 
-    def test_shop_and_support_are_under_construction(self):
+    def test_shop_is_under_construction_with_profile(self):
         self.assertIn("در حال ساخت", CHAT_JS)
+        self.assertIn("function buildShop", CHAT_JS)
         self.assertIn("buildSoonPages", CHAT_JS)
-        self.assertIn("'i-bag','در حال ساخت'", CHAT_JS)
-        self.assertIn("'i-life','در حال ساخت'", CHAT_JS)
+        self.assertIn('id="shopProf"', CHAT_JS)
+
+    def test_support_has_official_profile_and_blue_tick(self):
+        self.assertIn("function buildSupport", CHAT_JS)
+        self.assertIn("function openProfile", CHAT_JS)
+        self.assertIn("i-verified", CHAT_HTML)
+        self.assertIn("رسمی می‌باشد", CHAT_JS)
+
+    def test_support_has_report_and_pv(self):
+        self.assertIn('id="supTicket"', CHAT_JS)
+        self.assertIn('id="supPv"', CHAT_JS)
+        self.assertIn("function openSupForm", CHAT_JS)
+        self.assertIn("در حال بررسی", CHAT_JS)
+        self.assertIn("۲۴ ساعت", CHAT_JS)
+        self.assertIn('id="supCode"', CHAT_HTML)
+
+    def test_attachment_sheet_has_photo_poll_location(self):
+        for bit in ('id="shAttach"', 'id="attPhoto"', 'id="attPoll"', 'id="attLoc"'):
+            self.assertIn(bit, CHAT_HTML)
+        self.assertIn("function sendPoll", CHAT_JS)
+        self.assertIn("function sendLoc", CHAT_JS)
+        self.assertIn("function votePoll", CHAT_JS)
+        self.assertIn("function pollHtml", CHAT_JS)
 
     def test_twitter_is_locked(self):
         self.assertIn("i-xlogo", CHAT_HTML)

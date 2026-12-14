@@ -100,9 +100,10 @@ input,textarea{font:inherit}
 .row:active{transform:scale(.985)}
 @keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 .ava{width:46px;height:46px;border-radius:16px;flex:none;display:grid;place-items:center;
- font-weight:800;font-size:16px;color:#04121d;
+ font-weight:800;font-size:16px;color:#04121d;overflow:hidden;position:relative;
  background:linear-gradient(135deg,var(--a1),var(--ink));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ava.v1{background:linear-gradient(135deg,#38bdf8,#0ea5e9)}
 .ava.v2{background:linear-gradient(135deg,#818cf8,#a78bfa)}
 .ava.v3{background:linear-gradient(135deg,#2ee6a8,#38bdf8)}
@@ -146,6 +147,13 @@ input,textarea{font:inherit}
  border-bottom-right-radius:5px;box-shadow:0 8px 22px color-mix(in srgb,var(--a1) 24%,transparent)}
 .m.you .bub{background:var(--panel);border:1px solid var(--line2);border-bottom-left-radius:5px}
 .bub.sel{transform:scale(.97);filter:brightness(1.12)}
+/* حبابِ کارتی: نظرسنجی و مکان حبابِ رنگی نمی‌گیرند و کارتِ مستقل‌اند */
+.m .bub.flat{padding:0;background:none!important;border:0!important;box-shadow:none!important;
+ font-weight:400;color:var(--tx);border-radius:0!important;backdrop-filter:none}
+.m.me .bub.flat{background:none!important}
+.m.you .bub.flat{background:none!important}
+.m .bub.flat .poll,.m .bub.flat .loc-card{background:var(--panel);border-color:var(--line2);
+ box-shadow:0 12px 30px -22px rgba(0,0,0,.9)}
 .bub img{display:block;max-width:230px;width:100%;height:auto;border-radius:12px;margin-bottom:5px;
  box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .bub.rep{border-top-right-radius:12px}
@@ -324,10 +332,11 @@ input,textarea{font:inherit}
  gap:4px;padding:8px 2px 7px;border-radius:15px;color:var(--mut);
  font-size:10.6px;font-weight:700;position:relative;
  transition:color .26s var(--e),background .26s var(--e),transform .22s var(--e2)}
-.tab .ic{width:22px;height:22px;stroke-width:1.75;transition:transform .3s var(--e2)}
+.tab .ic{width:22px;height:22px;stroke-width:1.7;transition:transform .3s var(--e2),stroke-width .3s}
 .tab:active{transform:scale(.93)}
 .tab.on{color:var(--a1)}
-.tab.on .ic{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--a1) 55%,transparent))}
+.tab.on .ic{transform:translateY(-2px) scale(1.07);stroke-width:2.1;
+ filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--a1) 55%,transparent))}
 .tab.on:before{content:'';position:absolute;top:2px;width:22px;height:3px;border-radius:99px;
  background:linear-gradient(90deg,var(--a1),var(--ink));
  box-shadow:0 0 12px color-mix(in srgb,var(--a1) 70%,transparent)}
@@ -399,7 +408,194 @@ input,textarea{font:inherit}
 .pf-stat b{display:block;font-size:16px;font-weight:800;color:var(--a1)}
 .pf-stat span{font-size:10.5px;color:var(--mut)}
 
-/* ── پین‌های پشتیبانی و شاپ ── */
+/* ═══════════ کادرِ چتِ تازه ═══════════ */
+.comp{gap:9px;align-items:flex-end;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
+.ta-wrap{flex:1;min-width:0;position:relative;display:flex}
+.comp textarea{width:100%;min-height:46px;max-height:132px;resize:none;
+ background:var(--panel2);border:1px solid var(--line2);border-radius:23px;
+ padding:13px 17px;color:var(--tx);font-size:14.3px;line-height:1.65;outline:0;
+ transition:border-color .24s var(--e),box-shadow .24s var(--e),background .24s}
+.comp textarea:focus{border-color:color-mix(in srgb,var(--a1) 70%,transparent);
+ background:var(--panel);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 13%,transparent)}
+.comp textarea::placeholder{color:var(--mut)}
+.rnd{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);
+ background:var(--panel2);display:grid;place-items:center;flex:none;
+ transition:transform .26s var(--e2),background .24s,border-color .24s,color .24s}
+.rnd:active{transform:scale(.9)}
+.rnd .ic{width:21px;height:21px}
+#pic{color:var(--mut)}
+#pic:active{color:var(--a1)}
+.send{border:0;color:#04121d;background:linear-gradient(140deg,var(--a1),var(--ink));
+ box-shadow:0 10px 26px -10px color-mix(in srgb,var(--a1) 62%,transparent)}
+.send:disabled{opacity:.45;box-shadow:none}
+.send .ic{width:20px;height:20px;transform:translateX(-1px)}
+
+/* ═══════════ شیتِ پیوست (سنجاق) ═══════════ */
+.att-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 2px}
+.att{display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 6px;
+ border-radius:20px;border:1px solid var(--line2);background:var(--panel);
+ transition:transform .24s var(--e2),border-color .24s,background .24s}
+.att:active{transform:scale(.94)}
+.att-ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+ background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 22%,transparent),
+ color-mix(in srgb,var(--ink) 18%,transparent));
+ border:1px solid color-mix(in srgb,var(--a1) 26%,transparent);color:var(--a1)}
+.att-ic .ic{width:22px;height:22px}
+.att b{font-size:12.6px;font-weight:800}
+.att em{font-size:9.8px;font-style:normal;color:var(--mut);text-align:center;line-height:1.5}
+
+/* ═══════════ نظرسنجی ═══════════ */
+.poll-opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.poll-opt{display:flex;gap:7px;align-items:center}
+.poll-opt input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line2);
+ border-radius:14px;padding:11px 13px;color:var(--tx);font-size:13px;outline:0;transition:.22s}
+.poll-opt input:focus{border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 14%,transparent)}
+.poll-opt button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);
+ background:var(--panel2);display:grid;place-items:center;flex:none;color:var(--mut)}
+.poll-opt button .ic{width:16px;height:16px}
+.ghost-line{width:100%;margin-top:9px;border-radius:14px;padding:11px;border:1px dashed var(--line);
+ background:none;font-size:12.6px;font-weight:700;display:flex;align-items:center;
+ justify-content:center;gap:7px;color:var(--a1)}
+.ghost-line .ic{width:15px;height:15px}
+
+.poll{border:1px solid var(--line2);border-radius:16px;padding:11px 12px;min-width:210px;max-width:100%;
+ background:var(--panel2)}
+.poll-q{font-weight:800;font-size:13.6px;line-height:1.8;margin-bottom:9px}
+.poll-o{position:relative;display:flex;align-items:center;gap:8px;width:100%;text-align:right;
+ border:1px solid var(--line2);background:var(--panel);border-radius:12px;
+ padding:9px 11px;margin-top:6px;font-size:12.8px;overflow:hidden;
+ transition:border-color .22s,transform .2s}
+.poll-o:active{transform:scale(.985)}
+.poll-o .bar{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--a1) 20%,transparent);
+ border-radius:12px;transition:width .5s var(--e);z-index:0}
+.poll-o span,.poll-o b{position:relative;z-index:1}
+.poll-o span{color:var(--tx)}
+.poll-o span{flex:1;font-weight:600}
+.poll-o b{font-weight:800;color:var(--a1);font-size:11.6px;flex:none}
+.poll-o.sel{border-color:var(--a1);box-shadow:0 0 0 2px color-mix(in srgb,var(--a1) 22%,transparent)}
+.poll-o.sel .bar{background:color-mix(in srgb,var(--a1) 30%,transparent)}
+.poll-f{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:10.8px;color:var(--mut)}
+
+/* ═══════════ مکان ═══════════ */
+.loc-card{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--panel2);
+ display:flex;flex-direction:column;gap:0;min-width:210px}
+.loc-map{height:118px;position:relative;display:grid;place-items:center;
+ background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 18%,transparent),
+ color-mix(in srgb,var(--ink) 12%,transparent))}
+.loc-map:before{content:'';position:absolute;inset:0;opacity:.35;
+ background-image:linear-gradient(var(--line2) 1px,transparent 1px),
+  linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+ background-size:22px 22px}
+.loc-map .ic{width:36px;height:36px;color:var(--a1);position:relative;
+ filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--a1) 60%,transparent))}
+.loc-t{padding:9px 12px;font-size:12.3px;line-height:1.85}
+.loc-t b{display:block;font-size:10.4px;color:var(--mut);direction:ltr;font-family:ui-monospace,monospace}
+.loc-now{border:1px solid var(--line2);border-radius:16px;background:var(--panel2);
+ padding:13px;margin:8px 0 4px;font-size:13px;line-height:2}
+.loc-now b{display:block;font-size:11px;color:var(--mut);direction:ltr;
+ font-family:ui-monospace,monospace;margin-top:4px}
+.sk{height:12px;border-radius:8px;background:linear-gradient(90deg,var(--panel2),var(--line),var(--panel2));
+ background-size:200% 100%;animation:sk 1.3s linear infinite;margin-bottom:7px}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ═══════════ علامتِ تأییدشده ═══════════ */
+.vf{width:15px;height:15px;color:var(--a1);flex:none;display:inline-block;vertical-align:-2px}
+.vf .ic{width:15px;height:15px;stroke:none}
+.pf-name .vf{width:18px;height:18px;vertical-align:-3px}
+.pf-name .vf .ic{width:18px;height:18px}
+.row-mid b .vf{width:13px;height:13px}
+.row-mid b .vf .ic{width:13px;height:13px}
+
+/* ═══════════ پشتیبانی ═══════════ */
+.sup-head{display:flex;align-items:center;gap:12px;padding:14px 13px;border-radius:20px;
+ border:1px solid var(--line2);background:linear-gradient(140deg,
+  color-mix(in srgb,#2ee6a8 13%,transparent),color-mix(in srgb,var(--a1) 10%,transparent));
+ margin-bottom:10px;animation:in .34s var(--e) both}
+.sup-ava{width:52px;height:52px;border-radius:18px;flex:none;display:grid;place-items:center;
+ background:linear-gradient(140deg,#2ee6a8,#0ea5e9);color:#04121d;
+ box-shadow:0 12px 28px -12px color-mix(in srgb,#2ee6a8 70%,transparent),
+  inset 0 1px 0 rgba(255,255,255,.4)}
+.sup-ava .ic{width:26px;height:26px}
+.sup-tx{flex:1;min-width:0;line-height:1.55}
+.sup-tx b{display:block;font-size:14.6px;font-weight:800;display:flex;align-items:center;gap:6px}
+.sup-tx em{display:block;font-style:normal;font-size:11.3px;color:var(--mut)}
+.lrow2 .lic.green{background:color-mix(in srgb,#2ee6a8 15%,transparent);color:#2ee6a8;
+ border-color:color-mix(in srgb,#2ee6a8 30%,transparent)}
+.lrow2 .lic.amber{background:color-mix(in srgb,#f59e0b 15%,transparent);color:#f59e0b;
+ border-color:color-mix(in srgb,#f59e0b 30%,transparent)}
+.lrow2 .lic.violet{background:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink);
+ border-color:color-mix(in srgb,var(--ink) 32%,transparent)}
+
+/* ═══════════ تنظیماتِ حرفه‌ای ═══════════ */
+.set-top{display:flex;align-items:center;gap:12px;padding:14px 13px;border-radius:20px;
+ border:1px solid var(--line2);background:var(--panel);margin-bottom:4px;
+ animation:in .34s var(--e) both;box-shadow:0 14px 34px -26px rgba(0,0,0,.9)}
+.set-top .st-ava{width:52px;height:52px;border-radius:17px;flex:none;display:grid;place-items:center;
+ font-size:20px;font-weight:800;color:#fff;overflow:hidden;position:relative;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.set-top .st-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.set-top .st-tx{flex:1;min-width:0;line-height:1.6}
+.set-top .st-tx b{display:block;font-size:14.6px;font-weight:800}
+.set-top .st-tx em{display:block;font-style:normal;font-size:11.4px;color:var(--mut);direction:ltr;
+ text-align:right;font-family:ui-monospace,monospace}
+
+/* ═══════════ پروفایل (صفحهٔ کاربر) ═══════════ */
+.prof-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px 8px;
+ animation:in .34s var(--e) both}
+.prof-ava{width:104px;height:104px;border-radius:34px;display:grid;place-items:center;
+ font-size:38px;font-weight:800;color:#fff;position:relative;overflow:hidden;
+ box-shadow:0 22px 50px -20px color-mix(in srgb,var(--a1) 60%,transparent),
+  inset 0 1px 0 rgba(255,255,255,.35)}
+.prof-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prof-ava.sup{background:linear-gradient(140deg,#2ee6a8,#0ea5e9);}
+.prof-ava.shop{background:linear-gradient(140deg,var(--a1),var(--ink));}
+.prof-name{font-size:19px;font-weight:800;letter-spacing:-.25px;display:flex;align-items:center;gap:7px}
+.prof-badge{font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:99px;
+ border:1px solid;display:inline-flex;align-items:center;gap:5px}
+.prof-badge .ic{width:12px;height:12px}
+.prof-badge.off{color:var(--a1);border-color:color-mix(in srgb,var(--a1) 34%,transparent);
+ background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.prof-badge.official{color:#fff;border-color:transparent;
+ background:linear-gradient(140deg,#2ee6a8,#0ea5e9)}
+.prof-badge.official .ic{stroke:none}
+.prof-sub{font-size:11.8px;color:var(--mut);direction:ltr;font-family:ui-monospace,monospace}
+.prof-bio{font-size:12.8px;color:var(--mut);line-height:2.05;text-align:center;padding:0 8px;max-width:330px}
+
+/* ═══════════ پشتیبانیِ پیوی ═══════════ */
+.sup-chat{flex:1;min-height:0;display:flex;flex-direction:column}
+.sup-msgs{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.smsg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:13.8px;line-height:1.9;
+ animation:in .3s var(--e) both;white-space:pre-wrap}
+.smsg.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line2);
+ border-bottom-left-radius:6px}
+.smsg.me{align-self:flex-end;color:#04121d;font-weight:600;
+ background:linear-gradient(140deg,var(--a1),var(--a2) 60%,var(--ink));
+ border-bottom-right-radius:6px;
+ box-shadow:0 10px 26px -14px color-mix(in srgb,var(--a1) 55%,transparent)}
+.smsg time{display:block;font-size:9.6px;color:var(--mut);margin-top:4px}
+.smsg.me time{color:rgba(4,18,29,.55)}
+.sup-acts{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;
+ border-top:1px solid var(--line2);animation:up .3s var(--e) both;
+ background:var(--panel2)}
+.sup-acts button{flex:1;min-width:130px;border-radius:14px;padding:12px;font-size:12.4px;
+ font-weight:750;border:1px solid var(--line2);background:var(--panel);
+ display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .22s var(--e2)}
+.sup-acts button:active{transform:scale(.96)}
+.sup-acts button .ic{width:16px;height:16px}
+.sup-acts button.acc{border:0;color:#04121d;
+ background:linear-gradient(140deg,var(--a1),var(--a2))}
+.sup-form{display:flex;flex-direction:column;gap:9px;padding:12px;border-top:1px solid var(--line2);
+ background:var(--panel2)}
+.sup-form textarea{width:100%;min-height:84px;max-height:200px;resize:none;background:var(--panel);
+ border:1px solid var(--line2);border-radius:16px;padding:12px 14px;color:var(--tx);
+ font-size:13.6px;line-height:1.85;outline:0}
+.sup-form textarea:focus{border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 13%,transparent)}
+.sup-form input{width:100%;background:var(--panel);border:1px solid var(--line2);
+ border-radius:14px;padding:12px 14px;color:var(--tx);font-size:13.2px;outline:0;direction:ltr;text-align:center}
+.sup-form input:focus{border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 13%,transparent)}
+.sup-lede{font-size:11.8px;color:var(--mut);line-height:2;padding:12px 4px 0;text-align:center}
+
+/* ═══════════ پین‌های پشتیبانی و شاپ ═══════════ */
 .pins{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
 .pin{display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:12px 13px;
  border-radius:18px;border:1px solid var(--line2);cursor:pointer;position:relative;overflow:hidden;
@@ -505,6 +701,15 @@ input,textarea{font:inherit}
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.6 3 3.6 5.6 3.6 8.4S14.6 17.4 12 20.4c-2.6-3-3.6-5.6-3.6-8.4S9.4 6.6 12 3.6z"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.4 8.4a4.6 4.6 0 01-6.5-6.5l8.8-8.8a3.1 3.1 0 014.4 4.4l-8.6 8.6a1.6 1.6 0 01-2.3-2.3l7.8-7.8"/></symbol>
+<symbol id="i-poll" viewBox="0 0 24 24"><path d="M6.5 19v-6.5"/><path d="M12 19V5.5"/><path d="M17.5 19v-9.5"/><path d="M4 19h16"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6.1 6.5-10.5a6.5 6.5 0 10-13 0C5.5 14.9 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
+<symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 2.6l2.6 1.9 3.2-.2.9 3.1 2.5 2-1.4 2.9.9 3.1-3 1.1-2 2.5-3.1-.9-3.1.9-2-2.5-3-1.1.9-3.1L3.3 9.4l2.5-2 .9-3.1 3.2.2z" fill="currentColor" stroke="none"/><path d="M8.6 12.2l2.3 2.3 4.5-4.7" stroke="#fff" stroke-width="2.1" fill="none"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4.2"/><path d="M6 4.6c3.4-1.6 6.4 1.4 9.8-.2v7.4c-3.4 1.6-6.4-1.4-9.8.2z"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M5 20h14"/><path d="M7 20V5a1.6 1.6 0 011.6-1.6h6.8A1.6 1.6 0 0117 5v15"/><path d="M13.6 12.2h.01"/></symbol>
+<symbol id="i-msg2" viewBox="0 0 24 24"><path d="M4.5 6.2A1.7 1.7 0 016.2 4.5h11.6a1.7 1.7 0 011.7 1.7v8a1.7 1.7 0 01-1.7 1.7H10l-4 3.4v-3.4H6.2a1.7 1.7 0 01-1.7-1.7z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-x-big" viewBox="0 0 24 24"><path d="M4.2 3.6l6.4 8.6-6.2 8.2"/><path d="M19.8 20.4L13.4 11.8l6.2-8.2"/><path d="M4.2 3.6h3.1L18.9 20.4h-3.1z"/></symbol>
 </defs></svg>
 
 <div class="load" id="load"><div class="sp"></div></div>
@@ -586,6 +791,29 @@ input,textarea{font:inherit}
    <div class="body pad" id="meBody"></div>
   </div>
 
+  <!-- پیوی پشتیبانی -->
+  <div class="page" id="vSupChat" hidden>
+   <div class="phead"><button class="ico away" id="supBack"><svg class="ic"><use href="#i-back"/></svg></button><b id="supTitle">پشتیبانی</b></div>
+   <div class="sup-head" id="supHead" style="margin:10px 12px 0"></div>
+   <div class="sup-chat">
+    <div class="sup-msgs" id="supMsgs"></div>
+    <div class="sup-acts" id="supActs" hidden>
+     <button class="acc" id="supBtnTicket"><svg class="ic"><use href="#i-flag"/></svg> ارسال گزارش</button>
+     <button id="supBtnPv"><svg class="ic"><use href="#i-msg2"/></svg> پیام شخصی به پشتیبانی</button>
+    </div>
+    <div class="sup-form" id="supForm" hidden>
+     <input id="supCode" maxlength="40" placeholder="کدِ اتاق (مثلاً a7k2m9qp)">
+     <textarea id="supTa" placeholder="پیامت را بنویس…"></textarea>
+     <div class="acts" style="margin:0">
+      <button class="acc" id="supSend"><svg class="ic"><use href="#i-send"/></svg> ارسال</button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- پروفایل -->
+  <div class="page" id="vProf" hidden></div>
+
   <!-- توییتر -->
   <div class="page" id="vX" hidden></div>
  </div>
@@ -604,11 +832,53 @@ input,textarea{font:inherit}
   <div class="rb"><b id="replyWho"></b><span id="replyTxt"></span></div>
  </div>
  <footer class="comp" id="comp" hidden>
-  <button class="rnd" id="pic" title="عکس"><svg class="ic"><use href="#i-image"/></svg></button>
-  <textarea id="ta" rows="1" placeholder="پیامت را بنویس…"></textarea>
+  <button class="rnd" id="pic" title="پیوست"><svg class="ic"><use href="#i-clip"/></svg></button>
+  <div class="ta-wrap"><textarea id="ta" rows="1" placeholder="پیامت را بنویس…"></textarea></div>
   <button class="rnd send" id="send" title="ارسال"><svg class="ic"><use href="#i-send"/></svg></button>
   <input type="file" id="file" accept="image/*" hidden>
  </footer>
+</div>
+
+<!-- شیتِ پیوست (سنجاق) -->
+<div class="sheet" id="shAttach" hidden>
+ <div class="sheet-bg" data-close="1"></div>
+ <div class="sheet-in">
+  <div class="grab"></div>
+  <h3><svg class="ic"><use href="#i-clip"/></svg> پیوست</h3>
+  <div class="att-grid">
+   <button class="att" id="attPhoto"><span class="att-ic"><svg class="ic"><use href="#i-image"/></svg></span><b>عکس</b><em>تا ۸۲۰ پیکسل</em></button>
+   <button class="att" id="attPoll"><span class="att-ic"><svg class="ic"><use href="#i-poll"/></svg></span><b>نظرسنجی</b><em>رأی‌گیری در گفتگو</em></button>
+   <button class="att" id="attLoc"><span class="att-ic"><svg class="ic"><use href="#i-pin"/></svg></span><b>مکان</b><em>ارسال موقعیت</em></button>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:12px">ویدیو و ویس به‌زودی.</p>
+ </div>
+</div>
+
+<!-- شیتِ نظرسنجی -->
+<div class="sheet" id="shPoll" hidden>
+ <div class="sheet-bg" data-close="1"></div>
+ <div class="sheet-in">
+  <div class="grab"></div>
+  <h3><svg class="ic"><use href="#i-poll"/></svg> نظرسنجی تازه</h3>
+  <div class="field"><input id="pollQ" maxlength="140" placeholder="پرسش…"><svg class="ic"><use href="#i-pen"/></svg></div>
+  <div id="pollOpts" class="poll-opts"></div>
+  <button class="ghost-line" id="pollAdd"><svg class="ic"><use href="#i-plus"/></svg> گزینهٔ تازه</button>
+  <div class="acts"><button class="acc" id="pollGo"><svg class="ic"><use href="#i-check"/></svg> ساختن و ارسال</button></div>
+ </div>
+</div>
+
+<!-- شیتِ مکان -->
+<div class="sheet" id="shLoc" hidden>
+ <div class="sheet-bg" data-close="1"></div>
+ <div class="sheet-in">
+  <div class="grab"></div>
+  <h3><svg class="ic"><use href="#i-pin"/></svg> ارسالِ موقعیت</h3>
+  <div class="loc-now" id="locNow"><div class="sk"></div><div class="sk" style="width:70%"></div></div>
+  <div class="acts">
+   <button class="acc" id="locSend"><svg class="ic"><use href="#i-send"/></svg> ارسالِ موقعیت</button>
+   <button id="locRefresh"><svg class="ic"><use href="#i-globe"/></svg> دوباره</button>
+  </div>
+ </div>
 </div>
 
 <!-- شیتِ گفتگوی تازه -->
@@ -691,7 +961,8 @@ const S={
  uid:'', id:'', name:'', chats:[], cur:null, msgs:[], reply:null,
  view:'list', mode:'off', tok:0, tt:{}, seen:{}, typingT:0, lastTyp:0, ackAt:0, ackTs:0, ackT:0,
  net:'pn', fail:0, filter:'', node:null, editId:null, lastOk:0,
- ava:{c:0,img:''}, peers:{}, tab:'msgs', notif:false, lastChat:null
+ ava:{c:0,img:''}, peers:{}, tab:'msgs', notif:false, lastChat:null,
+ poll:{}, loc:null, sup:null
 };
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
@@ -804,6 +1075,13 @@ function norm(env){
   t:String(env.t==null?'':env.t).slice(0,6000),img:(typeof env.img==='string'&&env.img.startsWith('data:image'))?env.img:'',
   rep:env.rep&&typeof env.rep==='object'?{i:String(env.rep.i||''),n:String(env.rep.n||'').slice(0,40),
    t:String(env.rep.t||'').slice(0,140)}:null,
+  poll:(env.poll&&typeof env.poll==='object'&&env.poll.q)?
+   {id:String(env.poll.id||i),q:String(env.poll.q).slice(0,140),
+    o:(Array.isArray(env.poll.o)?env.poll.o:[]).slice(0,8).map(x=>String(x).slice(0,60)),
+    v:(Array.isArray(env.poll.v)?env.poll.v:[]).map(Number)}:null,
+  loc:(env.loc&&typeof env.loc==='object')?
+   {la:String(env.loc.la||'').slice(0,12),lo:String(env.loc.lo||'').slice(0,12)}:null,
+  vote:env.vote?String(env.vote):'', opt:Number(env.opt), 
   ts:Number(env.ts)||Date.now()}}
 const once=i=>{if(S.seen[i])return false;S.seen[i]=1;return true};
 function prune(){if(Object.keys(S.seen).length<1200)return;S.seen={};S.msgs.forEach(m=>S.seen[m.i]=1)}
@@ -818,6 +1096,14 @@ function handle(env,code){
 
  if(e.k==='typing'){if(here&&e.f!==S.id&&Date.now()-(e.ts||0)<7000)showTyping();return}
  if(e.k==='read'){markRead(e.ts,code);return}
+ if(e.k==='vote'){
+  const m=S.msgs.find(x=>x.i===e.vote);
+  if(m&&m.poll){m.poll.v=m.poll.v||m.poll.o.map(()=>0);
+   if(!m.poll.vv)m.poll.vv={};
+   if(!m.poll.vv[e.f]){m.poll.vv[e.f]=e.opt;
+    m.poll.v[e.opt]=(Number(m.poll.v[e.opt])||0)+1;
+    saveMsgs();if(S.view==='chat'&&S.cur&&S.cur.c===code)renderMsgs()}}
+  return}
  if(e.k==='av'){learnPeer(e.f,e.n,e.av,e.img);saveMsgs();
   if(S.view==='list')renderList();if(S.view==='chat')renderMsgs();return}
  if(e.k==='info'){
@@ -852,6 +1138,7 @@ function storeMsg(code,e){
 
 function setLast(code,e){
  const c=S.chats.find(x=>x.c===code);if(!c)return;
+ if(e&&e.f&&e.f!==S.id&&!c.peer)c.peer=e.f;
  c.last=e.img&&!e.t?'عکس':short(e.t,70);c.ts=e.ts;
  S.chats.sort((a,b)=>(b.ts||0)-(a.ts||0));saveChats()}
 
@@ -981,6 +1268,7 @@ async function openChat(code){
  /* از همین لحظه مشترک می‌شویم؛ هر پیامی که در فاصله‌ی تاریخچه تا اتصال بیاید هم می‌رسد */
  if(!S.tt.__all)S.tt.__all=String((Date.now()-2000)*10000);
  $('#vList').hidden=true;$('#vChat').hidden=false;$('#comp').hidden=false;
+ const tb0=$('#tabbar');if(tb0)tb0.hidden=true;
  $('#hBack').hidden=false;setHdrBack('chat');$('#hMenu').hidden=false;$('#hLogo').classList.add('plain');
  renderChat();
  await catchUp(ch.c);
@@ -1009,14 +1297,14 @@ function status(t,on){const s=$('#hSub'),d=$('#hDot');if(s)s.textContent=t;if(d)
 
 function pinHtml(kind){
  const isShop=kind==='shop';
- const t=isShop?'شاپ آسترا':'پشتیبانی';
- const sub=isShop?'محصولات و خدماتِ ویژه':'پاسخ‌گویی و راهنما';
+ const t=isShop?'شاپ آسترا':'پشتیبانی آسترا';
+ const sub=isShop?'فروشگاهِ رسمی · به‌زودی':'پاسخ‌گویی رسمی · تا ۲۴ ساعت';
  const ic=isShop?'i-bag':'i-life';
  const cl=isShop?'pin shop':'pin sup';
  return '<button class="'+cl+'" data-pin="'+kind+'">'
   +'<span class="pin-ic"><svg class="ic"><use href="#'+ic+'"/></svg></span>'
-  +'<span class="pin-tx"><b>'+t+'</b><em>'+sub+'</em></span>'
-  +'<span class="pin-soon">در حال ساخت</span></button>'}
+  +'<span class="pin-tx"><b>'+t+' '+VF+'</b><em>'+sub+'</em></span>'
+  +'<span class="pin-soon'+(isShop?' shop':'')+'">'+(isShop?'رسمی':'پاسخ‌گو')+'</span></button>'}
 
 let pinsSig='';
 function renderPins(q){
@@ -1050,8 +1338,9 @@ function renderList(){
   +items.map((c,i)=>{
   const u=getUnread(c.c);
   return `<div class="row" data-c="${esc(c.c)}" style="animation-delay:${i*34}ms">
-   <div class="ava ${variant(c.c)}">${esc(String(c.n||'گ').trim().charAt(0)||'گ')}</div>
-   <div class="row-mid"><b>${esc(c.n||'گفتگو')}</b><em>${c.last?esc(short(c.last,46)):'برای شروع پیام بفرست'}</em></div>
+   ${(()=>{const pa=peerAva(c.peer,c.n);
+     return '<div class="ava '+(pa.img?'':avaClass(pa.c))+'">'+(pa.img?'<img src="'+esc(pa.img)+'" alt="">':esc(String(pa.name||'گ').trim().charAt(0)||'گ'))+'</div>'})()}
+   <div class="row-mid"><b>${esc(peerAva(c.peer,c.n).name||c.n||'گفتگو')}</b><em>${c.last?esc(short(c.last,46)):'برای شروع پیام بفرست'}</em></div>
    <div class="row-end">${c.ts?`<time>${esc(clock(c.ts))}</time>`:''}${u?`<span class="badge">${fa(u)}</span>`:''}</div>
   </div>`}).join('')+'</div>';
  box.querySelectorAll('.row').forEach(r=>{
@@ -1084,10 +1373,12 @@ function renderMsgs(){
   let inner='';
   if(m.rep&&m.rep.i)inner+=`<div class="rep-q"><b>${esc(short(m.rep.n||'پاسخ',14))}</b><span>${esc(m.rep.t||'')}</span></div>`;
   if(m.img)inner+=`<img src="${esc(m.img)}" alt="عکس" loading="lazy">`;
+  if(m.poll)inner+=pollHtml(m.poll);
+  if(m.loc)inner+=locHtml(m.loc);
   if(m.t)inner+=esc(m.t);
   html+=`<div class="m ${me?'me':'you'}" data-i="${esc(m.i)}">
    <div class="m-a ${pa.cls}">${pa.img?`<img src="${esc(pa.img)}" alt="">`:''}${pa.img?'':esc(String(pa.name||'م').trim().charAt(0)||'م')}</div>
-   <div class="bub${m.rep&&m.rep.i?' rep':''}">${inner||'<span style="opacity:.6">(خالی)</span>'}</div>
+   <div class="bub${m.rep&&m.rep.i?' rep':''}${m.poll||m.loc?' flat':''}">${inner||'<span style="opacity:.6">(خالی)</span>'}</div>
    <div class="meta">${me?'':`<b>${esc(short(m.n||'مهمان',18))}</b>`}<span>${esc(clock(m.ts))}</span>
    ${me?`<span class="st ${m.st==='read'?'read':(m.st==='sent'?'ok':'')}"><svg class="ic"><use href="#${stIcon}"/></svg></span>`:''}</div>
   </div>`});
@@ -1098,6 +1389,8 @@ function renderMsgs(){
  }
  box.innerHTML=html;
  const cc=$('#copyCode');if(cc)cc.onclick=()=>copy(S.cur?S.cur.c:'');
+ box.querySelectorAll('.poll-o').forEach(b=>{
+  b.onclick=(ev)=>{ev.stopPropagation();votePoll(b.dataset.poll,Number(b.dataset.opt))}});
  box.querySelectorAll('.bub').forEach(b=>{
   let lt=0,tm=null;
   const find=()=>S.msgs.find(x=>x.i===b.closest('.m').dataset.i);
@@ -1160,6 +1453,8 @@ async function pushMsg(p){
  const now=Date.now();
  const env={k:'m',i:tail(),f:S.id,n:S.name||'مهمان',t:p.t||'',ts:now};
  if(p.img){env.img=p.img}
+ if(p.poll){env.poll={id:env.i,q:p.poll.q,o:p.poll.o,v:p.poll.o.map(()=>0)}}
+ if(p.loc){env.loc=p.loc}
  if(S.reply){env.rep=S.reply}
  const local={...env,st:'send'};
  S.msgs.push(local);S.msgs.sort((a,b)=>a.ts-b.ts);once(env.i);
@@ -1181,6 +1476,86 @@ async function retryMsg(){
   await pub(chan(S.cur.c),{k:'m',i:m.i,f:S.id,n:S.name||'مهمان',t:m.t||'',ts:m.ts,...(m.img?{img:m.img}:{})});
   m.st='sent';renderMsgs();saveMsgs();status('متصل',true);toast('فرستاده شد')}
  catch(e){m.st='fail';renderMsgs();saveMsgs();toast('باز هم ارسال نشد')}}
+
+/* ═════════ پیوست: نظرسنجی و مکان ═════════ */
+let POLL_N=0;
+function addPollOpt(v){
+ const host=$('#pollOpts');if(!host)return;
+ POLL_N++;
+ const row=document.createElement('div');row.className='poll-opt';
+ row.innerHTML='<input maxlength="60" placeholder="گزینهٔ '+fa(POLL_N)+'…" value="'+esc(v||'')+'">'
+  +'<button type="button" title="حذف"><svg class="ic"><use href="#i-x"/></svg></button>';
+ const btn=row.querySelector('button');
+ btn.onclick=()=>{if(host.querySelectorAll('.poll-opt').length<=2){toast('دست‌کم دو گزینه لازم است');return}
+  row.remove();renumOpts()};
+ host.appendChild(row)}
+
+function renumOpts(){
+ $$('#pollOpts .poll-opt input').forEach((el,i)=>{el.placeholder='گزینهٔ '+fa(i+1)+'…'})}
+
+function openPoll(){
+ $('#pollQ').value='';$('#pollOpts').innerHTML='';POLL_N=0;
+ addPollOpt('');addPollOpt('');
+ openSheet('#shPoll');
+ setTimeout(()=>{const q=$('#pollQ');if(q)q.focus()},260)}
+
+async function sendPoll(){
+ const q=String($('#pollQ').value||'').trim();
+ if(q.length<2){toast('پرسش را بنویس');return}
+ const opts=$$('#pollOpts .poll-opt input').map(e=>String(e.value||'').trim()).filter(x=>x.length);
+ if(opts.length<2){toast('دست‌کم دو گزینه لازم است');return}
+ if(opts.length>8)return toast('حداکثر ۸ گزینه');
+ closeSheets();buzz();
+ await pushMsg({t:'',poll:{q:q.slice(0,140),o:opts.map(x=>x.slice(0,60))}})}
+
+function openLoc(){
+ const box=$('#locNow');if(box)box.innerHTML='<div class="sk"></div><div class="sk" style="width:70%"></div>';
+ openSheet('#shLoc');
+ if(!navigator.geolocation||!navigator.geolocation.getCurrentPosition){
+  if(box)box.innerHTML='<b style="color:var(--a3)">موقعیت در این دستگاه در دسترس نیست</b>';
+  return}
+ navigator.geolocation.getCurrentPosition(
+  pos=>{S.loc={la:+pos.coords.latitude.toFixed(5),lo:+pos.coords.longitude.toFixed(5)};
+   if(box)box.innerHTML='<div>موقعیتِ فعلیِ تو آماده است</div><b>'+S.loc.la+', '+S.loc.lo+'</b>'+
+    '<div style="font-size:10.8px;color:var(--mut);margin-top:6px">با زدنِ «ارسالِ موقعیت» برای طرف فرستاده می‌شود.</div>'},
+  ()=>{if(box)box.innerHTML='<b style="color:var(--a3)">اجازهٔ دسترسی به موقعیت داده نشد</b>'+
+   '<div style="font-size:11px;color:var(--mut);margin-top:6px">از تنظیماتِ مرورگر اجازه بده و دوباره تلاش کن.</div>'},
+  {enableHighAccuracy:false,timeout:8000,maximumAge:60000})}
+
+async function sendLoc(){
+ if(!S.loc){toast('موقعیت آماده نشده؛ «دوباره» را بزن');return}
+ closeSheets();buzz();
+ await pushMsg({t:'',loc:S.loc})}
+
+/* ═════════ پیوست‌ها در پیام ═════════ */
+function pollHtml(p){
+ const tot=(p.v||[]).reduce((a,b)=>a+(Number(b)||0),0);
+ const my=S.poll&&S.poll[p.id]; 
+ return '<div class="poll"><div class="poll-q">'+esc(p.q)+'</div>'
+  +p.o.map((t,i)=>{
+   const c=Number((p.v||[])[i])||0;
+   const pc=tot?Math.round(c*100/tot):0;
+   return '<button class="poll-o'+(my===i?' sel':'')+'" data-poll="'+esc(p.id)+'" data-opt="'+i+'">'
+    +'<span class="bar" style="width:'+(my!==undefined||tot?pc:0)+'%"></span>'
+    +'<span>'+esc(t)+'</span><b>'+fa(pc)+'٪</b></button>'}).join('')
+  +'<div class="poll-f"><svg class="ic" style="width:12px;height:12px"><use href="#i-poll"/></svg>'
+   +fa(tot)+' رأی'+(my!==undefined?' · رأیِ تو ثبت شد':'')+'</div></div>'}
+
+function locHtml(l){
+ return '<div class="loc-card">'
+  +'<div class="loc-map"><svg class="ic"><use href="#i-pin"/></svg></div>'
+  +'<div class="loc-t">موقعیتِ ارسالی<b>'+esc(l.la)+', '+esc(l.lo)+'</b></div></div>'}
+
+function votePoll(id,idx){
+ const code=S.cur&&S.cur.c;if(!code)return;
+ const m=S.msgs.find(x=>x.i===id);if(!m||!m.poll)return;
+ S.poll=S.poll||{};
+ if(S.poll[id]!==undefined){toast('رأیِ خودت را دادی');return}
+ S.poll[id]=idx;
+ m.poll.v=m.poll.v||m.poll.o.map(()=>0);
+ m.poll.v[idx]=(Number(m.poll.v[idx])||0)+1;
+ saveMsgs();renderMsgs();buzz();
+ pub(chan(code),{k:'vote',i:tail(),f:S.id,vote:id,opt:idx,ts:Date.now()}).catch(()=>{})}
 
 /* ---------- شیت‌ها ---------- */
 function openSheet(sel){const s=$(sel);if(!s)return;s.hidden=false;
@@ -1230,6 +1605,7 @@ function showList(){
  ['vSupport','vShop','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const hd=document.querySelector('.hdr');if(hd)hd.hidden=false;
  setHdrBack('list');
+ const tb1=$('#tabbar');if(tb1&&S.name)tb1.hidden=false;
  const tb=$('#tabbar');if(tb)Array.from(tb.querySelectorAll('.tab')).forEach(b=>b.classList.toggle('on',b.dataset.tab==='msgs'));
  $('#vList').hidden=false;$('#vChat').hidden=true;$('#comp').hidden=true;
  $('#hBack').hidden=true;$('#hMenu').hidden=true;
@@ -1396,56 +1772,217 @@ function openSoon(kind){
  const p=el&&el.querySelector('.phead b');if(p)p.textContent=kind==='shop'?'شاپ آسترا':'پشتیبانی';
  tgBack()}
 
+const VF='<span class="vf"><svg class="ic"><use href="#i-verified"/></svg></span>';
+
+function buildSupport(){
+ const h=$('#supBody');if(!h)return;
+ h.innerHTML=''
+ +'<div class="sup-head">'
+  +'<div class="sup-ava"><svg class="ic"><use href="#i-life"/></svg></div>'
+  +'<div class="sup-tx"><b>پشتیبانی آسترا '+VF+'</b><em>رسمی · پاسخ تا ۲۴ ساعت</em></div>'
+  +'<svg class="lch ic" style="width:17px;height:17px;color:var(--mut)"><use href="#i-chev"/></svg>'
+ +'</div>'
+ +'<div class="card">'
+  +'<button class="lrow2" id="supTicket"><span class="lic amber"><svg class="ic"><use href="#i-flag"/></svg></span>'
+   +'<span class="ltx"><b>ارسال گزارش</b><em>مشکل، باگ یا تخلف را گزارش بده</em></span>'
+   +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
+  +'<button class="lrow2" id="supPv"><span class="lic green"><svg class="ic"><use href="#i-msg2"/></svg></span>'
+   +'<span class="ltx"><b>پیام شخصی به پشتیبانی</b><em>پیوی مستقیم با تیمِ آسترا</em></span>'
+   +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
+ +'</div>'
+ +'<div class="card" style="margin-top:10px">'
+  +'<button class="lrow2" id="supProf"><span class="lic"><svg class="ic"><use href="#i-user"/></svg></span>'
+   +'<span class="ltx"><b>پروفایل پشتیبانی</b><em>رسمی می‌باشد</em></span>'
+   +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
+ +'</div>'
+ +'<p class="sup-lede">پیام‌هایی که می‌فرستی مستقیم به تیمِ آسترا می‌رسد.<br>'
+  +'پاسخ‌ها تا ۲۴ ساعتِ آینده برایت ارسال می‌شود.</p>';
+ const t=$('#supTicket'),pv=$('#supPv'),pr=$('#supProf');
+ if(t)t.onclick=()=>{buzz();openSupForm('ticket')};
+ if(pv)pv.onclick=()=>{buzz();openSupStart()};
+ if(pr)pr.onclick=()=>{buzz();openProfile('support')}}
+
+/* استارتِ پشتیبانی: سلام + دو دکمه (ارسال گزارش / پیام شخصی به پشتیبانی) */
+function openSupStart(){
+ S.sup={kind:'start',msgs:null,started:false};
+ $('#vSupport').hidden=true;
+ const el=$('#vSupChat');if(el)el.hidden=false;
+ const tb0=$('#tabbar');if(tb0)tb0.hidden=true;
+ buildSupChat()}
+
+function openSupForm(kind){
+ const isRep=kind==='ticket';
+ S.sup={kind:kind,started:true,msgs:[{f:'bot',t:'سلام '+esc(S.name||'دوستِ من')+'، خوش آمدید!<br>'
+   +(isRep?'این گزارش مستقیم به تیمِ آسترا می‌رسد. مشکل را کامل بنویس؛ اگر مربوط به یک گفتگوست، کدِ اتاق را هم بگذار.'
+   :'پیامِ شخصی‌ات مستقیم به تیمِ آسترا می‌رسد. هر سؤالی داری بپرس.')}]};
+ buildSupChat()}
+
+function buildSupChat(){
+ const isRep=S.sup&&S.sup.kind==='ticket';
+ const isStart=!S.sup||S.sup.kind==='start'||!S.sup.started;
+ const box=$('#supMsgs');
+ const form=$('#supForm');
+ const acts=$('#supActs');
+ if(isStart){
+  /* صفحهٔ استارت: سلام‌وخوش‌آمد + دو دکمه */
+  if(box)box.innerHTML='<div class="smsg bot">سلام '+esc(S.name||'دوستِ من')+'، خوش آمدید!'
+   +'<time>'+esc(clock(Date.now()))+'</time></div>'
+   +'<div class="smsg bot">چه کمکی از دستم بر می‌آید؟<time>'+esc(clock(Date.now()))+'</time></div>';
+  if(form)form.hidden=true;
+  if(acts)acts.hidden=false;
+  $('#supTitle').textContent='پشتیبانی';
+  $('#supHead').innerHTML='<div class="sup-ava" style="width:38px;height:38px;border-radius:13px"><svg class="ic" style="width:19px;height:19px"><use href="#i-life"/></svg></div>'
+   +'<b style="display:flex;align-items:center;gap:6px">پشتیبانی آسترا '+VF+'</b>';
+  return}
+ if(acts)acts.hidden=true;
+ if(form)form.hidden=false;
+ if(box){
+  box.innerHTML=(S.sup.msgs||[]).map(m=>
+   '<div class="smsg '+(m.f==='bot'?'bot':'me')+'">'+m.t
+    +'<time>'+esc(clock(m.ts||Date.now()))+'</time></div>').join('');
+  box.scrollTop=box.scrollHeight}
+ $('#supTitle').textContent=isRep?'ارسال گزارش':'پیام شخصی به پشتیبانی';
+ const ci=$('#supCode');if(ci)ci.hidden=!isRep;
+ $('#supHead').innerHTML='<div class="sup-ava" style="width:38px;height:38px;border-radius:13px"><svg class="ic" style="width:19px;height:19px"><use href="#i-life"/></svg></div>'
+  +'<b style="display:flex;align-items:center;gap:6px">پشتیبانی آسترا '+VF+'</b>'}
+
+function sendSup(){
+ if(!S.sup||!S.sup.started)return;
+ const ta=$('#supTa');if(!ta)return;
+ const isRep=S.sup.kind==='ticket';
+ const t=String(ta.value||'').trim();
+ const code=String(($('#supCode')||{}).value||'').trim();
+ if(isRep&&code.length<4){toast('کدِ اتاق را وارد کن');return}
+ if(t.length<3){toast('متن را کامل‌تر بنویس');return}
+ ta.value='';buzz();
+ S.sup.msgs.push({f:'me',t:esc(t).replace(/\n/g,'<br>'),ts:Date.now()});
+ if(isRep&&code){S.sup.ticket='t-'+tail();S.sup.room=lower(code)}
+ buildSupChat();
+ setTimeout(()=>{if(!S.sup)return;
+  S.sup.msgs.push({f:'bot',t:'پیام شما دریافت شد و در حال بررسی می‌باشد. پاسخ طی ۲۴ ساعت آینده خدمت شما اعلام می‌شود.'
+   +(S.sup.ticket?'<br><span style="font-size:11px;color:var(--mut)">شمارهٔ پیگیری: <b style="direction:ltr;display:inline">'+S.sup.ticket+'</b></span>':'')});
+  buildSupChat()},700)}
+
+function closeSup(){
+ S.sup=null;
+ const el=$('#vSupChat');if(el)el.hidden=true;
+ const sup=$('#vSupport');if(sup)sup.hidden=false;
+ const tb0=$('#tabbar');if(tb0)tb0.hidden=false;
+ buildSupport()}
+
+/* پروفایلِ عمومی: پشتیبانی / شاپ آسترا */
+function openProfile(kind){
+ const isSup=kind==='support';
+ const name=isSup?'پشتیبانی آسترا':'شاپ آسترا';
+ const id=isSup?'@AstraSupport':'@AstraShop';
+ const bio=isSup
+  ?'پشتیبانیِ رسمیِ پیام‌رسان آسترا.<br>گزارشِ مشکل، تخلف و پاسخ به پرسش‌ها — تا ۲۴ ساعت.'
+  :'فروشگاهِ رسمیِ آسترا.<br>محصولات و خدماتِ ویژه — به‌زودی.';
+ S.prof={kind:kind};
+ $('#vSupport').hidden=true;$('#vShop').hidden=true;$('#vProf').hidden=false;
+ $('#vProf').innerHTML=''
+ +'<div class="phead"><button class="ico away" data-back="1" id="profBack"><svg class="ic"><use href="#i-back"/></svg></button><b>پروفایل</b></div>'
+ +'<div class="body pad">'
+  +'<div class="prof-hero">'
+   +'<div class="prof-ava '+(isSup?'sup':'shop')+'">'
+    +(isSup?'<svg class="ic" style="width:46px;height:46px"><use href="#i-life"/></svg>':'<svg class="ic" style="width:46px;height:46px"><use href="#i-bag"/></svg>')
+   +'</div>'
+   +'<div class="prof-name">'+name+' '+VF+'</div>'
+   +'<div class="prof-badge '+(isSup?'official':'off')+'">'
+    +'<svg class="ic"><use href="#i-verified"/></svg> '+(isSup?'حسابِ رسمی':'به‌زودی')+'</div>'
+   +'<div class="prof-sub">'+id+'</div>'
+   +'<div class="prof-bio">'+bio+'</div>'
+  +'</div>'
+ +'</div>';
+ const pb=$('#profBack');if(pb)pb.onclick=()=>{buzz();closeProfile()}}
+
+function closeProfile(){
+ const el=$('#vProf');if(el)el.hidden=true;
+ const kind=S.prof&&S.prof.kind;S.prof=null;
+ if(kind==='support'){$('#vSupport').hidden=false;buildSupport()}
+ else{$('#vShop').hidden=false;buildShop()}}
+
+function buildShop(){
+ const h=$('#shopBody');if(!h)return;
+ h.innerHTML=''
+ +'<div class="sup-head" style="background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 15%,transparent),color-mix(in srgb,var(--ink) 11%,transparent))">'
+  +'<div class="sup-ava" style="background:linear-gradient(140deg,var(--a1),var(--ink))"><svg class="ic"><use href="#i-bag"/></svg></div>'
+  +'<div class="sup-tx"><b>شاپ آسترا '+VF+'</b><em>فروشگاهِ رسمی · به‌زودی</em></div>'
+ +'</div>'
+ +'<div class="card">'
+  +'<button class="lrow2" id="shopProf"><span class="lic violet"><svg class="ic"><use href="#i-user"/></svg></span>'
+   +'<span class="ltx"><b>پروفایل شاپ آسترا</b><em>رسمی می‌باشد</em></span>'
+   +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
+  +'<div class="lrow2" style="pointer-events:none"><span class="lic"><svg class="ic"><use href="#i-bag"/></svg></span>'
+   +'<span class="ltx"><b>محصولات</b><em>در حال ساخت</em></span></div>'
+  +'<div class="lrow2" style="pointer-events:none"><span class="lic"><svg class="ic"><use href="#i-spark"/></svg></span>'
+   +'<span class="ltx"><b>خدماتِ ویژه</b><em>در حال ساخت</em></span></div>'
+ +'</div>'
+ +'<div class="soon" style="padding-top:20px">'
+  +'<div class="soon-ic"><svg class="ic"><use href="#i-bag"/></svg></div>'
+  +'<h2>در حال ساخت</h2>'
+  +'<p>فروشگاهِ آسترا هنوز آماده نیست.<br>به‌زودی محصولات و خدماتِ ویژه همین‌جا نمایش داده می‌شود.</p>'
+  +'<div class="bar"><i></i></div>'
+ +'</div>';
+ const sp=$('#shopProf');if(sp)sp.onclick=()=>{buzz();openProfile('shop')}}
+
 function buildSoonPages(){
- soonPage('#supBody','i-life','در حال ساخت',
-  'بخشِ پشتیبانیِ آسترا هنوز آماده نیست.<br>به‌زودی همین‌جا می‌توانی پیام بفرستی و پاسخِ سریع بگیری.');
- soonPage('#shopBody','i-bag','در حال ساخت',
-  'فروشگاهِ آسترا هنوز آماده نیست.<br>به‌زودی محصولات و خدماتِ ویژه همین‌جا نمایش داده می‌شود.');
+ buildSupport();
+ buildShop();
  const x=$('#vX');if(x){
   x.innerHTML='<div class="phead"><button class="ico away" id="pHeadBack" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>توییتر</b></div><div class="body flush" id="xBody"></div>';
   soonPage('#xBody','i-lock','قفل است','این بخش قفل است.<br>به‌زودی باز می‌شود.')}}
 function buildSet(){
  const h=$('#setBody');if(!h)return;
  const dark=document.documentElement.getAttribute('data-theme')!=='light';
+ const nm=esc(S.name||'مهمان');
  h.innerHTML=''
+ +'<div class="set-top">'
+  +'<div class="st-ava '+avaClass(S.ava.c)+'" id="setAva">'
+   +(S.ava.img?'<img src="'+esc(S.ava.img)+'" alt="">':esc(String(S.name||'آ').trim().charAt(0)||'آ'))
+  +'</div>'
+  +'<div class="st-tx"><b>'+nm+'</b><em>'+esc(S.id||'')+'</em></div>'
+  +'<button class="ico away" id="setGoMe" style="border-radius:12px"><svg class="ic"><use href="#i-chev"/></svg></button>'
+ +'</div>'
  +'<div class="sec-t"><svg class="ic"><use href="#i-palette"/></svg> نمایش</div>'
  +'<div class="card">'
   +'<button class="lrow2" id="setTheme"><span class="lic"><svg class="ic"><use href="#'+(dark?'i-moon':'i-sun')+'"/></svg></span>'
-   +'<span class="ltx"><b>تمِ '+(dark?'تاریک':'روشن')+'</b><em>تغییرِ ظاهرِ برنامه</em></span>'
+   +'<span class="ltx"><b>تمِ '+(dark?'تاریک':'روشن')+'</b><em>ظاهرِ برنامه</em></span>'
    +'<span class="sw'+(dark?' on':'')+'"></span></button>'
   +'<button class="lrow2" id="setNotif"><span class="lic"><svg class="ic"><use href="#i-bell"/></svg></span>'
    +'<span class="ltx"><b>اعلانِ پیام‌های تازه</b><em>'+(S.notif?'روشن است':'خاموش است')+'</em></span>'
-   +'<span class="sw'+(S.notif?' on':'')+'" id="swNotif"></span></button>'
+   +'<span class="sw'+(S.notif?' on':'')+'"></span></button>'
  +'</div>'
- +'<div class="sec-t"><svg class="ic"><use href="#i-gear"/></svg> داده‌ها</div>'
+ +'<div class="sec-t"><svg class="ic"><use href="#i-gear"/></svg> حساب و داده</div>'
  +'<div class="card">'
   +'<button class="lrow2" id="setMe"><span class="lic"><svg class="ic"><use href="#i-user"/></svg></span>'
-   +'<span class="ltx"><b>حساب کاربری</b><em>نام و عکسِ پروفایل</em></span>'
+   +'<span class="ltx"><b>حساب کاربری</b><em>نام، عکس و رنگِ پروفایل</em></span>'
    +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
-  +'<button class="lrow2 danger" id="setWipe"><span class="lic"><svg class="ic"><use href="#i-broom"/></svg></span>'
-   +'<span class="ltx"><b>پاک‌کردنِ داده‌های این دستگاه</b><em>گفتگوها، نام و تنظیمات</em></span>'
+  +'<button class="lrow2" id="setWipe"><span class="lic amber"><svg class="ic"><use href="#i-broom"/></svg></span>'
+   +'<span class="ltx"><b>پاک‌کردنِ داده‌های دستگاه</b><em>گفتگوها، نام و تنظیمات</em></span>'
    +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
  +'</div>'
  +'<div class="sec-t"><svg class="ic"><use href="#i-info"/></svg> درباره</div>'
  +'<div class="card">'
   +'<div class="lrow2" style="pointer-events:none"><span class="lic"><svg class="ic"><use href="#i-spark"/></svg></span>'
-   +'<span class="ltx"><b>پیام‌رسان آسترا</b><em>نسخهٔ ۲.۰ — اپِ مستقل</em></span></div>'
+   +'<span class="ltx"><b>پیام‌رسان آسترا</b><em>نسخهٔ ۳.۰ — اپِ مستقل</em></span></div>'
   +'<div class="lrow2" style="pointer-events:none"><span class="lic"><svg class="ic"><use href="#i-globe"/></svg></span>'
    +'<span class="ltx"><b>اتصال</b><em>'+(S.net==='pn'?'رلهٔ اصلی':'رلهٔ جایگزین')+'</em></span></div>'
  +'</div>';
  const st=$('#setTheme');if(st)st.onclick=()=>{toggleTheme();buildSet()};
  const sn=$('#setNotif');if(sn)sn.onclick=async()=>{
   if(!window.Notification){toast('این مرورگر اعلان ندارد');return}
-  try{
-   const p=await Notification.requestPermission();
+  try{const p=await Notification.requestPermission();
    S.notif=p==='granted';lsSet(K.notif,S.notif?'1':'0');
    toast(S.notif?'اعلان‌ها فعال شد':'اعلان‌ها رد شد');buildSet()}
   catch(e){toast('اعلان در دسترس نیست')}};
  const sm=$('#setMe');if(sm)sm.onclick=()=>setTab('me');
+ const gm=$('#setGoMe');if(gm)gm.onclick=()=>{buzz();setTab('me')};
  const sw=$('#setWipe');if(sw)sw.onclick=()=>{
   if(!confirm('همهٔ داده‌های این دستگاه پاک شود؟ (گفتگوها، نام، عکس پروفایل)'))return;
   try{Object.keys(localStorage).filter(k=>k.indexOf('ax_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
-  location.reload()}}
+  location.reload()}
+}
 function buildMe(){
  const h=$('#meBody');if(!h)return;
  const n=(S.chats||[]).length;
@@ -1555,9 +2092,17 @@ function bindAll(){
  const ta=$('#ta');
  ta.addEventListener('input',()=>{grow();typingSig()});
  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendText()}});
- $('#pic').onclick=()=>$('#file').click();
+ $('#pic').onclick=()=>{buzz();openSheet('#shAttach')};
+ $('#attPhoto').onclick=()=>{buzz();closeSheets();setTimeout(()=>$('#file').click(),160)};
+ $('#attPoll').onclick=()=>{buzz();closeSheets();setTimeout(openPoll,160)};
+ $('#attLoc').onclick=()=>{buzz();closeSheets();setTimeout(openLoc,160)};
  $('#file').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)sendImage(f);e.target.value=''};
  $('#replyX').onclick=clearReply;
+ $('#pollAdd').onclick=()=>{if($$('#pollOpts .poll-opt').length>=8){toast('حداکثر ۸ گزینه');return}buzz();addPollOpt('')};
+ $('#pollGo').onclick=sendPoll;
+ $('#pollQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const i=$$('#pollOpts .poll-opt input')[0];if(i)i.focus()}};
+ $('#locSend').onclick=sendLoc;
+ $('#locRefresh').onclick=openLoc;
 
  $$('.sheet-bg').forEach(b=>b.onclick=()=>closeSheet(b.closest('.sheet')));
 
@@ -1620,6 +2165,13 @@ function bindAll(){
   if(S.view==='chat'&&S.cur){status('متصل',true);catchUp(S.cur.c);ack()}
   else syncUnread()});
  addEventListener('offline',()=>status('آفلاین — بدونِ اینترنت',false));
+
+ const sb=$('#supBack');if(sb)sb.onclick=()=>{buzz();closeSup()};
+ const bt=$('#supBtnTicket');if(bt)bt.onclick=()=>{buzz();openSupForm('ticket')};
+ const bp=$('#supBtnPv');if(bp)bp.onclick=()=>{buzz();openSupForm('pv')};
+ const ss=$('#supSend');if(ss)ss.onclick=sendSup;
+ const st2=$('#supTa');if(st2)st2.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendSup()}});
 
  /* دکمه‌ی بازگشت تلگرام */
  try{if(tg&&tg.BackButton){tg.BackButton.onClick(goBack);
