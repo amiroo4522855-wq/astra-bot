@@ -337,7 +337,7 @@ input,textarea{font:inherit}
 .shop-h1{font-size:16px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:5px;margin:0 0 3px}
 .shop-h1 .vf{width:15px;height:15px}
 .shop-sub{font-size:11.4px;color:var(--mut);line-height:1.9;margin:0}
-.shop-live{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:11px;width:100%;
+.shop-live{position:relative;overflow:hidden;display:flex;flex:0 0 auto;flex-direction:column;gap:11px;width:100%;min-height:196px;
  padding:15px 14px 13px;border-radius:22px;text-align:right;font-family:inherit;color:var(--tx);cursor:pointer;
  border:1px solid rgba(245,158,11,.36);
  background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(180,83,9,.08) 46%,transparent 92%);
@@ -348,6 +348,7 @@ input,textarea{font:inherit}
 .shop-live-glow{position:absolute;width:190px;height:190px;border-radius:50%;top:-108px;left:-56px;pointer-events:none;
  background:radial-gradient(closest-side,rgba(245,158,11,.42),transparent);filter:blur(10px);
  animation:shGlow 7s ease-in-out infinite alternate}
+.shop-live-top,.shop-live-meta,.shop-live-cta{flex:none}
 .shop-live-top{position:relative;display:flex;align-items:center;gap:12px}
 .shop-live-brand{display:block;font-size:20px;line-height:1.35}
 .shop-live-sub{display:block;font-size:11.3px;color:var(--mut);line-height:1.85;margin-top:2px}
@@ -427,6 +428,8 @@ input,textarea{font:inherit}
  border-radius:16px;border:1px dashed var(--line);background:var(--panel2)}
 .shop-note .ic{width:16px;height:16px;color:var(--a1);flex:none;margin-top:2px}
 .shop-note p{margin:0;font-size:11.2px;line-height:1.95;color:var(--mut)}
+/* این صفحه اسکرول می‌شود؛ کارت‌ها نباید در ستونِ flex فشرده و بریده شوند */
+#shopBody>.shop-hero,#shopBody>.sec-t,#shopBody>.shop-live,#shopBody>.shop-grid,#shopBody>.card,#shopBody>.shop-note{flex:0 0 auto}
 .sh-det{display:flex;align-items:center;gap:12px;padding:13px;border-radius:18px;border:1px solid var(--line2);
  background:var(--panel2);margin-bottom:12px}
 .sh-det .shop-ic{width:46px;height:46px;border-radius:16px}
@@ -836,6 +839,27 @@ input,textarea{font:inherit}
 .sup-form input{width:100%;background:var(--panel);border:1px solid var(--line2);
  border-radius:14px;padding:12px 14px;color:var(--tx);font-size:13.2px;outline:0;direction:ltr;text-align:center}
 .sup-form input:focus{border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 13%,transparent)}
+.req-intro{margin:-3px 2px 12px;color:var(--mut);font-size:12px;line-height:1.9}
+.req-option{width:100%;display:flex;align-items:center;gap:11px;text-align:right;padding:12px 11px;margin:0 0 8px;
+ border:1px solid var(--line2);border-radius:17px;background:var(--panel2);transition:transform .2s var(--e2),border-color .2s}
+.req-option:active{transform:scale(.985)}
+.req-option:hover{border-color:color-mix(in srgb,var(--a1) 42%,var(--line2))}
+.req-option>span:nth-child(2){flex:1;min-width:0}
+.req-option b,.req-option em{display:block}
+.req-option b{font-size:13px;font-weight:820}
+.req-option em{font-style:normal;font-size:11px;color:var(--mut);line-height:1.8;margin-top:2px}
+.req-ic{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;flex:none}
+.req-ic .ic{width:19px;height:19px}
+.req-ic.amber{background:rgba(245,158,11,.15);color:#f59e0b}
+.req-ic.blue{background:color-mix(in srgb,var(--a1) 15%,transparent);color:var(--a1)}
+.req-ic.violet{background:rgba(129,140,248,.15);color:#818cf8}
+.req-chevron{width:16px;height:16px;color:var(--mut);transform:rotate(180deg)}
+.req-privacy{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;margin:8px 0 12px;border-radius:13px;
+ background:var(--panel2);color:var(--mut);font-size:10.5px;line-height:1.8}
+.req-privacy .ic{width:15px;height:15px;color:var(--ok);flex:none;margin-top:2px}
+#supContact:not([hidden]){display:block;width:100%;margin:0 0 9px;padding:11px 13px;border:1px solid var(--line2);
+ border-radius:14px;background:var(--panel2);color:var(--tx);outline:0;font-size:12px}
+#supContact:focus{border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 13%,transparent)}
 .sup-lede{font-size:11.8px;color:var(--mut);line-height:2;padding:12px 4px 0;text-align:center}
 
 /* ═══════════ پین‌های پشتیبانی و شاپ ═══════════ */
@@ -1071,6 +1095,7 @@ input,textarea{font:inherit}
     <div class="sup-form" id="supForm" hidden>
      <input id="supCode" maxlength="40" placeholder="کدِ اتاق (مثلاً a7k2m9qp)">
      <textarea id="supTa" placeholder="پیامت را بنویس…"></textarea>
+     <input id="supContact" maxlength="120" placeholder="راه ارتباطی (اختیاری)" hidden>
      <div class="acts" style="margin:0">
       <button class="acc" id="supSend"><svg class="ic"><use href="#i-send"/></svg> ارسال</button>
      </div>
@@ -1169,6 +1194,21 @@ input,textarea{font:inherit}
   <h3><svg class="ic"><use href="#i-key"/></svg> ورود به گفتگوی موجود</h3>
   <div class="field"><input id="joinCode" maxlength="90" placeholder="کدِ گفتگو یا لینکِ دعوت…" style="direction:ltr;text-align:center"><svg class="ic"><use href="#i-key"/></svg></div>
   <div class="acts"><button class="acc" id="joinGo"><svg class="ic"><use href="#i-back"/></svg> ورود به گفتگو</button></div>
+ </div>
+</div>
+
+<!-- شیتِ انتخابِ نوعِ درخواستِ پشتیبانی -->
+<div class="sheet" id="shRequests" hidden>
+ <div class="sheet-bg" data-close="1"></div>
+ <div class="sheet-in">
+  <div class="grab"></div>
+  <h3><svg class="ic"><use href="#i-file"/></svg> ثبت درخواست</h3>
+  <p class="req-intro">نوع درخواستت را انتخاب کن؛ تیم آسترا آن را در پنل مدیریت بررسی می‌کند.</p>
+  <button class="req-option" data-request="ads"><span class="req-ic amber"><svg class="ic"><use href="#i-flag"/></svg></span><span><b>ثبت تبلیغات</b><em>معرفی محصول، خدمت یا کمپین</em></span><svg class="ic req-chevron"><use href="#i-chev"/></svg></button>
+  <button class="req-option" data-request="shop"><span class="req-ic blue"><svg class="ic"><use href="#i-store"/></svg></span><span><b>ثبت شاپ در برنامه</b><em>معرفی فروشگاه یا کسب‌وکار برای نمایش در آسترا</em></span><svg class="ic req-chevron"><use href="#i-chev"/></svg></button>
+  <button class="req-option" data-request="collab"><span class="req-ic violet"><svg class="ic"><use href="#i-spark"/></svg></span><span><b>درخواست همکاری</b><em>پیشنهاد همکاری، ایده یا مشارکت</em></span><svg class="ic req-chevron"><use href="#i-chev"/></svg></button>
+  <div class="req-privacy"><svg class="ic"><use href="#i-lock"/></svg> اطلاعاتت فقط برای بررسی همین درخواست به تیم آسترا فرستاده می‌شود.</div>
+  <div class="acts"><button id="requestClose"><svg class="ic"><use href="#i-x"/></svg> بستن</button></div>
  </div>
 </div>
 
@@ -1587,7 +1627,7 @@ function status(t,on){const s=$('#hSub'),d=$('#hDot');if(s)s.textContent=t;if(d)
 function pinHtml(kind){
  const isShop=kind==='shop';
  const t=isShop?'شاپ آسترا':'پشتیبانی آسترا';
- const sub=isShop?'فروشگاهِ رسمی · به‌زودی':'پاسخ‌گویی رسمی · تا ۲۴ ساعت';
+ const sub=isShop?'KIKA SHOP · فروشگاهِ فعال':'پاسخ‌گویی رسمی · تا ۲۴ ساعت';
  const ic=isShop?'i-bag':'i-life';
  const cl=isShop?'pin shop':'pin sup';
  return '<button class="'+cl+'" data-pin="'+kind+'">'
@@ -1819,7 +1859,7 @@ function adminAutoLock(){
 function buildAdmin(){
  const el=$('#vAdmin');if(!el)return;
  el.innerHTML=''
- +'<div class="phead"><button class="ico away" id="admBack"><svg class="ic"><use href="#i-back"/></svg></button><b>گزارش‌ها</b>'
+ +'<div class="phead"><button class="ico away" id="admBack"><svg class="ic"><use href="#i-back"/></svg></button><b>مدیریتِ اصلیِ آسترا</b>'
   +'<button class="ico away" id="admRefresh" style="transform:rotate(180deg)"><svg class="ic"><use href="#i-reload"/></svg></button></div>'
  +'<div class="body pad" id="admBody"><div class="sk"></div><div class="sk" style="width:80%"></div></div>';
  const b=$('#admBack');if(b)b.onclick=()=>{buzz();closeAdmin()};
@@ -1832,16 +1872,18 @@ function renderAdmin(){
  if(!items.length){
   body.innerHTML='<div class="soon" style="padding:40px 18px">'
    +'<div class="soon-ic"><svg class="ic"><use href="#i-flag"/></svg></div>'
-   +'<h2>گزارشی نیست</h2><p>هر گزارش یا پیامِ تازه‌ای که به پشتیبانی برسد، همین‌جا نمایش داده می‌شود.</p></div>';
+   +'<h2>موردی نیست</h2><p>درخواست‌ها، گزارش‌ها و پیام‌های تازهٔ پشتیبانی در همین پنلِ مدیریتِ اصلی نمایش داده می‌شوند.</p></div>';
   return}
  body.innerHTML='<div class="sec-t"><svg class="ic"><use href="#i-flag"/></svg> '+fa(items.length)+' مورد</div>'
   +'<div class="card">'+items.map((m,i)=>{
-   const isRep=m.kind==='report';
+   const isRep=m.kind==='report',isReq=m.kind==='request';
+   const reqLabel=isReq?((SUP_REQUESTS[m.reqType]||{}).title||'درخواست'):'';
    return '<div class="lrow2" data-adm="'+esc(m.i)+'" style="animation:in .3s var(--e) both">'
-    +'<span class="lic '+(isRep?'amber':'green')+'"><svg class="ic"><use href="'+(isRep?'#i-flag':'#i-msg2')+'"/></svg></span>'
+    +'<span class="lic '+(isReq?'violet':(isRep?'amber':'green'))+'"><svg class="ic"><use href="'+(isReq?'#i-file':(isRep?'#i-flag':'#i-msg2'))+'"/></svg></span>'
     +'<span class="ltx"><b>'+esc(short(m.n||'مهمان',18))+(m.room?' <span style="font-size:10px;color:var(--mut);direction:ltr">#'+esc(m.room)+'</span>':'')+'</b>'
     +'<em>'+esc(short(m.t||'',72))+'</em>'
-    +'<em style="font-size:10px;color:var(--mut)">'+esc(clock(m.ts||Date.now()))+(m.kind==='report'?' · گزارش':' · پیام شخصی')+'</em></span>'
+    +(isReq?'<em style="font-size:10px;color:#a78bfa;font-weight:800">'+esc(reqLabel)+'</em>':'')
+    +'<em style="font-size:10px;color:var(--mut)">'+esc(clock(m.ts||Date.now()))+(isReq?' · درخواست':(isRep?' · گزارش':' · پیام شخصی'))+'</em></span>'
     +'<svg class="lch ic"><use href="#i-chev"/></svg></div>'}).join('')+'</div>';
  body.querySelectorAll('[data-adm]').forEach(row=>{
   row.onclick=()=>{buzz();openReply(row.dataset.adm)}})}
@@ -1857,6 +1899,7 @@ function openReply(id){
   +'<div style="font-size:13.6px;line-height:2.1;white-space:pre-wrap">'+esc(m.t||'')+'</div>'
   +'<div class="hint" style="direction:ltr;text-align:right">'+esc(m.f||'')+'</div>'
  +'</div>'
+ +(m.kind==='request'?'<div class="hint" style="margin-top:9px"><b>نوع درخواست:</b> '+esc((SUP_REQUESTS[m.reqType]||{}).title||'درخواست')+(m.contact?'<br><b>راه ارتباطی:</b> '+esc(m.contact):'')+'</div>':'')
  +'<div class="sec-t"><svg class="ic"><use href="#i-reply"/></svg> پاسخ به این مورد</div>'
  +'<div class="card" style="padding:12px">'
   +'<div class="field"><input id="admTa" maxlength="400" placeholder="پاسخِ تو…"><svg class="ic"><use href="#i-pen"/></svg></div>'
@@ -1884,7 +1927,7 @@ async function loadReports(force){
   list.forEach(env=>{try{
    const e=env&&typeof env==='object'?env:null;if(!e||e.k!=='sup')return;
    out.push({i:String(e.i||''),f:String(e.f||''),n:String(e.n||''),t:String(e.t||''),
-    room:String(e.room||''),kind:String(e.kind||'pv'),ts:Number(e.ts)||Date.now()})}catch(x){}});
+    room:String(e.room||''),kind:String(e.kind||'pv'),reqType:String(e.reqType||''),contact:String(e.contact||''),ts:Number(e.ts)||Date.now()})}catch(x){}});
   out.sort((a,b)=>(b.ts||0)-(a.ts||0));
   ADM.items=out.filter(x=>x.i);
   if(ADM.open)renderAdmin()}
@@ -2210,6 +2253,12 @@ function buildSupport(){
   +'<button class="lrow2" id="supPv"><span class="lic green"><svg class="ic"><use href="#i-msg2"/></svg></span>'
    +'<span class="ltx"><b>پیام شخصی به پشتیبانی</b><em>پیوی مستقیم با تیمِ آسترا</em></span>'
    +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
+  +'</div>'
+ +'<div class="sec-t"><svg class="ic"><use href="#i-spark"/></svg> همکاری با آسترا</div>'
+ +'<div class="card">'
+  +'<button class="lrow2" id="supRequests"><span class="lic violet"><svg class="ic"><use href="#i-file"/></svg></span>'
+   +'<span class="ltx"><b>ثبت درخواست</b><em>تبلیغات، ثبت شاپ یا درخواست همکاری</em></span>'
+   +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
  +'</div>'
  +'<div class="card" style="margin-top:10px">'
   +'<button class="lrow2" id="supProf"><span class="lic"><svg class="ic"><use href="#i-user"/></svg></span>'
@@ -2218,10 +2267,11 @@ function buildSupport(){
  +'</div>'
  +'<p class="sup-lede">پیام‌هایی که می‌فرستی مستقیم به تیمِ آسترا می‌رسد.<br>'
   +'پاسخ‌ها تا ۲۴ ساعتِ آینده برایت ارسال می‌شود.</p>';
- const t=$('#supTicket'),pv=$('#supPv'),pr=$('#supProf');
+ const t=$('#supTicket'),pv=$('#supPv'),pr=$('#supProf'),rq=$('#supRequests');
  if(t)t.onclick=()=>{buzz();openSupForm('ticket')};
  if(pv)pv.onclick=()=>{buzz();openSupStart()};
- if(pr)pr.onclick=()=>{buzz();openProfile('support')}}
+ if(pr)pr.onclick=()=>{buzz();openProfile('support')};
+ if(rq)rq.onclick=()=>{buzz();openSheet('#shRequests')}}
 
 /* استارتِ پشتیبانی: سلام + دو دکمه (ارسال گزارش / پیام شخصی به پشتیبانی) */
 function openSupStart(){
@@ -2231,15 +2281,38 @@ function openSupStart(){
  const tb0=$('#tabbar');if(tb0)tb0.hidden=true;
  buildSupChat()}
 
+const SUP_REQUESTS={
+ ads:{title:'ثبت تبلیغات',placeholder:'نام محصول یا خدمت، متن/لینک تبلیغ، مخاطب و زمان‌بندی را بنویس…'},
+ shop:{title:'ثبت شاپ در برنامه',placeholder:'نام فروشگاه، حوزهٔ فعالیت، توضیح کوتاه و لینک‌های مرتبط را بنویس…'},
+ collab:{title:'درخواست همکاری',placeholder:'ایده یا زمینهٔ همکاری، توانمندی‌ها و پیشنهادت را توضیح بده…'}
+};
+function openSupRequest(type){
+ const r=SUP_REQUESTS[type];if(!r)return;
+ closeSheet($('#shRequests'));
+ S.sup={kind:'request',reqType:type,started:true,msgs:[{f:'bot',t:'سلام '+esc(S.name||'دوستِ من')+'! این فرم برای <b>'+esc(r.title)+'</b> است. لطفاً جزئیات را کامل بنویس؛ راه ارتباطی هم اختیاری است.'}]};
+ const sup=$('#vSupport');if(sup)sup.hidden=true;
+ const chat=$('#vSupChat');if(chat)chat.hidden=false;
+ const tb=$('#tabbar');if(tb)tb.hidden=true;
+ buildSupChat();
+ const ta=$('#supTa');if(ta){ta.placeholder=r.placeholder;setTimeout(()=>ta.focus(),120)}
+ const contact=$('#supContact');if(contact){contact.hidden=false;contact.value=''}
+}
+
 function openSupForm(kind){
  const isRep=kind==='ticket';
  S.sup={kind:kind,started:true,msgs:[{f:'bot',t:'سلام '+esc(S.name||'دوستِ من')+'، خوش آمدید!<br>'
    +(isRep?'این گزارش مستقیم به تیمِ آسترا می‌رسد. مشکل را کامل بنویس؛ اگر مربوط به یک گفتگوست، کدِ اتاق را هم بگذار.'
    :'پیامِ شخصی‌ات مستقیم به تیمِ آسترا می‌رسد. هر سؤالی داری بپرس.')}]};
- buildSupChat()}
+ const sup=$('#vSupport');if(sup)sup.hidden=true;
+ const chat=$('#vSupChat');if(chat)chat.hidden=false;
+ const tb=$('#tabbar');if(tb)tb.hidden=true;
+ buildSupChat();
+ const contact=$('#supContact');if(contact){contact.hidden=true;contact.value=''}
+ const ta=$('#supTa');if(ta){ta.placeholder=isRep?'مشکل را کامل توضیح بده…':'پیامت را بنویس…';setTimeout(()=>ta.focus(),120)}}
 
 function buildSupChat(){
  const isRep=S.sup&&S.sup.kind==='ticket';
+ const isReq=S.sup&&S.sup.kind==='request';
  const isStart=!S.sup||S.sup.kind==='start'||!S.sup.started;
  const box=$('#supMsgs');
  const form=$('#supForm');
@@ -2262,8 +2335,10 @@ function buildSupChat(){
    '<div class="smsg '+(m.f==='bot'?'bot':'me')+'">'+m.t
     +'<time>'+esc(clock(m.ts||Date.now()))+'</time></div>').join('');
   box.scrollTop=box.scrollHeight}
- $('#supTitle').textContent=isRep?'ارسال گزارش':'پیام شخصی به پشتیبانی';
+ $('#supTitle').textContent=isRep?'ارسال گزارش':(isReq?('ثبت درخواست · '+(SUP_REQUESTS[S.sup.reqType]||{}).title):'پیام شخصی به پشتیبانی');
  const ci=$('#supCode');if(ci)ci.hidden=!isRep;
+ const ct=$('#supContact');if(ct)ct.hidden=!isReq;
+ const ta=$('#supTa');if(ta&&isReq)ta.placeholder=(SUP_REQUESTS[S.sup.reqType]||{}).placeholder||'جزئیات درخواست را بنویس…';
  $('#supHead').innerHTML='<div class="sup-ava" style="width:38px;height:38px;border-radius:13px"><svg class="ic" style="width:19px;height:19px"><use href="#i-life"/></svg></div>'
   +'<b style="display:flex;align-items:center;gap:6px">پشتیبانی آسترا '+VF+'</b>'}
 
@@ -2274,6 +2349,7 @@ function sendSup(){
  if(!S.sup||!S.sup.started)return;
  const ta=$('#supTa');if(!ta)return;
  const isRep=S.sup.kind==='ticket';
+ const isReq=S.sup.kind==='request';
  const t=String(ta.value||'').trim();
  const code=String(($('#supCode')||{}).value||'').trim();
  /* رمزِ پنل‌ها: بی‌صدا، بدون هیچ اثری در گفتگو */
@@ -2281,18 +2357,20 @@ function sendSup(){
  if(up==='2233S'){ta.value='';grow();openAdmin();return}
  if(up==='KIKA22'){ta.value='';grow();openKikaAdmin();return}
  if(isRep&&code.length<4){toast('کدِ اتاق را وارد کن');return}
- if(t.length<3){toast('متن را کامل‌تر بنویس');return}
+ if(t.length<(isReq?15:3)){toast(isReq?'جزئیاتِ درخواست را کامل‌تر بنویس':'متن را کامل‌تر بنویس');return}
  ta.value='';buzz();
- S.sup.msgs.push({f:'me',t:esc(t).replace(/\n/g,'<br>'),ts:Date.now()});
+ const contact=String(($('#supContact')||{}).value||'').trim().slice(0,120);
+ S.sup.msgs.push({f:'me',t:(isReq?'<b>'+esc((SUP_REQUESTS[S.sup.reqType]||{}).title||'درخواست')+'</b><br>':'')+esc(t).replace(/\n/g,'<br>')+(isReq&&contact?'<br><small>راه ارتباطی: '+esc(contact)+'</small>':''),ts:Date.now()});
  if(isRep&&code){S.sup.ticket='t-'+tail();S.sup.room=lower(code)}
  /* ارسال واقعی به کانالِ پشتیبانی تا تیم ببیند */
  const rid='r'+tail();
  S.sup.lastId=rid;
  pub(SUP_CH,{k:'sup',i:rid,f:S.id,n:S.name||'مهمان',t:t.slice(0,1200),
-  room:isRep?lower(code):'',kind:isRep?'report':'pv',ts:Date.now()}).catch(()=>{});
+  room:isRep?lower(code):'',kind:isRep?'report':(isReq?'request':'pv'),
+  reqType:isReq?S.sup.reqType:'',contact:isReq?contact:'',ts:Date.now()}).catch(()=>{});
  buildSupChat();
  setTimeout(()=>{if(!S.sup)return;
-  S.sup.msgs.push({f:'bot',t:'پیام شما دریافت شد و در حال بررسی می‌باشد. پاسخ طی ۲۴ ساعت آینده خدمت شما اعلام می‌شود.'
+  S.sup.msgs.push({f:'bot',t:(isReq?'درخواستت با موفقیت ثبت شد و به پنل مدیریت اصلی آسترا ارسال شد. ':'پیام شما دریافت شد و در حال بررسی می‌باشد. ')+'پاسخ طی ۲۴ ساعت آینده خدمت شما اعلام می‌شود.'
    +(S.sup.ticket?'<br><span style="font-size:11px;color:var(--mut)">شمارهٔ پیگیری: <b style="direction:ltr;display:inline">'+S.sup.ticket+'</b></span>':'')});
   buildSupChat()},700)}
 
@@ -3085,6 +3163,8 @@ function bindAll(){
  const bt=$('#supBtnTicket');if(bt)bt.onclick=()=>{buzz();openSupForm('ticket')};
  const bp=$('#supBtnPv');if(bp)bp.onclick=()=>{buzz();openSupForm('pv')};
  const ss=$('#supSend');if(ss)ss.onclick=sendSup;
+ const rqClose=$('#requestClose');if(rqClose)rqClose.onclick=()=>closeSheet($('#shRequests'));
+ $$('#shRequests [data-request]').forEach(b=>b.onclick=()=>{buzz();openSupRequest(b.dataset.request)});
  const st2=$('#supTa');if(st2)st2.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendSup()}});
 
