@@ -960,9 +960,11 @@ input,textarea{font:inherit}
 
 /* ── انتخابگر عکس پروفایل ── */
 .pf-pick{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:4px 0 2px}
-.pf-pick button{width:46px;height:46px;border-radius:16px;border:1px solid var(--line2);
- display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;
- transition:transform .24s var(--e2),border-color .24s}
+.pf-pick button{width:46px;height:46px;border-radius:16px;border:1px solid var(--line2);position:relative;
+ display:grid;place-items:center;font-weight:800;font-size:0;color:#fff;
+ transition:transform .24s var(--e2),border-color .24s,box-shadow .24s}
+.pf-pick button .ic{width:18px;height:18px;stroke-width:2.5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+#meBody>.acct-hero,#meBody>.acct-stats,#meBody>.acct-notice{flex:0 0 auto}
 .pf-pick button:active{transform:scale(.92)}
 .pf-pick button.sel{border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 30%,transparent)}
 .av0{background:linear-gradient(135deg,#38bdf8,#0ea5e9)}
@@ -2176,8 +2178,10 @@ function paintAva(){
 
 function buildPick(hostSel){
  const host=$(hostSel);if(!host)return;
+ const names=['آبی','بنفش','فیروزه‌ای','مرجانی','کهربایی','لاجوردی'];
  host.innerHTML=[0,1,2,3,4,5].map(i=>
-  '<button class="'+avaClass(i)+(S.ava.c===i&&!S.ava.img?' sel':'')+'" data-av="'+i+'">'+esc(String(S.name||'آ').trim().charAt(0)||'آ')+'</button>'
+  '<button type="button" class="'+avaClass(i)+(S.ava.c===i&&!S.ava.img?' sel':'')+'" data-av="'+i+'" title="رنگِ '+names[i]+'" aria-label="رنگِ '+names[i]+'">'
+   +(S.ava.c===i&&!S.ava.img?'<svg class="ic"><use href="#i-check"/></svg>':'')+'</button>'
  ).join('');
  host.querySelectorAll('button').forEach(b=>{
   b.onclick=()=>{S.ava={c:Number(b.dataset.av),img:''};saveAva();buzz();paintAva();
