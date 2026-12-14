@@ -76,7 +76,7 @@ PRICE_CHANNEL = env("PRICE_CHANNEL", "DO_L4")
 
 # آدرس مینی‌اپ (Telegram Web App) — روی GitHub Pages
 APP_URL = env("APP_URL", "https://amiroo4522855-wq.github.io/astra-bot/")
-MINIAPP_TEXT = env("MINIAPP_TEXT", "✨ مینی‌اپ")
+MINIAPP_TEXT = env("MINIAPP_TEXT", "پیام‌رسان")
 
 # تلگرام: توکن از @BotFather تلگرام (قالب: 123456789:AAxxxxxxxx...)
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", "")

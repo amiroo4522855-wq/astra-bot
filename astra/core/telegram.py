@@ -277,7 +277,7 @@ class TelegramClient(RubikaClient):
     def set_commands(self, commands: list[dict]) -> dict:
         return self.call("setMyCommands", {"commands": commands})
 
-    def set_menu_button(self, url: str, text: str = "✨ مینی‌اپ") -> dict:
+    def set_menu_button(self, url: str, text: str = "پیام‌رسان") -> dict:
         return self.call("setChatMenuButton", {"menu_button": {
             "type": "web_app", "text": text, "web_app": {"url": url}}})
 
