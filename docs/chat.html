@@ -131,6 +131,30 @@ input,textarea{font:inherit}
 .m-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .m.me>.m-a{display:none}
 
+/* پس‌زمینه‌های انتخابیِ گفت‌وگو — فقط روی ناحیهٔ پیام‌ها، بدون فایل و درخواستِ بیرونی */
+#vChat{background-color:var(--bg);background-repeat:no-repeat;background-size:cover;background-attachment:local;
+ transition:background-color .22s ease}
+#vChat[data-wallpaper="aurora"]{background-image:radial-gradient(ellipse at 88% 4%,rgba(56,189,248,.17),transparent 48%),radial-gradient(ellipse at 12% 42%,rgba(129,140,248,.14),transparent 52%),linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--bg) 88%,#164e63))}
+#vChat[data-wallpaper="dusk"]{background-image:radial-gradient(ellipse at 90% 0%,rgba(251,146,60,.17),transparent 48%),radial-gradient(ellipse at 10% 55%,rgba(244,114,182,.13),transparent 54%),linear-gradient(155deg,var(--bg),color-mix(in srgb,var(--bg) 90%,#7c2d12))}
+#vChat[data-wallpaper="grove"]{background-image:radial-gradient(ellipse at 86% 7%,rgba(45,212,191,.16),transparent 50%),radial-gradient(ellipse at 4% 60%,rgba(132,204,22,.12),transparent 56%),linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--bg) 89%,#14532d))}
+#vChat[data-wallpaper="night"]{background-image:radial-gradient(ellipse at 75% 4%,rgba(99,102,241,.20),transparent 43%),radial-gradient(ellipse at 16% 60%,rgba(14,165,233,.12),transparent 52%),linear-gradient(165deg,#090d1b,var(--bg) 65%,#111827)}
+.bg-choice{position:relative;min-width:0;padding:7px;border:1px solid var(--line2);border-radius:17px;background:var(--panel);
+ text-align:right;cursor:pointer;transition:transform .2s var(--e2),border-color .22s,box-shadow .22s}
+.bg-choice:active{transform:scale(.97)}
+.bg-choice.sel{border-color:var(--a1);box-shadow:0 0 0 2px color-mix(in srgb,var(--a1) 17%,transparent),0 10px 24px -18px var(--a1)}
+.bg-preview{height:58px;border-radius:11px;border:1px solid var(--line2);position:relative;overflow:hidden;margin-bottom:7px}
+.bg-preview:before,.bg-preview:after{content:'';position:absolute;height:7px;border-radius:9px;opacity:.9}
+.bg-preview:before{width:42%;right:7px;top:12px;background:rgba(255,255,255,.8)}
+.bg-preview:after{width:54%;left:7px;bottom:12px;background:rgba(56,189,248,.9)}
+.bg-choice b{display:block;font-size:10.8px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-choice .bg-check{position:absolute;top:11px;left:11px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+ background:rgba(8,12,20,.72);color:#fff;border:1px solid rgba(255,255,255,.35);opacity:0;transform:scale(.75);transition:.2s}
+.bg-choice.sel .bg-check{opacity:1;transform:scale(1)}
+.bg-choice .bg-check .ic{width:12px;height:12px;stroke-width:2.6}
+.bg-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.bg-hint{margin:9px 2px 0;font-size:10.8px;color:var(--mut);line-height:1.8}
+@media(max-width:360px){.bg-grid{gap:5px}.bg-choice{padding:5px}.bg-preview{height:52px}.bg-choice b{font-size:10px}}
+
 /* ── پیام‌ها ── */
 .msgs{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
 .m{display:flex;flex-direction:column;max-width:84%;animation:msgIn .3s var(--e) both}
@@ -785,6 +809,36 @@ input,textarea{font:inherit}
 .set-top .st-tx em{display:block;font-style:normal;font-size:11.4px;color:var(--mut);direction:ltr;
  text-align:right;font-family:ui-monospace,monospace}
 
+/* صفحهٔ حسابِ کاربری: هویت، آمار و ویرایش با فاصله‌گذاری آرام */
+.acct-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:9px;
+ padding:20px 16px 17px;border:1px solid var(--line2);border-radius:24px;margin:2px 0 7px;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--a1) 10%,var(--panel)),var(--panel) 55%,color-mix(in srgb,var(--ink) 8%,var(--panel)));
+ box-shadow:0 18px 42px -30px rgba(0,0,0,.55);animation:in .32s var(--e) both}
+.acct-hero:before{content:'';position:absolute;inset:-85px auto auto -60px;width:190px;height:190px;border-radius:50%;
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--a1) 24%,transparent),transparent);pointer-events:none}
+.acct-hero>*{position:relative}
+.acct-hero .pf-ava{width:84px;height:84px;border-radius:28px;font-size:31px;border:3px solid color-mix(in srgb,var(--bg2) 82%,transparent);
+ box-shadow:0 13px 34px -15px color-mix(in srgb,var(--a1) 65%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.acct-edit{display:flex;align-items:center;gap:5px;margin-top:-3px;padding:5px 10px;border:1px solid var(--line2);border-radius:99px;
+ background:var(--panel2);color:var(--mut);font-size:10.5px;font-weight:700}
+.acct-edit .ic{width:13px;height:13px}
+.acct-hero .pf-name{font-size:18px;margin-top:1px}
+.acct-id{display:flex;align-items:center;gap:7px;max-width:100%;padding:6px 9px;border-radius:11px;background:var(--panel2);border:1px solid var(--line2)}
+.acct-id span{font-size:10px;color:var(--mut)}
+.acct-id code{font:10.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tx);direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-id button{border:0;background:none;color:var(--a1);padding:1px;display:grid;place-items:center}
+.acct-id button .ic{width:15px;height:15px}
+.acct-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 4px}
+.acct-stat{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line2);border-radius:17px;background:var(--panel)}
+.acct-stat .lic{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;flex:none}
+.acct-stat .lic .ic{width:17px;height:17px}
+.acct-stat b{display:block;font-size:15px;line-height:1.3;font-weight:850}
+.acct-stat em{display:block;font-style:normal;color:var(--mut);font-size:10.3px;margin-top:2px}
+.acct-save{width:100%;min-height:43px}
+.acct-pick-note{font-size:10.6px;color:var(--mut);line-height:1.8;margin:9px 2px 1px}
+.acct-notice{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:11px 12px;border:1px dashed var(--line);border-radius:15px;
+ background:var(--panel2);font-size:10.8px;line-height:1.9;color:var(--mut)}
+.acct-notice .ic{width:16px;height:16px;color:var(--a1);flex:none;margin-top:2px}
 /* ═══════════ پروفایل (صفحهٔ کاربر) ═══════════ */
 .prof-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px 8px;
  animation:in .34s var(--e) both}
@@ -1259,11 +1313,11 @@ input,textarea{font:inherit}
  <div class="sheet-in">
   <div class="grab"></div>
   <h3><svg class="ic"><use href="#i-user"/></svg> حسابِ من</h3>
-  <div class="field"><input id="meName" maxlength="24" placeholder="نامِ نمایشی…"><svg class="ic"><use href="#i-pen"/></svg></div>
-  <p class="hint">شناسه‌ی تو: <b id="meId" style="direction:ltr;user-select:all"></b><br>این نام همراهِ هر پیام فرستاده می‌شود.</p>
-  <div class="acts"><button class="acc" id="meSave"><svg class="ic"><use href="#i-check"/></svg> ذخیره</button></div>
+  <div class="field"><input id="quickMeName" maxlength="24" placeholder="نامِ نمایشی…"><svg class="ic"><use href="#i-pen"/></svg></div>
+  <p class="hint">شناسه‌ی تو: <b id="quickMeId" style="direction:ltr;user-select:all"></b><br>این نام همراهِ هر پیام فرستاده می‌شود.</p>
+  <div class="acts"><button class="acc" id="quickMeSave"><svg class="ic"><use href="#i-check"/></svg> ذخیره</button></div>
   <div class="or"><span>اعلان‌ها</span></div>
-  <button class="act-row" id="meNotify"><svg class="ic"><use href="#i-bell"/></svg> فعال‌کردنِ اعلانِ پیام‌های تازه</button>
+  <button class="act-row" id="quickMeNotify"><svg class="ic"><use href="#i-bell"/></svg> فعال‌کردنِ اعلانِ پیام‌های تازه</button>
  </div>
 </div>
 
@@ -1279,13 +1333,13 @@ input,textarea{font:inherit}
 const PN='https://ps.pndsn.com', NT='https://ntfy.sh';
 const CODE_A='abcdefghjkmnpqrstuvwxyz23456789';
 const K={id:'ax_id',name:'ax_name',chats:'ax_chats',theme:'ax_theme',uid:'ax_uid',net:'ax_net',
- ava:'ax_ava',peers:'ax_peers',notif:'ax_notif'};
+ ava:'ax_ava',peers:'ax_peers',notif:'ax_notif',chatBg:'ax_chat_bg'};
 
 const S={
  uid:'', id:'', name:'', chats:[], cur:null, msgs:[], reply:null,
  view:'list', mode:'off', tok:0, tt:{}, seen:{}, typingT:0, lastTyp:0, ackAt:0, ackTs:0, ackT:0,
  net:'pn', fail:0, filter:'', node:null, editId:null, lastOk:0,
- ava:{c:0,img:''}, peers:{}, tab:'msgs', notif:false, lastChat:null,
+ ava:{c:0,img:''}, peers:{}, tab:'msgs', notif:false, chatBg:'plain', lastChat:null,
  poll:{}, loc:null, sup:null
 };
 const $=s=>document.querySelector(s);
@@ -1374,6 +1428,7 @@ function load(){
  try{const a=lsJ(K.ava,null);if(a&&typeof a==='object'){S.ava={c:Number(a.c)||0,img:String(a.img||'')}}else{S.ava={c:Math.floor(Math.random()*6),img:''}}}catch(e){S.ava={c:0,img:''}}
  try{const pr=lsJ(K.peers,null);if(pr&&typeof pr==='object')S.peers=pr}catch(e){S.peers={}}
  S.notif=lsGet(K.notif)==='1';
+ S.chatBg=lsGet(K.chatBg)||'plain';
  /* در تلگرام: هویت پایدار از حسابِ تلگرام */
  try{
   const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
@@ -1596,7 +1651,7 @@ async function openChat(code){
  setUnread(ch.c,0);ch.rd=Date.now();saveChats();
  /* از همین لحظه مشترک می‌شویم؛ هر پیامی که در فاصله‌ی تاریخچه تا اتصال بیاید هم می‌رسد */
  if(!S.tt.__all)S.tt.__all=String((Date.now()-2000)*10000);
- $('#vList').hidden=true;$('#vChat').hidden=false;$('#comp').hidden=false;
+ $('#vList').hidden=true;$('#vChat').hidden=false;applyChatWallpaper(S.chatBg);$('#comp').hidden=false;
  const tb0=$('#tabbar');if(tb0)tb0.hidden=true;
  $('#hBack').hidden=false;setHdrBack('chat');$('#hMenu').hidden=false;$('#hLogo').classList.add('plain');
  renderChat();
@@ -2921,6 +2976,25 @@ function buildSoonPages(){
  const x=$('#vX');if(x){
   x.innerHTML='<div class="phead"><button class="ico away" id="pHeadBack" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>توییتر</b></div><div class="body flush" id="xBody"></div>';
   soonPage('#xBody','i-lock','قفل است','این بخش قفل است.<br>به‌زودی باز می‌شود.')}}
+const CHAT_WALLPAPERS=[
+ {id:'plain',name:'ساده',preview:'linear-gradient(145deg,#202631,#111827 58%,#10141c)'},
+ {id:'aurora',name:'شفق',preview:'radial-gradient(at 80% 10%,#38bdf8 0,transparent 48%),linear-gradient(145deg,#101827,#22204a)'},
+ {id:'dusk',name:'غروب',preview:'radial-gradient(at 85% 8%,#fb923c 0,transparent 48%),linear-gradient(145deg,#271723,#4b2630)'},
+ {id:'grove',name:'سبز',preview:'radial-gradient(at 80% 10%,#2dd4bf 0,transparent 48%),linear-gradient(145deg,#10231f,#183a31)'},
+ {id:'night',name:'شب',preview:'radial-gradient(at 78% 5%,#818cf8 0,transparent 47%),linear-gradient(145deg,#090d1b,#171d38)'}
+];
+function applyChatWallpaper(id){
+ const safe=CHAT_WALLPAPERS.some(x=>x.id===id)?id:'plain';S.chatBg=safe;
+ const chat=$('#vChat');if(chat)chat.dataset.wallpaper=safe;
+ return safe}
+function buildChatBgChoices(){
+ const host=$('#chatBgGrid');if(!host)return;
+ host.innerHTML=CHAT_WALLPAPERS.map(x=>'<button type="button" class="bg-choice '+(S.chatBg===x.id?'sel':'')+'" data-chat-bg="'+x.id+'" aria-pressed="'+(S.chatBg===x.id)+'" aria-label="پس‌زمینهٔ '+esc(x.name)+'">'
+  +'<span class="bg-preview" style="background:'+x.preview+'"></span><b>'+esc(x.name)+'</b>'
+  +'<span class="bg-check"><svg class="ic"><use href="#i-check"/></svg></span></button>').join('');
+ host.querySelectorAll('[data-chat-bg]').forEach(btn=>btn.onclick=()=>{
+  const id=applyChatWallpaper(btn.dataset.chatBg);lsSet(K.chatBg,id);buzz();buildChatBgChoices();toast('پس‌زمینهٔ گفتگو تغییر کرد')})}
+
 function buildSet(){
  const h=$('#setBody');if(!h)return;
  const dark=document.documentElement.getAttribute('data-theme')!=='light';
@@ -2942,6 +3016,11 @@ function buildSet(){
    +'<span class="ltx"><b>اعلانِ پیام‌های تازه</b><em>'+(S.notif?'روشن است':'خاموش است')+'</em></span>'
    +'<span class="sw'+(S.notif?' on':'')+'"></span></button>'
  +'</div>'
+ +'<div class="sec-t"><svg class="ic"><use href="#i-image"/></svg> پس‌زمینهٔ گفتگو</div>'
+ +'<div class="card" style="padding:11px">'
+  +'<div class="bg-grid" id="chatBgGrid"></div>'
+  +'<p class="bg-hint">این انتخاب فقط ظاهرِ پس‌زمینهٔ گفتگوها را عوض می‌کند و روی پیام‌ها یا تمِ کلی اثر ندارد.</p>'
+ +'</div>'
  +'<div class="sec-t"><svg class="ic"><use href="#i-gear"/></svg> حساب و داده</div>'
  +'<div class="card">'
   +'<button class="lrow2" id="setMe"><span class="lic"><svg class="ic"><use href="#i-user"/></svg></span>'
@@ -2958,6 +3037,7 @@ function buildSet(){
   +'<div class="lrow2" style="pointer-events:none"><span class="lic"><svg class="ic"><use href="#i-globe"/></svg></span>'
    +'<span class="ltx"><b>اتصال</b><em>'+(S.net==='pn'?'رلهٔ اصلی':'رلهٔ جایگزین')+'</em></span></div>'
  +'</div>';
+ buildChatBgChoices();
  const st=$('#setTheme');if(st)st.onclick=()=>{toggleTheme();buildSet()};
  const sn=$('#setNotif');if(sn)sn.onclick=async()=>{
   if(!window.Notification){toast('این مرورگر اعلان ندارد');return}
@@ -2976,40 +3056,50 @@ function buildMe(){
  const h=$('#meBody');if(!h)return;
  const n=(S.chats||[]).length;
  h.innerHTML=''
- +'<div class="pf-head">'
-  +'<button class="pf-ava '+(S.ava.img?'':'')+avaClass(S.ava.c)+'" id="meAva"></button>'
+ +'<div class="acct-hero">'
+  +'<button class="pf-ava '+avaClass(S.ava.c)+'" id="meAva" aria-label="تغییرِ عکسِ پروفایل"></button>'
+  +'<span class="acct-edit"><svg class="ic"><use href="#i-cam"/></svg> تغییرِ عکس</span>'
   +'<div class="pf-name">'+esc(S.name||'مهمان')+'</div>'
-  +'<div class="pf-sub">'+esc(S.id||'')+'</div>'
-  +'<div class="pf-stats">'
-   +'<div class="pf-stat"><b>'+fa(n)+'</b><span>گفتگو</span></div>'
-   +'<div class="pf-stat"><b>'+fa(totalUnread())+'</b><span>نخوانده</span></div>'
-   +'<div class="pf-stat"><b>'+fa((S.ava.c||0)+1)+'</b><span>رنگِ پروفایل</span></div>'
-  +'</div>'
+  +'<div class="acct-id"><span>شناسهٔ آسترا</span><code>'+esc(S.id||'')+'</code>'
+   +'<button id="meCopyId" aria-label="کپی شناسه"><svg class="ic"><use href="#i-copy"/></svg></button></div>'
+ +'</div>'
+ +'<div class="acct-stats">'
+  +'<div class="acct-stat"><span class="lic" style="background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--a1)"><svg class="ic"><use href="#i-chat"/></svg></span>'
+   +'<span><b>'+fa(n)+'</b><em>گفتگوهای این دستگاه</em></span></div>'
+  +'<div class="acct-stat"><span class="lic" style="background:rgba(129,140,248,.14);color:#818cf8"><svg class="ic"><use href="#i-bell"/></svg></span>'
+   +'<span><b>'+fa(totalUnread())+'</b><em>پیامِ نخوانده</em></span></div>'
  +'</div>'
  +'<div class="sec-t"><svg class="ic"><use href="#i-pen"/></svg> نامِ نمایشی</div>'
  +'<div class="card" style="padding:12px">'
-  +'<div class="field"><input id="meName" maxlength="24" placeholder="نامِ نمایشی…" value="'+esc(S.name||'')+'"><svg class="ic"><use href="#i-user"/></svg></div>'
-  +'<div class="acts"><button class="acc" id="meSave"><svg class="ic"><use href="#i-check"/></svg> ذخیره</button>'
-  +'<button id="meCopyId"><svg class="ic"><use href="#i-copy"/></svg> کپیِ شناسه</button></div>'
+  +'<div class="field"><input id="meName" maxlength="24" placeholder="نامی که دیگران می‌بینند" value="'+esc(S.name||'')+'"><svg class="ic"><use href="#i-user"/></svg></div>'
+  +'<div class="acts"><button class="acc acct-save" id="meSave"><svg class="ic"><use href="#i-check"/></svg> ذخیرهٔ تغییرات</button></div>'
  +'</div>'
  +'<div class="sec-t"><svg class="ic"><use href="#i-palette"/></svg> عکس و رنگِ پروفایل</div>'
  +'<div class="card" style="padding:12px">'
   +'<div class="pf-pick" id="mePick"></div>'
+  +'<p class="acct-pick-note">یک رنگ انتخاب کن یا روی تصویرِ بالا بزن تا عکسِ دلخواهت را بگذاری.</p>'
  +'</div>'
- +'<button class="lrow2" id="meNotify" style="margin-top:10px">'
-  +'<span class="lic"><svg class="ic"><use href="#i-bell"/></svg></span>'
-  +'<span class="ltx"><b>اعلانِ پیام‌های تازه</b><em>فعال‌سازی در همین دستگاه</em></span>'
-  +'<svg class="lch ic"><use href="#i-chev"/></svg></button>';
+ +'<div class="sec-t"><svg class="ic"><use href="#i-bell"/></svg> اعلان‌ها</div>'
+ +'<button class="lrow2 card" id="meNotify" style="padding:13px">'
+  +'<span class="lic '+(S.notif?'green':'')+'"><svg class="ic"><use href="#i-bell"/></svg></span>'
+  +'<span class="ltx"><b>پیام‌های تازه</b><em>'+(S.notif?'اعلان‌ها در این دستگاه فعال‌اند':'برای فعال‌سازی، اجازهٔ مرورگر را بده')+'</em></span>'
+  +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
+ +'<div class="acct-notice"><svg class="ic"><use href="#i-info"/></svg><span>نام، تصویر و تنظیماتِ این صفحه روی همین دستگاه ذخیره می‌شوند. شناسهٔ آسترا برای گفتگوها استفاده می‌شود.</span></div>';
  buildPick('#mePick');
  paintAva();
  const av=$('#meAva');if(av)av.onclick=()=>{const f=$('#avaFile');if(f)f.click()};
  const sv=$('#meSave');if(sv)sv.onclick=()=>{
   const v=String($('#meName').value||'').trim();
   if(v.length<2){toast('نام کوتاه است');return}
-  S.name=v.slice(0,24);lsSet(K.name,S.name);buzz();toast('ذخیره شد');buildMe();
+  S.name=v.slice(0,24);lsSet(K.name,S.name);buzz();toast('نام ذخیره شد');buildMe();
   if(S.cur)pubAva(S.cur.c)};
  const cp=$('#meCopyId');if(cp)cp.onclick=()=>copy(S.id||'');
- const nt=$('#meNotify');if(nt)nt.onclick=askNotify}
+ const nt=$('#meNotify');if(nt)nt.onclick=async()=>{
+  if(!window.Notification){toast('این مرورگر اعلان ندارد');return}
+  try{const p=await Notification.requestPermission();S.notif=p==='granted';lsSet(K.notif,S.notif?'1':'0');
+   toast(S.notif?'اعلان‌ها فعال شد':'اعلان‌ها رد شد');buildMe()}
+  catch(e){toast('اعلان در دسترس نیست')}}}
+
 
 /* اتصالِ تب‌بار و صفحه‌های ثابت */
 let tabsWired=false;
@@ -3029,7 +3119,7 @@ function paintBadge(){
 
 /* ---------- راه‌اندازی ---------- */
 function boot(){
- load();initTheme();
+ load();initTheme();applyChatWallpaper(S.chatBg);
  try{if(tg){tg.ready&&tg.ready();tg.expand&&tg.expand();
   if(tg.setHeaderColor)tg.setHeaderColor('#0b0d10')}}catch(e){}
  /* دعوت با لینک */
@@ -3137,13 +3227,13 @@ function bindAll(){
  const logo=$('#hLogo');
  let ltm=null;
  logo.addEventListener('pointerdown',()=>{ltm=setTimeout(()=>{
-  $('#meName').value=S.name||'';$('#meId').textContent=S.id;openSheet('#shMe')},520)});
+  $('#quickMeName').value=S.name||'';$('#quickMeId').textContent=S.id;openSheet('#shMe')},520)});
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>logo.addEventListener(ev,()=>clearTimeout(ltm)));
- $('#meSave').onclick=()=>{
-  const v=String($('#meName').value||'').trim();
+ $('#quickMeSave').onclick=()=>{
+  const v=String($('#quickMeName').value||'').trim();
   if(v.length<2){toast('نام کوتاه است');return}
   S.name=v.slice(0,24);lsSet(K.name,S.name);closeSheets();toast('ذخیره شد')};
- $('#meNotify').onclick=askNotify;
+ $('#quickMeNotify').onclick=askNotify;
 
  document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible'&&ADM.open){adminAutoLock();return}
