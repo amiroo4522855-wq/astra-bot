@@ -389,6 +389,7 @@ input,textarea{font:inherit}
  <div class="sheet-bg" data-close="1"></div>
  <div class="sheet-in">
   <div class="grab"></div>
+  <button class="act-row" id="mRetry" hidden><svg class="ic"><use href="#i-send"/></svg> تلاشِ دوباره برای ارسال</button>
   <button class="act-row" id="mCopy"><svg class="ic"><use href="#i-copy"/></svg> کپیِ متن</button>
   <button class="act-row" id="mReply"><svg class="ic"><use href="#i-reply"/></svg> پاسخ به این پیام</button>
   <button class="act-row danger" id="mDel"><svg class="ic"><use href="#i-trash"/></svg> حذف از این دستگاه</button>
@@ -424,7 +425,7 @@ const K={id:'ax_id',name:'ax_name',chats:'ax_chats',theme:'ax_theme',uid:'ax_uid
 const S={
  uid:'', id:'', name:'', chats:[], cur:null, msgs:[], reply:null,
  view:'list', mode:'off', tok:0, tt:{}, seen:{}, typingT:0, lastTyp:0, ackAt:0, ackTs:0, ackT:0,
- net:'pn', fail:0, filter:'', node:null, editId:null
+ net:'pn', fail:0, filter:'', node:null, editId:null, lastOk:0
 };
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
@@ -546,7 +547,7 @@ function handle(env,code){
  if(!chat)return;
  const here=S.cur&&S.cur.c===code&&S.view==='chat';
 
- if(e.k==='typing'){if(here&&e.f!==S.id)showTyping();return}
+ if(e.k==='typing'){if(here&&e.f!==S.id&&Date.now()-(e.ts||0)<7000)showTyping();return}
  if(e.k==='read'){markRead(e.ts,code);return}
  if(e.k==='info'){
   if(e.t&&e.f!==S.id&&chat.auto!==false){
@@ -557,16 +558,25 @@ function handle(env,code){
 
  const mine=e.f===S.id;
  if(here){
-  if(!mine)S.ackTs=Math.max(S.ackTs||0,e.ts||0);
+  if(!mine){S.ackTs=Math.max(S.ackTs||0,e.ts||0);chat.rd=Math.max(chat.rd||0,e.ts||0)}
   if(!S.msgs.some(m=>m.i===e.i)){S.msgs.push({...e,st:mine?'sent':'in'})}
   S.msgs.sort((a,b)=>a.ts-b.ts);
   saveMsgs();renderMsgs();setLast(code,e);if(!mine)ack();
   return}
- if(mine)return;
+ storeMsg(code,e);            /* پیام‌های گفتگوهای دیگر هم ذخیره می‌شوند تا نپرند */
  setLast(code,e);
+ if(mine)return;
  setUnread(code,getUnread(code)+1);
  if(S.view==='list')renderList();
  notify(chat,e)}
+
+/* ذخیره‌ی پیام در حافظه‌ی همان گفتگو، بدونِ تکرار */
+function storeMsg(code,e){
+ try{
+  const a=lsJ(msgKey(code),[]);const arr=Array.isArray(a)?a:[];
+  if(arr.some(m=>m&&m.i===e.i))return;
+  arr.push(e);arr.sort((x,y)=>(x.ts||0)-(y.ts||0));
+  lsSet(msgKey(code),JSON.stringify(arr.slice(-160)))}catch(x){}}
 
 function setLast(code,e){
  const c=S.chats.find(x=>x.c===code);if(!c)return;
@@ -580,9 +590,10 @@ function markRead(ts,code){
  if(ch){renderMsgs();saveMsgs()}}
 
 function ack(){
+ if(!S.cur)return;
  const now=Date.now();
- if(now-S.ackAt<2000){if(!S.ackT)S.ackT=setTimeout(()=>{S.ackT=0;ack()},2050-(now-S.ackAt));return}
- S.ackAt=now;
+ if(now-S.ackAt<900){if(!S.ackT)S.ackT=setTimeout(()=>{S.ackT=0;ack()},900-(now-S.ackAt));return}
+ S.ackAt=now;S.ackT=0;
  const ts=S.ackTs||now;
  pub(chan(S.cur.c),{k:'read',f:S.id,i:tail(),ts}).catch(()=>{})}
 
@@ -592,7 +603,7 @@ function showTyping(){
 
 function notify(chat,e){
  buzz();
- if(S.view==='chat')return;
+ if(S.view==='chat'&&S.cur&&S.cur.c===chat.c)return;
  if(window.Notification&&Notification.permission==='granted'&&document.hidden){
   try{const n=new Notification(chat.n||'پیام تازه',{body:(e.n?e.n+': ':'')+(e.t||'عکس'),tag:'ax_'+chat.c});
    n.onclick=()=>{window.focus();openChat(chat.c);n.close()}}catch(x){}}
@@ -603,33 +614,34 @@ const totalUnread=()=>S.chats.reduce((n,c)=>n+getUnread(c.c),0);
 const updateTitle=()=>{const u=totalUnread();document.title=(u?`(${fa(u)}) `:'')+'پیام‌رسان آسترا'};
 
 /* ---------- چرخه‌های اتصال ---------- */
-async function pumpChat(tok){
- const code=S.cur?S.cur.c:null;if(!code)return;
- while(S.mode==='chat'&&tok===S.tok&&S.cur&&S.cur.c===code){
+/* همه‌ی گفتگوها هم‌زمان مشترک می‌شوند تا هیچ پیامی — حتی وقتی داخلِ
+   گفتگوی دیگری هستی — از دست نرود. */
+function channelsFor(){
+ const out=[];
+ if(S.cur&&S.cur.c)out.push(chan(S.cur.c));
+ S.chats.slice(0,16).forEach(c=>{const n=chan(c.c);if(out.indexOf(n)<0)out.push(n)});
+ return out}
+function startLoop(){S.tok++;S.lastOk=Date.now();const t=S.tok;
+ if(S.net==='nt'){if(S.view==='chat'&&S.cur)pollChat(S.cur.c,t);return}
+ pump(t)}
+async function pump(tok){
+ let seenEmpty=0;
+ while(tok===S.tok&&(S.view==='chat'&&S.cur||S.view==='list')){
+  const chs=channelsFor();
+  if(!chs.length){status('آماده',false);S.lastOk=Date.now();await sleep(2000);continue}
   try{
-   const {msgs,next}=await sub(chan(code),S.tt[code]||'0',25);
-   if(next)S.tt[code]=next;
-   msgs.forEach(m=>handle(m.d,code));
-   status('متصل',true);prune()}
+   const {msgs,next}=await sub(chs.join(','),S.tt.__all||'0',25);
+   if(next&&next!=='0')S.tt.__all=String(next);
+   S.lastOk=Date.now();S.fail=0;
+   msgs.forEach(m=>{const c=String(m.ch||'').replace(/^ast_/,'');
+    if(c){try{handle(m.d,c)}catch(x){}}});
+   status(S.view==='chat'?'متصل':(S.chats.length?'آنلاین — آماده‌ی گفتگو':'آماده'),true);
+   prune();
+   if(S.view==='chat'&&S.msgs.some(m=>m.f===S.id&&m.st==='fail'))flushFailed()}
   catch(err){
    if(err&&err.name==='AbortError')continue;
-   fail();status('قطع — تلاشِ دوباره…',false);await sleep(1500)}}}
-async function pumpList(tok){
- while(S.mode==='list'&&tok===S.tok){
-  const cs=S.chats.slice(0,14);
-  if(!cs.length){status('آماده',false);await sleep(2500);continue}
-  try{
-   const chs=cs.map(c=>chan(c.c)).join(',');
-   const {msgs,next}=await sub(chs,S.tt.__l||'0',25);
-   if(next)S.tt.__l=next;
-   msgs.forEach(m=>{const c=String(m.ch||'').replace(/^ast_/,'');if(c)handle(m.d,c)});
-   status('آنلاین — آماده‌ی گفتگو',true);prune()}
-  catch(err){
-   if(err&&err.name==='AbortError')continue;
-   fail();status('قطع — تلاشِ دوباره…',false);await sleep(1600)}}}
-function startLoop(){S.tok++;const t=S.tok;
- if(S.net==='nt'){if(S.mode==='chat'&&S.cur)pollChat(S.cur.c,t);return}
- if(S.mode==='chat')pumpChat(t);else if(S.mode==='list')pumpList(t)}
+   fail();status('قطع — تلاشِ دوباره…',false);
+   seenEmpty++;await sleep(Math.min(4000,900+seenEmpty*400))}}}
 async function pollChat(code,tok){
  let since=Math.floor(Date.now()/1000)-15;
  while(S.mode==='chat'&&tok===S.tok&&S.cur&&S.cur.c===code){
@@ -639,18 +651,43 @@ async function pollChat(code,tok){
     txt.split('\n').forEach(l=>{if(!l)return;try{const o=JSON.parse(l);
      if(o.event==='message'){since=Math.max(since,(o.time||0)-1);
       try{handle(JSON.parse(o.message||'{}'),code)}catch(e){}}}catch(e){}});
-    status('متصل',true)}}
+    S.lastOk=Date.now();status('متصل',true)}}
   catch(e){status('قطع — تلاشِ دوباره…',false)}
   await sleep(6000)}}
-function fail(){if(S.net!=='pn')return;if(++S.fail<3)return;S.fail=0;S.net='nt';S.tt={};lsSet(K.net,'nt');
- toast('اتصالِ جایگزین فعال شد');if(S.mode==='chat')startLoop()}
+function fail(){if(S.net!=='pn')return;if(++S.fail<4)return;S.fail=0;S.net='nt';S.tt={};lsSet(K.net,'nt');
+ toast('اتصالِ جایگزین فعال شد');startLoop()}
+
+/* پیام‌های ناموفق را خودکار دوباره بفرست (گیرنده بر اساس شناسه تکرار را حذف می‌کند) */
+function flushFailed(){
+ if(!S.cur||S.net!=='pn')return;
+ S.msgs.filter(m=>m.f===S.id&&m.st==='fail').forEach(m=>{
+  pub(chan(S.cur.c),{k:'m',i:m.i,f:S.id,n:S.name||'مهمان',t:m.t||'',ts:m.ts,...(m.img?{img:m.img}:{})})
+   .then(()=>{m.st='sent';renderMsgs();saveMsgs()}).catch(()=>{})})}
+
+/* ── پیام‌هایی که وقتی برنامه بسته بود رسیده‌اند: هم ذخیره، هم شمارشِ خوانده‌نشده ── */
+async function syncUnread(){
+ if(S.net!=='pn'||!S.chats.length)return;
+ for(const c of S.chats.slice(0,12)){
+  try{
+   const list=await hist(chan(c.c));
+   const rd=c.rd||c.ts||0;let fresh=0;
+   list.forEach(env=>{try{
+    const e=norm(env);if(!e||e.k!=='m')return;
+    if(e.f===S.id||e.ts<=rd)return;
+    if(S.seen[e.i])return;
+    storeMsg(c.c,{...e,st:'in'});once(e.i);setLast(c.c,e);fresh++}catch(x){}});
+   if(fresh)setUnread(c.c,Math.max(getUnread(c.c),fresh))}
+  catch(e){}
+  await sleep(140)}
+ if(S.view==='list')renderList();
+ updateTitle()}
 
 /* ---------- گفتگوها ---------- */
 const lower=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24);
 function addChat(code,name){
  const c=lower(code);if(c.length<4)return null;
  let ch=S.chats.find(x=>x.c===c);
- if(!ch){ch={c,n:name||('گفتگوی '+c.slice(0,4)),ts:Date.now(),last:'',auto:!name};S.chats.unshift(ch);saveChats()}
+ if(!ch){ch={c,n:name||('گفتگوی '+c.slice(0,4)),ts:Date.now(),last:'',auto:!name,rd:Date.now()};S.chats.unshift(ch);saveChats()}
  return ch}
 function codeFrom(raw){
  const t=String(raw||'').trim();
@@ -662,26 +699,35 @@ async function openChat(code){
  tgBack();
  code=lower(code);const ch=addChat(code);
  if(!ch){toast('کدِ گفتگو معتبر نیست');return}
- S.cur={c:ch.c,n:ch.n};S.view='chat';S.mode='chat';S.ackTs=0;S.ackT=0;S.reply=null;
+ S.cur={c:ch.c,n:ch.n};S.view='chat';S.mode='chat';S.ackTs=0;S.ackT=0;S.ackAt=0;S.reply=null;
  S.msgs=loadMsgs(ch.c).map(m=>({...m,st:(m.st==='send'||m.st==='fail')?'sent':m.st}));
  S.msgs.forEach(m=>once(m.i));
- setUnread(ch.c,0);
+ setUnread(ch.c,0);ch.rd=Date.now();saveChats();
+ /* از همین لحظه مشترک می‌شویم؛ هر پیامی که در فاصله‌ی تاریخچه تا اتصال بیاید هم می‌رسد */
+ if(!S.tt.__all)S.tt.__all=String((Date.now()-2000)*10000);
  $('#vList').hidden=true;$('#vChat').hidden=false;$('#comp').hidden=false;
  $('#hBack').hidden=false;$('#hMenu').hidden=false;$('#hLogo').classList.add('plain');
  renderChat();
- try{
-  const list=await hist(chan(ch.c));
-  list.forEach(env=>{
-   const e=norm(env);if(!e)return;
-   if(e.k==='info'){
-    if(e.t&&e.f!==S.id&&ch.auto!==false){ch.n=e.t;saveChats();}
-    return}
-   if(e.k!=='m')return;
-   handle(env,ch.c)});
- }catch(e){}
+ await catchUp(ch.c);
  status('در حال اتصال…',false);startLoop();ack();
  setTimeout(()=>{const b=$('#msgs');if(b)scrollDown(true)},60)}
 
+
+/* پرکردنِ فاصله‌ها از تاریخچه (بدونِ تکرار، بدونِ خطای مرگبار) */
+function catchUp(code){
+ if(!code)return Promise.resolve();
+ if(S.net!=='pn')return Promise.resolve();
+ return hist(chan(code)).then(list=>{
+  list.forEach(env=>{try{
+   const e=norm(env);if(!e)return;
+   if(e.k==='info'){
+    const ch=S.chats.find(c=>c.c===code);
+    if(ch&&e.t&&e.f!==S.id&&ch.auto!==false){ch.n=e.t;saveChats();
+     if(S.cur&&S.cur.c===code){S.cur.n=e.t;const h=$('#hTitle');if(h)h.textContent=e.t}}
+    return}
+   if(e.k==='m'||e.k==='read'||e.k==='info')handle(env,code);
+  }catch(x){}});
+ }).catch(()=>{})}
 
 /* ---------- رندر ---------- */
 function status(t,on){const s=$('#hSub'),d=$('#hDot');if(s)s.textContent=t;if(d)d.classList.toggle('on',!!on)}
@@ -823,6 +869,16 @@ async function pushMsg(p){
   const m=S.msgs.find(x=>x.i===env.i);if(m){m.st='fail';renderMsgs();saveMsgs()}
   fail();status('ارسال نشد — دوباره تلاش کن',false);toast('پیام ارسال نشد')}}
 
+/* ارسالِ دوباره‌ی یک پیامِ ناموفق */
+async function retryMsg(){
+ const sel=SELMSG;if(!sel||!S.cur)return;closeSheets();
+ const m=S.msgs.find(x=>x.i===sel.i);if(!m)return;
+ m.st='send';renderMsgs();saveMsgs();
+ try{
+  await pub(chan(S.cur.c),{k:'m',i:m.i,f:S.id,n:S.name||'مهمان',t:m.t||'',ts:m.ts,...(m.img?{img:m.img}:{})});
+  m.st='sent';renderMsgs();saveMsgs();status('متصل',true);toast('فرستاده شد')}
+ catch(e){m.st='fail';renderMsgs();saveMsgs();toast('باز هم ارسال نشد')}}
+
 /* ---------- شیت‌ها ---------- */
 function openSheet(sel){const s=$(sel);if(!s)return;s.hidden=false;
  requestAnimationFrame(()=>s.classList.add('on'))}
@@ -855,7 +911,9 @@ async function joinChat(){
 
 /* منوی پیام */
 let SELMSG=null;
-function openMsgMenu(m){SELMSG=m;openSheet('#shMsg')}
+function openMsgMenu(m){SELMSG=m;
+ const rb=$('#mRetry');if(rb)rb.hidden=!(m&&(m.st==='fail'||m.st==='send'));
+ openSheet('#shMsg')}
 function openChatMenu(){
  if(!S.cur)return;
  $('#chName').textContent=S.cur.n||'گفتگو';
@@ -864,6 +922,7 @@ function openChatMenu(){
 
 /* ---------- ناوبری ---------- */
 function showList(){
+ if(S.cur){const c=S.chats.find(x=>x.c===S.cur.c);if(c){c.rd=Math.max(c.rd||0,Date.now());saveChats()}}
  S.view='list';S.mode='list';S.cur=null;S.reply=null;clearReply();
  $('#vList').hidden=false;$('#vChat').hidden=true;$('#comp').hidden=true;
  $('#hBack').hidden=true;$('#hMenu').hidden=true;
@@ -929,7 +988,8 @@ function boot(){
   $('#onbName').onkeydown=e=>{if(e.key==='Enter')$('#onbGo').click()};
   setTimeout(()=>{const i=$('#onbName');if(i)i.focus()},260);
  }else{
-  if(inv){showList();openChat(inv)}else{showList()}
+  if(inv){showList();openChat(inv)}
+  else{showList();setTimeout(syncUnread,300)}
  }
  bindAll();
  const ld=$('#load');if(ld){ld.classList.add('gone');setTimeout(()=>ld.remove(),450)}
@@ -983,6 +1043,7 @@ function bindAll(){
   if(!confirm('تاریخچه‌ی این گفتگو از این دستگاه پاک شود؟'))return;
   S.msgs=[];saveMsgs();renderMsgs();closeSheets();toast('پاک شد')};
 
+ $('#mRetry').onclick=()=>retryMsg();
  $('#mCopy').onclick=()=>{if(SELMSG)copy(SELMSG.t||'');closeSheets()};
  $('#mReply').onclick=()=>{if(SELMSG)setReply(SELMSG);closeSheets()};
  $('#mDel').onclick=()=>{
@@ -1001,7 +1062,14 @@ function bindAll(){
  $('#meNotify').onclick=askNotify;
 
  document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible'){if(S.view==='chat'){ack();status('متصل',true)}}});
+  if(document.visibilityState==='visible'){
+   S.lastOk=Date.now();
+   if(S.view==='chat'&&S.cur){status('متصل',true);ack();catchUp(S.cur.c)}
+   else{status(S.chats.length?'آنلاین — آماده‌ی گفتگو':'آماده',true);syncUnread()}}});
+ addEventListener('online',()=>{S.lastOk=Date.now();
+  if(S.view==='chat'&&S.cur){status('متصل',true);catchUp(S.cur.c);ack()}
+  else syncUnread()});
+ addEventListener('offline',()=>status('آفلاین — بدونِ اینترنت',false));
 
  /* دکمه‌ی بازگشت تلگرام */
  try{if(tg&&tg.BackButton){tg.BackButton.onClick(goBack);
@@ -1014,6 +1082,16 @@ function setReply(m){
  const ta=$('#ta');if(ta)ta.focus()}
 function clearReply(){
  S.reply=null;const b=$('#replyBar');if(b)b.hidden=true}
+
+/* ---------- نگهبانِ اتصال: اگر پمپ قفل کرد، خودش راه بیفتد ---------- */
+setInterval(()=>{
+ if(S.mode==='off'||S.view==='list'&&!S.chats.length)return;
+ if(!S.lastOk)return;
+ if(Date.now()-S.lastOk<80000)return;
+ S.lastOk=Date.now();S.tok++;
+ status('قطع — تلاشِ دوباره…',false);
+ startLoop();
+},15000);
 
 /* ---------- حرکت ---------- */
 boot();
