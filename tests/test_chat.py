@@ -96,6 +96,16 @@ class TestChatMiniApp(unittest.TestCase):
         self.assertIn("mxEsc(m.t)", render)
         self.assertNotIn("'+m.t+'", render)
 
+    def test_join_by_code_or_link_exists(self):
+        """کاربر باید بتواند با کدِ خالی یا لینکِ دعوت وارد گفتگو شود."""
+        self.assertIn("function mxCodeFrom(", SCRIPT)
+        self.assertIn("function mxJoinGo(", SCRIPT)
+        self.assertIn('id="mxJoinCode"', HTML)
+        self.assertIn('id="mxJoinGo"', HTML)
+        # پارسِ لینکِ دعوت (?mx= و startapp=mx_)
+        self.assertIn("[?&]mx=([A-Za-z0-9]+)", SCRIPT)
+        self.assertIn("mx_([A-Za-z0-9]+)", SCRIPT)
+
     def test_read_receipt_is_delayed_not_dropped(self):
         self.assertIn("MX.ackT=setTimeout", SCRIPT)
         self.assertIn("MX.ackTs", SCRIPT)

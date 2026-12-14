@@ -1180,6 +1180,9 @@ body.sheet-open{overflow:hidden}
 [data-theme="light"] .mx-m.me .mx-bub{color:#fff}
 [data-theme="light"] .mx-ava{color:#fff}
 
+.mx-or{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--mut);font-size:11.5px}
+.mx-or:before,.mx-or:after{content:'';flex:1;height:1px;background:var(--line2)}
+
 /* کارتِ صفحه‌ی پیام‌ها */
 .mx-card{position:relative;overflow:hidden}
 .mx-card:before{content:'';position:absolute;inset:-60% -20% auto;height:150%;pointer-events:none;
@@ -1577,6 +1580,13 @@ body.sheet-open{overflow:hidden}
    <button id="mxNewCopy"><svg class="ic"><use href="#i-copy"/></svg> کپیِ کد</button>
    <button id="mxNewShare"><svg class="ic"><use href="#i-share"/></svg> اشتراکِ لینک</button>
    <button class="acc" id="mxNewGo"><svg class="ic"><use href="#i-check"/></svg> ساختن و ورود</button>
+  </div>
+  <div class="mx-or"><span>یا</span></div>
+  <h3><svg class="ic"><use href="#i-key"/></svg> ورود به گفتگوی موجود</h3>
+  <div class="mx-field"><input id="mxJoinCode" maxlength="80" placeholder="کدِ گفتگو یا لینکِ دعوت…" style="direction:ltr;text-align:center"><svg class="ic"><use href="#i-key"/></svg></div>
+  <p class="mx-hint">کدِ ۸ رقمی یا لینکِ دعوتی که برایت فرستاده‌اند را اینجا بگذار.</p>
+  <div class="mx-actions">
+   <button class="acc" id="mxJoinGo"><svg class="ic"><use href="#i-arrow-left"/></svg> ورود به گفتگو</button>
   </div>
  </div>
 </div>
@@ -5129,6 +5139,26 @@ async function mxCreateGo(){
  toast('گفتگو ساخته شد؛ کد را به اشتراک بگذار');
 }
 
+/* کد را از هر شکلی بیرون می‌کشد: کدِ خالی، لینکِ ?mx=، یا startapp=mx_ */
+function mxCodeFrom(raw){
+ const t=String(raw||'').trim();
+ let m=t.match(/[?&]mx=([A-Za-z0-9]+)/);
+ if(m) return mxLower(m[1]);
+ m=t.match(/mx_([A-Za-z0-9]+)/);
+ if(m) return mxLower(m[1]);
+ return mxLower(t);
+}
+async function mxJoinGo(){
+ const inp=$('#mxJoinCode');
+ const code=mxCodeFrom(inp&&inp.value);
+ if(code.length<4){ toast('کدِ گفتگو را درست وارد کن'); return; }
+ buzz(); mxCloseSheet();
+ if(inp) inp.value='';
+ await mxEnter(code);
+ const c=MX.chats.find(x=>x.c===code);
+ if(c) toast('واردِ گفتگوی «'+mxShort(c.n||'گفتگو',16)+'» شدی');
+}
+
 /* ---------- فهرست / باز / بسته ---------- */
 function mxOpenList(){
  MX.view='list'; MX.mode='list';
@@ -5198,6 +5228,8 @@ function mxBind(){
   else copy('کدِ گفتگو در پیام‌رسانِ آسترا: '+code+'\n'+url);
  };
  const ng=$('#mxNewGo'); if(ng) ng.onclick=()=>mxCreateGo();
+ const jg=$('#mxJoinGo'); if(jg) jg.onclick=()=>mxJoinGo();
+ const ji=$('#mxJoinCode'); if(ji) ji.onkeydown=e=>{ if(e.key==='Enter') mxJoinGo(); };
  document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&MX.open&&MX.mode==='chat'){ mxStatus('متصل به گفتگو',true); mxAck(); }
  });
