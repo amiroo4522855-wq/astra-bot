@@ -23,9 +23,10 @@ from . import vip              # عضویت ویژه
 from . import admin            # پنل ادمین
 from . import help as help_mod # راهنما و پشتیبانی
 from . import miniapp         # مینی‌اپ (Telegram Web App)
+from . import chat            # پیام‌رسانِ آسترا (داخلِ مینی‌اپ)
 from . import fallback         # زبان طبیعی و پیام ناشناخته
 
 __all__ = [
     "start", "practical", "tools", "music", "ai", "downloader",
-    "fun", "group", "vip", "admin", "help_mod", "miniapp", "fallback",
+    "fun", "group", "vip", "admin", "help_mod", "miniapp", "chat", "fallback",
 ]

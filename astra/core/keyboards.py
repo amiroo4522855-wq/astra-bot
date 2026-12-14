@@ -101,7 +101,7 @@ def main_menu() -> dict:
         .row(btn("⚙️ مدیریت گروه", "menu:group"), btn("💎 عضویت ویژه", "menu:vip"))
         .row(btn("🍲 آشپزی", "menu:food"), btn("✍️ پیام‌ساز", "menu:msg"))
         .row(btn("ℹ️ راهنما و پشتیبانی", "menu:help"))
-        .row(btn("✨ مینی‌اپ آسترا", "app:open"))
+        .row(btn("✨ مینی‌اپ آسترا", "app:open"), btn("💬 پیام‌رسان", "chat:open"))
         .build()
     )
 
