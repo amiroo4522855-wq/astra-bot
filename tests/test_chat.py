@@ -130,9 +130,17 @@ class TestChatSafety(unittest.TestCase):
 class TestMobileMenuAndProfile(unittest.TestCase):
     """منوی موبایلی، پروفایل و صفحه‌های تازه."""
 
-    def test_tabbar_has_six_tabs_in_order(self):
+    def test_tabbar_has_four_tabs_in_order(self):
         tabs = re.findall(r'data-tab="([a-z]+)"', CHAT_HTML)
-        self.assertEqual(tabs, ["msgs", "set", "me", "shop", "support", "x"])
+        self.assertEqual(tabs, ["msgs", "set", "me", "x"])
+
+    def test_support_and_shop_are_pinned_on_top_of_list(self):
+        """پشتیبانی و شاپ آسترا دو موردِ ثابتِ ابتدای لیست‌اند."""
+        self.assertIn("function pinHtml", CHAT_JS)
+        self.assertIn("data-pin=", CHAT_JS)
+        self.assertIn("pinHtml('support')+pinHtml('shop')", CHAT_JS)
+        self.assertIn("openSoon", CHAT_JS)
+        self.assertIn("در حال ساخت", CHAT_JS)
 
     def test_shop_and_support_are_under_construction(self):
         self.assertIn("در حال ساخت", CHAT_JS)

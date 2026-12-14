@@ -33,6 +33,7 @@
  --aur1:rgba(2,132,199,.12); --aur2:rgba(79,70,229,.10); --aur3:rgba(225,29,72,.07);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{
  background:var(--bg); color:var(--tx); overflow:hidden;
@@ -341,11 +342,11 @@ input,textarea{font:inherit}
 @keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 
 /* ── کارت‌ها در «تنظیمات» و «حساب» ── */
-.sec-t{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.3px;
+.sec-t{flex:none;font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.3px;
  padding:14px 6px 7px;display:flex;align-items:center;gap:7px}
 .sec-t .ic{width:15px;height:15px;color:var(--a1)}
-.card{background:var(--panel);border:1px solid var(--line2);border-radius:20px;overflow:hidden;
- box-shadow:0 14px 34px -26px rgba(0,0,0,.9)}
+.card{flex:none;background:var(--panel);border:1px solid var(--line2);border-radius:20px;
+ overflow:hidden;box-shadow:0 14px 34px -26px rgba(0,0,0,.9)}
 .card+.card{margin-top:10px}
 .lrow2{display:flex;align-items:center;gap:12px;width:100%;padding:14px 13px;border:0;
  background:none;text-align:right;position:relative;
@@ -398,8 +399,31 @@ input,textarea{font:inherit}
 .pf-stat b{display:block;font-size:16px;font-weight:800;color:var(--a1)}
 .pf-stat span{font-size:10.5px;color:var(--mut)}
 
+/* ── پین‌های پشتیبانی و شاپ ── */
+.pins{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.pin{display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:12px 13px;
+ border-radius:18px;border:1px solid var(--line2);cursor:pointer;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 13%,transparent),
+  color-mix(in srgb,var(--ink) 9%,transparent));
+ transition:transform .24s var(--e2),border-color .24s}
+.pin:active{transform:scale(.985)}
+.pin.sup{background:linear-gradient(135deg,color-mix(in srgb,#2ee6a8 13%,transparent),
+  color-mix(in srgb,var(--a1) 9%,transparent))}
+.pin-ic{width:44px;height:44px;border-radius:15px;flex:none;display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--a1),var(--ink));color:#04121d;
+ box-shadow:0 10px 24px -12px color-mix(in srgb,var(--a1) 70%,transparent),
+  inset 0 1px 0 rgba(255,255,255,.4)}
+.pin.sup .pin-ic{background:linear-gradient(135deg,#2ee6a8,#0ea5e9)}
+.pin-ic .ic{width:21px;height:21px}
+.pin-tx{flex:1;min-width:0;line-height:1.5}
+.pin-tx b{display:block;font-size:14px;font-weight:800}
+.pin-tx em{display:block;font-style:normal;font-size:11.3px;color:var(--mut)}
+.pin-soon{flex:none;font-size:9.8px;font-weight:800;padding:5px 9px;border-radius:99px;
+ color:var(--a1);background:color-mix(in srgb,var(--a1) 14%,transparent);
+ border:1px solid color-mix(in srgb,var(--a1) 30%,transparent);white-space:nowrap}
+
 /* نشانگر «در حال ساخت» */
-.soon{display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 18px;
+.soon{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:34px 18px;
  text-align:center;animation:in .34s var(--e) both}
 .soon-ic{width:80px;height:80px;border-radius:27px;display:grid;place-items:center;
  background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 26%,transparent),
@@ -432,12 +456,14 @@ input,textarea{font:inherit}
 .av5{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
 
 /* سربرگِ صفحه‌های داخلی */
-.phead{display:flex;align-items:center;gap:10px;padding:calc(11px + env(safe-area-inset-top)) 14px 9px;
+.phead{flex:none;display:flex;align-items:center;gap:10px;padding:calc(11px + env(safe-area-inset-top)) 14px 9px;
  border-bottom:1px solid var(--line2);flex:none;
  background:linear-gradient(180deg,rgba(255,255,255,.06),transparent);
  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .phead b{font-size:16px;font-weight:800;flex:1;letter-spacing:-.2px}
 .body.pad{padding:8px 12px 20px;gap:0}
+.page{min-height:0}
+#vSet .body,#vMe .body{align-content:flex-start}
 </style>
 </head>
 <body>
@@ -526,6 +552,7 @@ input,textarea{font:inherit}
   <!-- پیام‌ها -->
   <div class="body" id="vList">
    <div class="search"><input id="q" placeholder="جستجو در گفتگوها…"><svg class="ic"><use href="#i-search"/></svg></div>
+   <div class="pins" id="pins"></div>
    <div id="list"></div>
    <button class="fab" id="fab" title="گفتگوی تازه"><svg class="ic"><use href="#i-plus"/></svg></button>
   </div>
@@ -537,25 +564,25 @@ input,textarea{font:inherit}
 
   <!-- پشتیبانی -->
   <div class="page" id="vSupport" hidden>
-   <div class="phead"><b>پشتیبانی</b></div>
+   <div class="phead"><button class="ico away" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>پشتیبانی</b></div>
    <div class="body flush" id="supBody"></div>
   </div>
 
   <!-- شاپ آسترا -->
   <div class="page" id="vShop" hidden>
-   <div class="phead"><b>شاپ آسترا</b></div>
+   <div class="phead"><button class="ico away" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>شاپ آسترا</b></div>
    <div class="body flush" id="shopBody"></div>
   </div>
 
   <!-- تنظیمات -->
   <div class="page" id="vSet" hidden>
-   <div class="phead"><b>تنظیمات</b></div>
+   <div class="phead"><button class="ico away" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>تنظیمات</b></div>
    <div class="body pad" id="setBody"></div>
   </div>
 
   <!-- حساب کاربری -->
   <div class="page" id="vMe" hidden>
-   <div class="phead"><b>حساب کاربری</b></div>
+   <div class="phead"><button class="ico away" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>حساب کاربری</b></div>
    <div class="body pad" id="meBody"></div>
   </div>
 
@@ -568,8 +595,6 @@ input,textarea{font:inherit}
   <button class="tab on" data-tab="msgs"><svg class="ic"><use href="#i-chat"/></svg>پیام‌ها<span class="tg" id="tbMsgs" hidden></span></button>
   <button class="tab" data-tab="set"><svg class="ic"><use href="#i-gear"/></svg>تنظیمات</button>
   <button class="tab" data-tab="me"><svg class="ic"><use href="#i-user"/></svg>حساب کاربری</button>
-  <button class="tab" data-tab="shop"><svg class="ic"><use href="#i-bag"/></svg>شاپ آسترا</button>
-  <button class="tab" data-tab="support"><svg class="ic"><use href="#i-life"/></svg>پشتیبانی</button>
   <button class="tab" data-tab="x"><svg class="ic"><use href="#i-xlogo"/></svg>توییتر</button>
  </nav>
 
@@ -666,7 +691,7 @@ const S={
  uid:'', id:'', name:'', chats:[], cur:null, msgs:[], reply:null,
  view:'list', mode:'off', tok:0, tt:{}, seen:{}, typingT:0, lastTyp:0, ackAt:0, ackTs:0, ackT:0,
  net:'pn', fail:0, filter:'', node:null, editId:null, lastOk:0,
- ava:{c:0,img:''}, peers:{}, tab:'msgs', notif:false
+ ava:{c:0,img:''}, peers:{}, tab:'msgs', notif:false, lastChat:null
 };
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
@@ -944,7 +969,7 @@ function codeFrom(raw){
 
 async function openChat(code){
  tgBack();
- S.tab='msgs';
+ S.tab='msgs';S.lastChat=lower(code);
  ['vSupport','vShop','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const hd0=document.querySelector('.hdr');if(hd0)hd0.hidden=false;
  code=lower(code);const ch=addChat(code);
@@ -956,7 +981,7 @@ async function openChat(code){
  /* از همین لحظه مشترک می‌شویم؛ هر پیامی که در فاصله‌ی تاریخچه تا اتصال بیاید هم می‌رسد */
  if(!S.tt.__all)S.tt.__all=String((Date.now()-2000)*10000);
  $('#vList').hidden=true;$('#vChat').hidden=false;$('#comp').hidden=false;
- $('#hBack').hidden=false;$('#hMenu').hidden=false;$('#hLogo').classList.add('plain');
+ $('#hBack').hidden=false;setHdrBack('chat');$('#hMenu').hidden=false;$('#hLogo').classList.add('plain');
  renderChat();
  await catchUp(ch.c);
  status('در حال اتصال…',false);startLoop();ack();pubAva(ch.c);
@@ -982,6 +1007,29 @@ function catchUp(code){
 /* ---------- رندر ---------- */
 function status(t,on){const s=$('#hSub'),d=$('#hDot');if(s)s.textContent=t;if(d)d.classList.toggle('on',!!on)}
 
+function pinHtml(kind){
+ const isShop=kind==='shop';
+ const t=isShop?'شاپ آسترا':'پشتیبانی';
+ const sub=isShop?'محصولات و خدماتِ ویژه':'پاسخ‌گویی و راهنما';
+ const ic=isShop?'i-bag':'i-life';
+ const cl=isShop?'pin shop':'pin sup';
+ return '<button class="'+cl+'" data-pin="'+kind+'">'
+  +'<span class="pin-ic"><svg class="ic"><use href="#'+ic+'"/></svg></span>'
+  +'<span class="pin-tx"><b>'+t+'</b><em>'+sub+'</em></span>'
+  +'<span class="pin-soon">در حال ساخت</span></button>'}
+
+let pinsSig='';
+function renderPins(q){
+ const host=$('#pins');if(!host)return;
+ const show=!String(q||'').trim();
+ const sig=show?'1':'0';
+ if(sig===pinsSig){return}
+ pinsSig=sig;
+ host.hidden=!show;
+ host.innerHTML=show?pinHtml('support')+pinHtml('shop'):'';
+ host.querySelectorAll('[data-pin]').forEach(b=>{
+  b.onclick=()=>{buzz();openSoon(b.dataset.pin)}})}
+
 function renderList(){
  const box=$('#list');if(!box)return;
  const q=S.filter.trim();
@@ -989,6 +1037,7 @@ function renderList(){
  $('#hTitle').textContent='پیام‌رسان آسترا';
  $('#hSub').textContent=S.chats.length?'گفتگوهای تو':'هنوز گفتگویی نداری';
  $('#hLogo').classList.remove('plain');
+ renderPins(q);
  if(!items.length){
   box.innerHTML=S.chats.length
    ?'<div class="empty"><svg class="ic"><use href="#i-search"/></svg>چیزی پیدا نشد.</div>'
@@ -997,7 +1046,8 @@ function renderList(){
     +'<div style="margin-top:16px"><button class="primary" id="emptyNew"><svg class="ic"><use href="#i-plus"/></svg> گفتگوی تازه</button></div></div>';
   const en=$('#emptyNew');if(en)en.onclick=()=>openSheet('#shNew');
   return}
- box.innerHTML='<div style="display:flex;flex-direction:column;gap:8px">'+items.map((c,i)=>{
+ box.innerHTML='<div style="display:flex;flex-direction:column;gap:8px">'
+  +items.map((c,i)=>{
   const u=getUnread(c.c);
   return `<div class="row" data-c="${esc(c.c)}" style="animation-delay:${i*34}ms">
    <div class="ava ${variant(c.c)}">${esc(String(c.n||'گ').trim().charAt(0)||'گ')}</div>
@@ -1179,6 +1229,7 @@ function showList(){
  S.view='list';S.mode='list';S.cur=null;S.reply=null;clearReply();S.tab='msgs';
  ['vSupport','vShop','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const hd=document.querySelector('.hdr');if(hd)hd.hidden=false;
+ setHdrBack('list');
  const tb=$('#tabbar');if(tb)Array.from(tb.querySelectorAll('.tab')).forEach(b=>b.classList.toggle('on',b.dataset.tab==='msgs'));
  $('#vList').hidden=false;$('#vChat').hidden=true;$('#comp').hidden=true;
  $('#hBack').hidden=true;$('#hMenu').hidden=true;
@@ -1194,8 +1245,8 @@ function tgBack(){
 
 function goBack(){
  buzz();
- if(S.view==='chat'){saveMsgs();showList();return}
- if(S.view==='page'){setTab('msgs');return}
+ if(S.view==='chat'){saveMsgs();S.lastChat=null;showList();return}
+ if(S.view==='page'){S.lastChat=null;setTab('msgs');showList();return}
  if(tg)try{tg.close()}catch(e){}}
 
 /* ---------- اعلان و تم ---------- */
@@ -1287,30 +1338,38 @@ function pubAva(code){
  pub(chan(code),{k:'av',f:S.id,n:S.name||'مهمان',av:S.ava.c,img:S.ava.img||'',ts:now}).catch(()=>{})}
 
 /* ── منوی موبایلی (تب‌بار) ── */
-const TABS=['msgs','set','me','shop','support','x'];
+const TABS=['msgs','set','me','x'];
 let builtSet=false,builtMe=false;
 
 function showHdr(on){const h=document.querySelector('.hdr');if(h)h.hidden=!on}
+function setHdrBack(mode){           /* 'chat' | 'page' | 'list' */
+ const b=$('#hBack');if(!b)return;
+ b.hidden=(mode==='list');
+ b.style.transform=(mode==='page')?'scaleX(-1)':''}
 
 function setTab(t,quiet){
- if(TABS.indexOf(t)<0)t='msgs';
+ if(t!=='support'&&t!=='shop'&&TABS.indexOf(t)<0)t='msgs';
+ if(t!=='msgs'&&t!=='set'&&t!=='me'&&t!=='x'&&t!=='support'&&t!=='shop')t='msgs';
  S.tab=t;
  const bar=$('#tabbar');
  if(bar){Array.from(bar.querySelectorAll('.tab')).forEach(b=>b.classList.toggle('on',b.dataset.tab===t))}
  if(t==='msgs'){
   showHdr(true);
-  if(S.cur&&S.view==='chat'){S.view='chat';return}
+  if(S.cur&&S.view==='chat'){S.view='chat';setHdrBack('chat');return}
   showList();return}
- /* صفحه‌های دیگر */
- S.view='page';S.mode='list';S.cur=null;saveMsgs();
+ /* صفحه‌های دیگر: گفتگوی باز یادت می‌ماند */
+ if(S.cur){S.lastChat=S.cur.c;saveMsgs()}
+ S.view='page';S.mode='list';S.cur=null;
  showHdr(false);
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;$('#replyBar').hidden=true;
  ['vSupport','vShop','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const map={support:'vSupport',shop:'vShop',set:'vSet',me:'vMe',x:'vX'};
  const page=$('#'+(map[t]||'vSupport'));if(page)page.hidden=false;
+ setHdrBack('page');showHdr(false);
  if(t==='set')buildSet();
  if(t==='me')buildMe();
  if(t==='x'){toast('این بخش قفل است');buzz()}
+ const bar3=$('#tabbar');if(bar3)Array.from(bar3.querySelectorAll('.tab')).forEach(b=>b.classList.toggle('on',b.dataset.tab===t))
  const bar2=$('#tabbar');if(bar2)bar2.hidden=false;
  tgBack();
  if(S.view==='page'&&S.mode==='list'&&!S.lastOk)startLoop();
@@ -1326,13 +1385,24 @@ function soonPage(host,icon,title,txt){
   +'<p style="font-size:11.5px;color:var(--mut)">به‌زودی — در حال ساخته‌شدن</p>'
   +'</div>'}
 
+function openSoon(kind){
+ const map={support:'vSupport',shop:'vShop'};
+ const id=map[kind]||'vSupport';
+ S.view='page';
+ $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;
+ ['vSupport','vShop','vSet','vMe','vX'].forEach(x=>{const el=$('#'+x);if(el)el.hidden=true});
+ const el=$('#'+id);if(el)el.hidden=false;
+ showHdr(false);
+ const p=el&&el.querySelector('.phead b');if(p)p.textContent=kind==='shop'?'شاپ آسترا':'پشتیبانی';
+ tgBack()}
+
 function buildSoonPages(){
  soonPage('#supBody','i-life','در حال ساخت',
   'بخشِ پشتیبانیِ آسترا هنوز آماده نیست.<br>به‌زودی همین‌جا می‌توانی پیام بفرستی و پاسخِ سریع بگیری.');
  soonPage('#shopBody','i-bag','در حال ساخت',
   'فروشگاهِ آسترا هنوز آماده نیست.<br>به‌زودی محصولات و خدماتِ ویژه همین‌جا نمایش داده می‌شود.');
  const x=$('#vX');if(x){
-  x.innerHTML='<div class="phead"><b>توییتر</b></div><div class="body flush" id="xBody"></div>';
+  x.innerHTML='<div class="phead"><button class="ico away" id="pHeadBack" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>توییتر</b></div><div class="body flush" id="xBody"></div>';
   soonPage('#xBody','i-lock','قفل است','این بخش قفل است.<br>به‌زودی باز می‌شود.')}}
 function buildSet(){
  const h=$('#setBody');if(!h)return;
@@ -1344,7 +1414,7 @@ function buildSet(){
    +'<span class="ltx"><b>تمِ '+(dark?'تاریک':'روشن')+'</b><em>تغییرِ ظاهرِ برنامه</em></span>'
    +'<span class="sw'+(dark?' on':'')+'"></span></button>'
   +'<button class="lrow2" id="setNotif"><span class="lic"><svg class="ic"><use href="#i-bell"/></svg></span>'
-   +'<span class="ltx"><b>اعلانِ پیام‌های تازه</b><em>۱</em></span>'
+   +'<span class="ltx"><b>اعلانِ پیام‌های تازه</b><em>'+(S.notif?'روشن است':'خاموش است')+'</em></span>'
    +'<span class="sw'+(S.notif?' on':'')+'" id="swNotif"></span></button>'
  +'</div>'
  +'<div class="sec-t"><svg class="ic"><use href="#i-gear"/></svg> داده‌ها</div>'
@@ -1423,6 +1493,7 @@ function bootTabs(){
  if(tabsWired)return;tabsWired=true;
  if(bar)Array.from(bar.querySelectorAll('.tab')).forEach(b=>{b.onclick=()=>{buzz();setTab(b.dataset.tab)}});
  const af=$('#avaFile');if(af)af.onchange=onAvaFile;
+ $$('[data-back]').forEach(b=>{if(!b.dataset.wired){b.dataset.wired='1';b.onclick=()=>goBack()}});
  paintAva();paintBadge()
 }
 function paintBadge(){
