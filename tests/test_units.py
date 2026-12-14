@@ -117,10 +117,14 @@ class TestFonts(unittest.TestCase):
 
 class TestKeyboards(unittest.TestCase):
     def test_main_menu_structure(self):
+        from astra import config
         menu = main_menu()
-        self.assertEqual(len(menu["rows"]), 7)
         for row in menu["rows"]:
             self.assertLessEqual(len(row["buttons"]), 3)
+        if getattr(config, "MESSENGER_ONLY", False):
+            self.assertEqual(len(menu["rows"]), 1)
+        else:
+            self.assertEqual(len(menu["rows"]), 7)
 
     def test_grid_columns(self):
         keyboard = InlineKeyboard()

@@ -92,7 +92,20 @@ def chat_keypad(rows: Sequence[Sequence[tuple[str, str]]], resize: bool = True,
 # کیبوردهای آماده
 # --------------------------------------------------------------------------- #
 def main_menu() -> dict:
-    """منوی اصلی ربات — ۹ بخش، چیدمان سه‌ستونه و مرتب."""
+    """منوی اصلی ربات.
+
+    در حالتِ «فقط پیام‌رسان» (پیش‌فرض) تنها یک دکمه نشان می‌دهد:
+    ورود به پیام‌رسانِ آسترا.
+    """
+    from .. import config
+
+    if getattr(config, "MESSENGER_ONLY", False):
+        return (
+            kb()
+            .row(web_app_btn("پیام‌رسان آسترا", config.CHAT_URL, "chat:open"))
+            .build()
+        )
+
     return (
         kb()
         .row(btn("🎵 موزیک", "menu:music"), btn("🤖 هوش مصنوعی", "menu:ai"))
@@ -108,6 +121,10 @@ def main_menu() -> dict:
 
 def home_keyboard() -> dict:
     """کیبورد ثابت پایین صفحه برای دسترسی سریع."""
+    from .. import config
+
+    if getattr(config, "MESSENGER_ONLY", False):
+        return chat_keypad([[("پیام‌رسان آسترا", "chat:open")]])
     return chat_keypad([
         [("🏠 منوی اصلی", "nav:home"), ("👤 پروفایل من", "vip:profile")],
         [("ℹ️ راهنما", "menu:help"), ("💎 خرید اشتراک", "menu:vip")],

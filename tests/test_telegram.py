@@ -39,8 +39,11 @@ class TestKeyboardConversion(unittest.TestCase):
         self.assertEqual(len(result["inline_keyboard"]), len(keypad["rows"]))
         first = result["inline_keyboard"][0][0]
         self.assertIn("text", first)
-        self.assertIn("callback_data", first)
-        self.assertLessEqual(len(first["callback_data"].encode()), 64)
+        # یا web_app/url دارد یا callback_data
+        self.assertTrue("web_app" in first or "url" in first
+                        or "callback_data" in first)
+        if "callback_data" in first:
+            self.assertLessEqual(len(first["callback_data"].encode()), 64)
 
     def test_link_button(self):
         keypad = kb().row({"id": "x", "type": "Link", "button_text": "سایت",
@@ -62,10 +65,14 @@ class TestKeyboardConversion(unittest.TestCase):
         self.assertIsNone(to_inline_keyboard({"rows": []}))
 
     def test_main_menu_button_count(self):
-        """همه‌ی دکمه‌های منوی اصلی باید به callback_data تبدیل شوند."""
+        """همه‌ی دکمه‌های منوی اصلی باید به دکمه‌ی تلگرامی تبدیل شوند."""
+        from astra import config
         result = to_inline_keyboard(main_menu())
         total = sum(len(row) for row in result["inline_keyboard"])
-        self.assertEqual(total, 13)         # ۱۱ بخش + مینی‌اپ + پیام‌رسان
+        if getattr(config, "MESSENGER_ONLY", False):
+            self.assertEqual(total, 1)
+        else:
+            self.assertEqual(total, 13)
 
 
 class TestTelegramParsing(unittest.TestCase):

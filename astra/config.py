@@ -79,6 +79,8 @@ APP_URL = env("APP_URL", "https://amiroo4522855-wq.github.io/astra-bot/")
 MINIAPP_TEXT = env("MINIAPP_TEXT", "پیام‌رسان")
 # اپِ مستقلِ پیام‌رسان (صفحه‌ی جدا از جعبه‌ابزار)
 CHAT_URL = env("CHAT_URL", APP_URL.rstrip("/") + "/chat.html")
+# حالتِ «فقط پیام‌رسان»: منو و دستورهای ربات فقط پیام‌رسان را نشان می‌دهند
+MESSENGER_ONLY = env_bool("MESSENGER_ONLY", True)
 
 # تلگرام: توکن از @BotFather تلگرام (قالب: 123456789:AAxxxxxxxx...)
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", "")

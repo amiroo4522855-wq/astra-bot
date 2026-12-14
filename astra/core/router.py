@@ -128,6 +128,12 @@ def handle(ctx: Context) -> None:
             ctx.send(config.MAINTENANCE_TEXT)
             return
 
+        # --- حالتِ «فقط پیام‌رسان» ---
+        if getattr(config, "MESSENGER_ONLY", False):
+            from ..handlers.chat import messenger_only_guard
+            if messenger_only_guard(ctx):
+                return
+
         # --- مسیریابی ---
         dispatch(ctx)
 

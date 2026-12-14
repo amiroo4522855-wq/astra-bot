@@ -321,25 +321,34 @@ input,textarea{font:inherit}
 .send{border-radius:17px}
 
 /* ── تب‌بارِ پایین (منوی موبایلی) ── */
-.tabbar{flex:0 0 auto;display:flex;align-items:stretch;gap:2px;position:relative;z-index:2;
- padding:6px 8px calc(7px + env(safe-area-inset-bottom));
- border-top:1px solid var(--line2);
- background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
- -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
- box-shadow:0 -18px 40px -30px rgba(0,0,0,.9)}
+.tabbar{flex:0 0 auto;display:flex;align-items:stretch;gap:1px;position:relative;z-index:2;
+ padding:7px 6px calc(8px + env(safe-area-inset-bottom));
+ border-top:1px solid var(--line);
+ background:linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.028) 42%,rgba(255,255,255,.014) 100%);
+ -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+ box-shadow:0 -20px 44px -32px rgba(0,0,0,1),0 -1px 0 rgba(255,255,255,.05) inset}
+[data-theme="light"] .tabbar{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.78));
+ box-shadow:0 -14px 34px -26px rgba(15,23,42,.35)}
 .tabbar[hidden]{display:none}
 .tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;
- gap:4px;padding:8px 2px 7px;border-radius:15px;color:var(--mut);
- font-size:10.6px;font-weight:700;position:relative;
- transition:color .26s var(--e),background .26s var(--e),transform .22s var(--e2)}
-.tab .ic{width:22px;height:22px;stroke-width:1.7;transition:transform .3s var(--e2),stroke-width .3s}
-.tab:active{transform:scale(.93)}
+ justify-content:center;gap:5px;padding:9px 2px 8px;border-radius:16px;color:var(--mut);
+ font-size:10.2px;font-weight:750;letter-spacing:-.1px;position:relative;
+ transition:color .3s var(--e),background .3s var(--e),transform .24s var(--e2)}
+.tab:hover{color:color-mix(in srgb,var(--tx) 70%,var(--mut))}
+.tab .ic{width:23px;height:23px;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+ transition:transform .34s var(--e2),stroke-width .3s,filter .3s}
+.tab:active{transform:scale(.92)}
 .tab.on{color:var(--a1)}
-.tab.on .ic{transform:translateY(-2px) scale(1.07);stroke-width:2.1;
- filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--a1) 55%,transparent))}
-.tab.on:before{content:'';position:absolute;top:2px;width:22px;height:3px;border-radius:99px;
+.tab.on .ic{transform:translateY(-1px) scale(1.05);stroke-width:2.05;
+ filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--a1) 60%,transparent))}
+.tab.on:before{content:'';position:absolute;top:1px;width:26px;height:3px;border-radius:99px;
  background:linear-gradient(90deg,var(--a1),var(--ink));
- box-shadow:0 0 12px color-mix(in srgb,var(--a1) 70%,transparent)}
+ box-shadow:0 0 16px 1px color-mix(in srgb,var(--a1) 80%,transparent)}
+/* نورِ پس‌زمینهٔ تبِ فعال — ظرافتِ آیفونی */
+.tab.on:after{content:'';position:absolute;inset:2px 4px 0;border-radius:16px;z-index:-1;
+ background:radial-gradient(60% 78% at 50% 0%,color-mix(in srgb,var(--a1) 22%,transparent),transparent 72%);
+ animation:tabGlow .4s var(--e) both}
+@keyframes tabGlow{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 .tab .tg{position:absolute;top:4px;inset-inline-end:calc(50% - 22px);min-width:17px;height:17px;
  border-radius:9px;background:var(--a3);color:#fff;font-size:9.5px;font-weight:800;
  display:grid;place-items:center;padding:0 4px;box-shadow:0 5px 14px color-mix(in srgb,var(--a3) 55%,transparent)}
@@ -702,6 +711,7 @@ input,textarea{font:inherit}
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.6 3 3.6 5.6 3.6 8.4S14.6 17.4 12 20.4c-2.6-3-3.6-5.6-3.6-8.4S9.4 6.6 12 3.6z"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol>
+<symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 105.6 6.6"/><path d="M4 4.5v4.2h4.2"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.4 8.4a4.6 4.6 0 01-6.5-6.5l8.8-8.8a3.1 3.1 0 014.4 4.4l-8.6 8.6a1.6 1.6 0 01-2.3-2.3l7.8-7.8"/></symbol>
 <symbol id="i-poll" viewBox="0 0 24 24"><path d="M6.5 19v-6.5"/><path d="M12 19V5.5"/><path d="M17.5 19v-9.5"/><path d="M4 19h16"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6.1 6.5-10.5a6.5 6.5 0 10-13 0C5.5 14.9 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
@@ -813,6 +823,9 @@ input,textarea{font:inherit}
 
   <!-- پروفایل -->
   <div class="page" id="vProf" hidden></div>
+
+  <!-- پنل (مخفی) -->
+  <div class="page" id="vAdmin" hidden></div>
 
   <!-- توییتر -->
   <div class="page" id="vX" hidden></div>
@@ -1477,6 +1490,116 @@ async function retryMsg(){
   m.st='sent';renderMsgs();saveMsgs();status('متصل',true);toast('فرستاده شد')}
  catch(e){m.st='fail';renderMsgs();saveMsgs();toast('باز هم ارسال نشد')}}
 
+/* ═════════ پنلِ مخفیِ پشتیبانی (رمز: 2233S) ═════════
+   فقط با نوشتنِ رمز در پیویِ پشتیبانی باز می‌شود؛ با خروج خودکار بسته
+   و پاک می‌شود. هیچ نشانه‌ای در رابط نیست. */
+const ADMIN_CODE='2233S';
+let ADM={open:false,items:[],sig:'',replyTo:null};
+
+function openAdmin(){
+ ADM.open=true;ADM.items=[];ADM.sig='';ADM.replyTo=null;
+ const chat=$('#vSupChat');if(chat)chat.hidden=true;
+ const sup=$('#vSupport');if(sup)sup.hidden=true;
+ ['vList','vChat','vShop','vSet','vMe','vX','vProf'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ const tb=$('#tabbar');if(tb)tb.hidden=true;
+ S.view='page';
+ const el=$('#vAdmin');if(el)el.hidden=false;
+ buildAdmin();
+ loadReports()}
+
+function closeAdmin(){
+ const was=ADM.open;
+ ADM.open=false;ADM.items=[];ADM.sig='';ADM.replyTo=null;
+ const el=$('#vAdmin');if(el){el.hidden=true;el.innerHTML=''}
+ const tb=$('#tabbar');
+ if(S.sup&&S.sup.started){
+  /* برگشت به همان گفتگوی پشتیبانی — بدونِ هیچ اثری از پنل */
+  const c=$('#vSupChat');if(c)c.hidden=false;
+  if(tb)tb.hidden=true;
+  buildSupChat();return}
+ const sup=$('#vSupport');if(sup)sup.hidden=false;
+ if(tb)tb.hidden=false;
+ buildSupport()}
+
+/* با خروج از صفحه یا مخفی‌شدنِ برنامه، پنل خودکار بسته می‌شود */
+function adminAutoLock(){
+ if(!ADM.open)return;
+ closeAdmin();toast('بسته شد')}
+
+function buildAdmin(){
+ const el=$('#vAdmin');if(!el)return;
+ el.innerHTML=''
+ +'<div class="phead"><button class="ico away" id="admBack"><svg class="ic"><use href="#i-back"/></svg></button><b>گزارش‌ها</b>'
+  +'<button class="ico away" id="admRefresh" style="transform:rotate(180deg)"><svg class="ic"><use href="#i-reload"/></svg></button></div>'
+ +'<div class="body pad" id="admBody"><div class="sk"></div><div class="sk" style="width:80%"></div></div>';
+ const b=$('#admBack');if(b)b.onclick=()=>{buzz();closeAdmin()};
+ const r=$('#admRefresh');if(r)r.onclick=()=>{buzz();loadReports(true)};
+ renderAdmin()}
+
+function renderAdmin(){
+ const body=$('#admBody');if(!body)return;
+ const items=ADM.items||[];
+ if(!items.length){
+  body.innerHTML='<div class="soon" style="padding:40px 18px">'
+   +'<div class="soon-ic"><svg class="ic"><use href="#i-flag"/></svg></div>'
+   +'<h2>گزارشی نیست</h2><p>هر گزارش یا پیامِ تازه‌ای که به پشتیبانی برسد، همین‌جا نمایش داده می‌شود.</p></div>';
+  return}
+ body.innerHTML='<div class="sec-t"><svg class="ic"><use href="#i-flag"/></svg> '+fa(items.length)+' مورد</div>'
+  +'<div class="card">'+items.map((m,i)=>{
+   const isRep=m.kind==='report';
+   return '<div class="lrow2" data-adm="'+esc(m.i)+'" style="animation:in .3s var(--e) both">'
+    +'<span class="lic '+(isRep?'amber':'green')+'"><svg class="ic"><use href="'+(isRep?'#i-flag':'#i-msg2')+'"/></svg></span>'
+    +'<span class="ltx"><b>'+esc(short(m.n||'مهمان',18))+(m.room?' <span style="font-size:10px;color:var(--mut);direction:ltr">#'+esc(m.room)+'</span>':'')+'</b>'
+    +'<em>'+esc(short(m.t||'',72))+'</em>'
+    +'<em style="font-size:10px;color:var(--mut)">'+esc(clock(m.ts||Date.now()))+(m.kind==='report'?' · گزارش':' · پیام شخصی')+'</em></span>'
+    +'<svg class="lch ic"><use href="#i-chev"/></svg></div>'}).join('')+'</div>';
+ body.querySelectorAll('[data-adm]').forEach(row=>{
+  row.onclick=()=>{buzz();openReply(row.dataset.adm)}})}
+
+function openReply(id){
+ const m=(ADM.items||[]).find(x=>x.i===id);if(!m)return;
+ ADM.replyTo=m;
+ const body=$('#admBody');if(!body)return;
+ body.innerHTML=''
+ +'<button class="ghost-line" id="admList" style="margin:4px 0 12px"><svg class="ic"><use href="#i-back"/></svg> بازگشت به فهرست</button>'
+ +'<div class="card" style="padding:14px">'
+  +'<div class="sec-t" style="padding:0 0 8px"><svg class="ic"><use href="#i-user"/></svg> '+esc(m.n||'مهمان')+(m.room?' · کدِ اتاق <b style="direction:ltr">'+esc(m.room)+'</b>':'')+'</div>'
+  +'<div style="font-size:13.6px;line-height:2.1;white-space:pre-wrap">'+esc(m.t||'')+'</div>'
+  +'<div class="hint" style="direction:ltr;text-align:right">'+esc(m.f||'')+'</div>'
+ +'</div>'
+ +'<div class="sec-t"><svg class="ic"><use href="#i-reply"/></svg> پاسخ به این مورد</div>'
+ +'<div class="card" style="padding:12px">'
+  +'<div class="field"><input id="admTa" maxlength="400" placeholder="پاسخِ تو…"><svg class="ic"><use href="#i-pen"/></svg></div>'
+  +'<div class="acts"><button class="acc" id="admSend"><svg class="ic"><use href="#i-send"/></svg> ارسالِ پاسخ</button></div>'
+ +'</div>';
+ const lb=$('#admList');if(lb)lb.onclick=()=>{buzz();ADM.replyTo=null;renderAdmin()};
+ const sb=$('#admSend');if(sb)sb.onclick=sendReply;
+ const ta=$('#admTa');if(ta){ta.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sendReply()}};setTimeout(()=>ta.focus(),160)}}
+
+async function sendReply(){
+ const m=ADM.replyTo;if(!m)return;
+ const ta=$('#admTa');if(!ta)return;
+ const v=String(ta.value||'').trim();
+ if(v.length<2){toast('پاسخ را بنویس');return}
+ ta.value='';buzz();
+ pub(SUP_CH,{k:'supans',i:'a'+tail(),f:'support',to:m.f,rid:m.i,t:v.slice(0,600),ts:Date.now()}).catch(()=>{});
+ toast('پاسخ فرستاده شد');
+ ADM.items=ADM.items.filter(x=>x.i!==m.i);
+ ADM.replyTo=null;renderAdmin()}
+
+async function loadReports(force){
+ try{
+  const list=await hist(SUP_CH);
+  const out=[];
+  list.forEach(env=>{try{
+   const e=env&&typeof env==='object'?env:null;if(!e||e.k!=='sup')return;
+   out.push({i:String(e.i||''),f:String(e.f||''),n:String(e.n||''),t:String(e.t||''),
+    room:String(e.room||''),kind:String(e.kind||'pv'),ts:Number(e.ts)||Date.now()})}catch(x){}});
+  out.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  ADM.items=out.filter(x=>x.i);
+  if(ADM.open)renderAdmin()}
+ catch(e){if(ADM.open&&!ADM.items.length)renderAdmin()}}
+
 /* ═════════ پیوست: نظرسنجی و مکان ═════════ */
 let POLL_N=0;
 function addPollOpt(v){
@@ -1600,6 +1723,8 @@ function openChatMenu(){
 
 /* ---------- ناوبری ---------- */
 function showList(){
+ if(ADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
+  const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
  if(S.cur){const c=S.chats.find(x=>x.c===S.cur.c);if(c){c.rd=Math.max(c.rd||0,Date.now());saveChats()}}
  S.view='list';S.mode='list';S.cur=null;S.reply=null;clearReply();S.tab='msgs';
  ['vSupport','vShop','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
@@ -1621,6 +1746,7 @@ function tgBack(){
 
 function goBack(){
  buzz();
+ if(ADM.open){closeAdmin();return}
  if(S.view==='chat'){saveMsgs();S.lastChat=null;showList();return}
  if(S.view==='page'){S.lastChat=null;setTab('msgs');showList();return}
  if(tg)try{tg.close()}catch(e){}}
@@ -1724,6 +1850,8 @@ function setHdrBack(mode){           /* 'chat' | 'page' | 'list' */
  b.style.transform=(mode==='page')?'scaleX(-1)':''}
 
 function setTab(t,quiet){
+ if(ADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
+  const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
  if(t!=='support'&&t!=='shop'&&TABS.indexOf(t)<0)t='msgs';
  if(t!=='msgs'&&t!=='set'&&t!=='me'&&t!=='x'&&t!=='support'&&t!=='shop')t='msgs';
  S.tab=t;
@@ -1846,17 +1974,27 @@ function buildSupChat(){
  $('#supHead').innerHTML='<div class="sup-ava" style="width:38px;height:38px;border-radius:13px"><svg class="ic" style="width:19px;height:19px"><use href="#i-life"/></svg></div>'
   +'<b style="display:flex;align-items:center;gap:6px">پشتیبانی آسترا '+VF+'</b>'}
 
+/* کانالِ مشترکِ پشتیبانی — گزارش‌ها و پاسخ‌ها از این‌جا رد و بدل می‌شوند */
+const SUP_CH='ast_spt_room';
+
 function sendSup(){
  if(!S.sup||!S.sup.started)return;
  const ta=$('#supTa');if(!ta)return;
  const isRep=S.sup.kind==='ticket';
  const t=String(ta.value||'').trim();
  const code=String(($('#supCode')||{}).value||'').trim();
+ /* رمزِ پنل: بی‌صدا، بدون هیچ اثری در گفتگو */
+ if(String(t).trim().toUpperCase()==='2233S'){ta.value='';grow();openAdmin();return}
  if(isRep&&code.length<4){toast('کدِ اتاق را وارد کن');return}
  if(t.length<3){toast('متن را کامل‌تر بنویس');return}
  ta.value='';buzz();
  S.sup.msgs.push({f:'me',t:esc(t).replace(/\n/g,'<br>'),ts:Date.now()});
  if(isRep&&code){S.sup.ticket='t-'+tail();S.sup.room=lower(code)}
+ /* ارسال واقعی به کانالِ پشتیبانی تا تیم ببیند */
+ const rid='r'+tail();
+ S.sup.lastId=rid;
+ pub(SUP_CH,{k:'sup',i:rid,f:S.id,n:S.name||'مهمان',t:t.slice(0,1200),
+  room:isRep?lower(code):'',kind:isRep?'report':'pv',ts:Date.now()}).catch(()=>{});
  buildSupChat();
  setTimeout(()=>{if(!S.sup)return;
   S.sup.msgs.push({f:'bot',t:'پیام شما دریافت شد و در حال بررسی می‌باشد. پاسخ طی ۲۴ ساعت آینده خدمت شما اعلام می‌شود.'
@@ -2157,6 +2295,7 @@ function bindAll(){
  $('#meNotify').onclick=askNotify;
 
  document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible'&&ADM.open){adminAutoLock();return}
   if(document.visibilityState==='visible'){
    S.lastOk=Date.now();
    if(S.view==='chat'&&S.cur){status('متصل',true);ack();catchUp(S.cur.c)}
@@ -2185,6 +2324,21 @@ function setReply(m){
 function clearReply(){
  S.reply=null;const b=$('#replyBar');if(b)b.hidden=true}
 
+/* پاسخ‌های تیمِ پشتیبانی: در همان کانال گوش می‌دهیم و در پیوی نشان می‌دهیم */
+let supTt='0';
+async function supWatch(){
+ for(;;){
+  try{
+   const {msgs,next}=await sub(SUP_CH,supTt||'0',25);
+   if(next&&next!=='0')supTt=String(next);
+   msgs.forEach(m=>{try{
+    const e=m&&m.d;if(!e||e.k!=='supans')return;
+    if(String(e.to||'')!==String(S.id))return;
+    if(S.sup&&S.sup.msgs){
+     S.sup.msgs.push({f:'bot',t:'<b style="color:var(--a1)">پاسخِ پشتیبانی:</b><br>'+esc(String(e.t||'')).replace(/\n/g,'<br>'),ts:Number(e.ts)||Date.now()});
+     buildSupChat()}}catch(x){}})}
+  catch(err){if(err&&err.name==='AbortError')continue;await sleep(2000)}}}
+
 /* ---------- نگهبانِ اتصال: اگر پمپ قفل کرد، خودش راه بیفتد ---------- */
 setInterval(()=>{
  if(S.mode==='off'||S.view==='list'&&!S.chats.length)return;
@@ -2197,6 +2351,7 @@ setInterval(()=>{
 
 /* ---------- حرکت ---------- */
 boot();
+setTimeout(()=>{try{supWatch()}catch(e){}},1500)
 addEventListener('error',e=>{try{console.log('err',e.message)}catch(x){}});
 </script>
 </body>

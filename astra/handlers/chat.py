@@ -96,6 +96,34 @@ def open_chat(ctx: Context) -> None:
     )
 
 
+def messenger_only_guard(ctx: Context) -> bool:
+    """در حالتِ «فقط پیام‌رسان» جلوی هر چیزِ دیگری را می‌گیرد.
+
+    خروجی True یعنی این پیام رسیدگی شد و مسیریابیِ عادی نباید ادامه پیدا کند.
+    """
+    if not getattr(config, "MESSENGER_ONLY", False) or not ctx.is_private:
+        return False
+    update = ctx.update
+    if update.web_app_data:
+        return False                       # داده‌ی مینی‌اپ → مسیر خودش
+    if update.kind == "callback":
+        bid = (update.button_id or "")
+        if bid.startswith(("chat:", "nav:", "app:")) or bid in ("start",):
+            return False                   # دکمه‌های مجاز → مسیر خودشان
+        open_chat(ctx)                     # بقیه‌ی دکمه‌ها → پیام‌رسان
+        return True
+    if update.kind == "system":
+        return False
+    if ctx.text.startswith("/"):
+        name = ctx.text.split()[0].split("@")[0].lower()
+        if name in ("/start", "/messenger", "/pm", "/پیام‌رسان", "/شروع"):
+            return False
+        open_chat(ctx)
+        return True
+    open_chat(ctx)                         # هر متنِ دیگری → پیام‌رسان
+    return True
+
+
 @route("chat:launch")
 @guarded("chat.launch")
 def launch_chat(ctx: Context) -> None:

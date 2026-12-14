@@ -26,14 +26,19 @@ class TestChatRoutes(unittest.TestCase):
                    "chat:launch", "chat:sharelink"):
             self.assertIn(cb, CALLBACK_ROUTES, f"مسیر {cb} ثبت نشده")
 
-    def test_menu_has_messenger(self):
+    def test_menu_is_messenger_only(self):
+        """در حالتِ «فقط پیام‌رسان» منو تنها یک دکمه دارد."""
+        from astra import config
         from astra.core.keyboards import main_menu
         menu = main_menu()
         total = sum(len(r["buttons"]) for r in menu["rows"])
-        self.assertEqual(total, 13)
         found = any(b["id"] == "chat:open"
                     for r in menu["rows"] for b in r["buttons"])
         self.assertTrue(found, "دکمه‌ی پیام‌رسان در منو نیست")
+        if getattr(config, "MESSENGER_ONLY", False):
+            self.assertEqual(total, 1, "منوی حالتِ پیام‌رسان باید تک‌دکمه باشد")
+        else:
+            self.assertEqual(total, 13)
 
 
 class TestChatCodes(unittest.TestCase):

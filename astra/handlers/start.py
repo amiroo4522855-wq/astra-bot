@@ -15,6 +15,13 @@ START_TIME = time.time()
 
 def _welcome_text(ctx: Context) -> str:
     name = ctx.update.first_name or "دوست من"
+    if getattr(config, "MESSENGER_ONLY", False):
+        return "\n".join([
+            f"سلام {name} عزیز",
+            f"{SEPARATOR}",
+            "پیام‌رسانِ آسترا آماده است.",
+            "برای شروع، دکمه‌ی زیر را بزن:",
+        ])
     lines = [
         f"✨ سلام {name} عزیز، به «{config.BOT_NAME}» خوش اومدی!",
         f"{SEPARATOR}",
@@ -36,6 +43,8 @@ def _welcome_text(ctx: Context) -> str:
 
 
 def _group_welcome_text(ctx: Context) -> str:
+    if getattr(config, "MESSENGER_ONLY", False):
+        return ("سلام! برای ورود به پیام‌رسانِ آسترا، ربات را در پی‌وی باز کن.")
     return (
         f"✨ سلام! {config.BOT_NAME} به گروه شما پیوست 🎉\n"
         f"{SEPARATOR}\n"

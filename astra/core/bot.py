@@ -161,22 +161,28 @@ class AstraBot:
                   "   توکن را در فایل .env بررسی کن.")
             return
         try:
-            self.client.set_commands([
-                {"command": "start", "description": "🏠 شروع و منوی اصلی"},
-                {"command": "app", "description": "✨ باز کردن مینی‌اپ آسترا"},
-                {"command": "help", "description": "ℹ️ راهنما و پشتیبانی"},
-                {"command": "chat", "description": "💬 چت هوشمند — هرچه می‌خواهی بپرس"},
-                {"command": "messenger", "description": "✉️ پیام‌رسان آسترا — گفتگوی لحظه‌ای"},
-                {"command": "food", "description": "🍲 آشپزی ایرانی — ۱۰۰ غذا"},
-                {"command": "msg", "description": "✍️ پیام‌ساز — تبریک، تسلیت، عاشقانه…"},
-                {"command": "sticker", "description": "🎨 استیکر‌ساز — متن یا عکس"},
-                {"command": "dooz", "description": "❌⭕️ بازی دوز با آسترا"},
-                {"command": "anon", "description": "🕵️ چت ناشناس امن"},
-                {"command": "stop", "description": "🚪 بستن چت ناشناس"},
-                {"command": "vip", "description": "💎 عضویت ویژه"},
-                {"command": "me", "description": "👤 حساب و امتیازهای من"},
-                {"command": "panel", "description": "👑 پنل مدیریت"},
-            ])
+            if getattr(config, "MESSENGER_ONLY", False):
+                # حالتِ «فقط پیام‌رسان»: فقط یک دستور
+                self.client.set_commands([
+                    {"command": "start", "description": "پیام‌رسان آسترا"},
+                ])
+            else:
+                self.client.set_commands([
+                    {"command": "start", "description": "🏠 شروع و منوی اصلی"},
+                    {"command": "app", "description": "✨ باز کردن مینی‌اپ آسترا"},
+                    {"command": "help", "description": "ℹ️ راهنما و پشتیبانی"},
+                    {"command": "chat", "description": "💬 چت هوشمند — هرچه می‌خواهی بپرس"},
+                    {"command": "messenger", "description": "✉️ پیام‌رسان آسترا — گفتگوی لحظه‌ای"},
+                    {"command": "food", "description": "🍲 آشپزی ایرانی — ۱۰۰ غذا"},
+                    {"command": "msg", "description": "✍️ پیام‌ساز — تبریک، تسلیت، عاشقانه…"},
+                    {"command": "sticker", "description": "🎨 استیکر‌ساز — متن یا عکس"},
+                    {"command": "dooz", "description": "❌⭕️ بازی دوز با آسترا"},
+                    {"command": "anon", "description": "🕵️ چت ناشناس امن"},
+                    {"command": "stop", "description": "🚪 بستن چت ناشناس"},
+                    {"command": "vip", "description": "💎 عضویت ویژه"},
+                    {"command": "me", "description": "👤 حساب و امتیازهای من"},
+                    {"command": "panel", "description": "👑 پنل مدیریت"},
+                ])
         except RubikaError:
             pass
         if self.platform == "telegram" and config.APP_URL:
