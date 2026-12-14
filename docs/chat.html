@@ -378,6 +378,8 @@ input,textarea{font:inherit}
 .shop-item.prem .shop-soon i{background:#fbbf24}
 .shop-item.gift .shop-soon{border-color:rgba(192,132,252,.45);background:rgba(168,85,247,.14);color:#d8b4fe}
 .shop-item.gift .shop-soon i{background:#d8b4fe}
+.shop-soon.live{border-color:rgba(46,230,168,.45);background:rgba(46,230,168,.14);color:#2ee6a8}
+.shop-soon.live i{background:#2ee6a8}
 .shop-feat{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:14px;
  border-radius:20px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line2));
  background:linear-gradient(120deg,rgba(251,191,36,.14),rgba(249,115,22,.07) 55%,transparent)}
@@ -408,6 +410,123 @@ input,textarea{font:inherit}
 .sh-list li{display:flex;gap:9px;align-items:flex-start;font-size:12.1px;line-height:1.9;
  padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2)}
 .sh-list li .ic{width:15px;height:15px;color:var(--ok);flex:none;margin-top:3px}
+
+/* ── کیکا شاپ ── */
+.kika-brand{font-family:"SF Pro Display",-apple-system,"Segoe UI",Roboto,sans-serif;
+ font-weight:900;letter-spacing:2.4px;direction:ltr;unicode-bidi:isolate;
+ background:linear-gradient(100deg,#b45309 0%,#f59e0b 22%,#fde68a 42%,#f59e0b 58%,#b45309 78%,#f59e0b 100%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-fill-color:transparent;animation:kikaGold 4.2s linear infinite;
+ filter:drop-shadow(0 3px 14px rgba(245,158,11,.4))}
+@keyframes kikaGold{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+.kika-hero{position:relative;overflow:hidden;margin:2px 0 12px;padding:16px 15px;border-radius:22px;
+ border:1px solid rgba(245,158,11,.34);
+ background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(180,83,9,.1) 48%,transparent 88%);
+ box-shadow:0 18px 44px -30px rgba(245,158,11,.7)}
+.kika-hero:after{content:'';position:absolute;width:210px;height:210px;border-radius:50%;top:-120px;left:-70px;
+ background:radial-gradient(closest-side,rgba(245,158,11,.42),transparent);
+ filter:blur(9px);pointer-events:none;animation:shGlow 6s ease-in-out infinite alternate}
+.kika-hero-in{position:relative;display:flex;align-items:center;gap:13px}
+.kika-logo{width:56px;height:56px;border-radius:19px;flex:none;display:grid;place-items:center;position:relative;
+ background:linear-gradient(140deg,#fcd34d,#f59e0b 55%,#b45309);color:#1a1206;
+ box-shadow:0 14px 30px -14px rgba(245,158,11,.95),inset 0 1px 0 rgba(255,255,255,.45)}
+.kika-logo .ic{width:28px;height:28px;stroke-width:1.9}
+.kika-h1{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.kika-h1 .kika-brand{font-size:19px}
+.kika-sub{font-size:11.4px;color:var(--mut);line-height:1.9;margin:0}
+.kika-chips{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;position:relative}
+.kika-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.4px;font-weight:800;
+ padding:5px 10px;border-radius:99px;border:1px solid rgba(245,158,11,.4);
+ background:rgba(245,158,11,.12);color:#fbbf24}
+.kika-chip .ic{width:12px;height:12px}
+.kika-list{display:flex;flex-direction:column;gap:11px}
+.kika-card{position:relative;overflow:hidden;padding:0;border-radius:22px;border:1px solid var(--line2);
+ background:var(--panel);text-align:right;font-family:inherit;color:var(--tx);cursor:pointer;display:block;width:100%;
+ transition:transform .24s var(--e2),border-color .26s var(--e),box-shadow .26s var(--e)}
+.kika-card:hover{border-color:rgba(245,158,11,.5);box-shadow:0 18px 40px -28px rgba(245,158,11,.75)}
+.kika-card:active{transform:scale(.985)}
+.kika-shot{position:relative;height:148px;background:var(--panel2);overflow:hidden}
+.kika-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.kika-shot .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);
+ font-size:38px;font-weight:900;letter-spacing:2px;direction:ltr}
+.kika-shot:after{content:'';position:absolute;inset:auto 0 0 0;height:60%;
+ background:linear-gradient(180deg,transparent,rgba(4,8,14,.72))}
+.kika-shot .tag{position:absolute;top:10px;right:10px;z-index:2;font-size:10px;font-weight:850;
+ padding:5px 9px;border-radius:99px;background:rgba(4,8,14,.66);color:#fde68a;
+ border:1px solid rgba(245,158,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.kika-shot .cnt{position:absolute;bottom:10px;left:10px;z-index:2;display:inline-flex;align-items:center;
+ gap:4px;font-size:10.2px;font-weight:800;padding:5px 9px;border-radius:99px;
+ background:rgba(4,8,14,.6);color:#e2e8f0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.kika-shot .cnt .ic{width:13px;height:13px}
+.kika-body{padding:13px 14px 14px}
+.kika-title{font-size:14px;font-weight:820;line-height:1.6;margin:0 0 6px;letter-spacing:-.1px}
+.kika-price{display:inline-flex;align-items:center;gap:5px;font-size:13.2px;font-weight:850;color:#fbbf24;
+ direction:ltr;font-family:"SF Pro Display",-apple-system,"Segoe UI",Roboto,sans-serif}
+.kika-price em{font-style:normal;font-size:10.6px;font-weight:700;color:var(--mut);letter-spacing:0;direction:rtl}
+.kika-meta{display:flex;align-items:center;gap:9px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);
+ font-size:10.6px;color:var(--mut);flex-wrap:wrap}
+.kika-meta .kika-price{margin-inline-start:auto}
+.kika-meta span{display:inline-flex;align-items:center;gap:4px}
+.kika-meta .ic{width:13px;height:13px;opacity:.8}
+.kika-empty{display:flex;flex-direction:column;align-items:center;gap:11px;padding:44px 20px;text-align:center}
+.kika-empty .so-ic{width:76px;height:76px;border-radius:25px;display:grid;place-items:center;
+ background:linear-gradient(140deg,rgba(245,158,11,.22),rgba(180,83,9,.12));
+ border:1px solid rgba(245,158,11,.3);color:#fbbf24}
+.kika-empty .so-ic .ic{width:34px;height:34px}
+.kika-empty h3{margin:0;font-size:16px;font-weight:820}
+.kika-empty p{margin:0;font-size:12.2px;color:var(--mut);line-height:2;max-width:290px}
+.kika-gal{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;
+ margin:0 -14px 12px;padding:0 14px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kika-gal::-webkit-scrollbar{display:none}
+.kika-gal img{flex:none;width:min(76%,300px);height:210px;object-fit:cover;border-radius:19px;
+ scroll-snap-align:center;border:1px solid var(--line2);background:var(--panel2)}
+.kika-gal .gal-ph{flex:none;width:210px;height:210px;border-radius:19px;display:grid;place-items:center;
+ border:1px solid var(--line2);background:var(--panel2);color:var(--mut);font-size:40px;font-weight:900;
+ letter-spacing:2px;direction:ltr}
+.kika-desc{font-size:13.2px;line-height:2.15;white-space:pre-wrap;word-break:break-word}
+.kika-stats{display:flex;gap:9px;margin:12px 0}
+.kika-stat{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 6px;
+ border-radius:16px;background:var(--panel2);border:1px solid var(--line2)}
+.kika-stat .ic{width:17px;height:17px;color:var(--a1)}
+.kika-stat b{font-size:13.4px;font-weight:850;direction:ltr}
+.kika-stat em{font-style:normal;font-size:10.2px;color:var(--mut)}
+.kadm-card{background:var(--panel);border:1px solid var(--line2);border-radius:20px;margin-bottom:11px;
+ overflow:hidden;position:relative;animation:in .3s var(--e) both}
+.kadm-top{display:flex;align-items:center;gap:10px;padding:12px 13px}
+.kadm-top b{display:block;font-size:13.2px;font-weight:800;line-height:1.5;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kadm-top em{font-style:normal;font-size:10.6px;color:var(--mut)}
+.kadm-acts{display:flex;gap:8px;padding:0 13px 12px;flex-wrap:wrap}
+.kadm-acts button{flex:1;min-width:78px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);
+ border-radius:12px;padding:9px 6px;font-size:11.4px;font-weight:750;font-family:inherit;cursor:pointer;
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:transform .2s var(--e2),background .2s}
+.kadm-acts button:active{transform:scale(.95)}
+.kadm-acts button .ic{width:14px;height:14px}
+.kadm-acts button.ok{background:rgba(46,230,168,.14);border-color:rgba(46,230,168,.38);color:#2ee6a8}
+.kadm-acts button.warn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.38);color:#f59e0b}
+.kadm-acts button.bad{background:rgba(255,45,75,.12);border-color:rgba(255,45,75,.35);color:#ff5a72}
+.kadm-acts button.acc{background:linear-gradient(135deg,var(--a1),var(--a2));color:#04121d;border:0}
+.kadm-exp{display:flex;align-items:center;gap:6px;font-size:10.2px;color:var(--mut);padding:0 13px 11px}
+.kadm-exp .ic{width:13px;height:13px}
+.kadm-exp b{color:#fbbf24;font-weight:800}
+.kadm-imgs{display:flex;gap:9px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.kadm-imgs::-webkit-scrollbar{display:none}
+.kadm-imgs .slot{position:relative;flex:none;width:88px;height:88px;border-radius:16px;overflow:hidden;
+ border:1px dashed var(--line);background:var(--panel2);display:grid;place-items:center;color:var(--mut)}
+.kadm-imgs .slot.filled{border-style:solid;border-color:rgba(245,158,11,.45)}
+.kadm-imgs .slot img{width:100%;height:100%;object-fit:cover}
+.kadm-imgs .slot .ic{width:22px;height:22px}
+.kadm-imgs .slot .x{position:absolute;top:4px;right:4px;width:21px;height:21px;border-radius:50%;
+ background:rgba(4,8,14,.72);border:0;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.kadm-imgs .slot .x .ic{width:12px;height:12px}
+.kadm-imgs .slot.add{cursor:pointer}
+.bub.adb{padding:0;overflow:hidden;max-width:min(320px,84vw);border-radius:20px;cursor:pointer}
+.bub.adb img{width:100%;height:132px;object-fit:cover;display:block}
+.bub.adb .adb-b{padding:9px 12px 10px}
+.bub.adb .adb-t{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.bub.adb .adb-t b{color:#fbbf24;font-weight:850;letter-spacing:1.4px;font-size:10.4px;direction:ltr}
+.bub.adb .adb-h{font-size:13.2px;font-weight:750;line-height:1.6}
+.bub.adb .adb-p{font-size:12.4px;font-weight:850;color:#fbbf24;direction:ltr;margin-top:3px}
 
 /* ── تب‌بارِ پایین (منوی موبایلی) ── */
 .tabbar{flex:0 0 auto;display:flex;align-items:stretch;gap:1px;position:relative;z-index:2;
@@ -800,6 +919,10 @@ input,textarea{font:inherit}
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.6 3 3.6 5.6 3.6 8.4S14.6 17.4 12 20.4c-2.6-3-3.6-5.6-3.6-8.4S9.4 6.6 12 3.6z"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M13.6 3.4H7.2A1.7 1.7 0 005.5 5.1v13.8a1.7 1.7 0 001.7 1.7h9.6a1.7 1.7 0 001.7-1.7V8.4z"/><path d="M13.6 3.4v5h4.9"/><path d="M9 13h6M9 16.4h4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.2 12S5.6 5.9 12 5.9 21.8 12 21.8 12 18.4 18.1 12 18.1 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.6h3l1.5 4-2 1.4a10.6 10.6 0 005.9 5.9l1.4-2 4 1.5v3a1.8 1.8 0 01-1.9 1.8C11.7 18.9 5.1 12.3 4.8 5.5A1.8 1.8 0 016.6 3.6z"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.4V19a1.4 1.4 0 001.4 1.4h13.2A1.4 1.4 0 0020 19V9.4"/><path d="M3 5.6h18l1 3.8a3 3 0 01-5.7 1.2 3 3 0 01-5.6 0 3 3 0 01-5.7-1.2L3 5.6z"/></symbol>
 <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 8.2l3.7 3 4.8-6 4.8 6 3.7-3-1.6 9.3a1.5 1.5 0 01-1.5 1.2H6.6a1.5 1.5 0 01-1.5-1.2L3.5 8.2z"/><path d="M8 17.6h8"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11.6h15v7.6a1.3 1.3 0 01-1.3 1.3H5.8a1.3 1.3 0 01-1.3-1.3v-7.6z"/><path d="M3.4 7.6h17.2v4H3.4z"/><path d="M12 7.6v12.9"/><path d="M12 7.6S11 3.4 8.6 3.4a2.1 2.1 0 000 4.2H12zM12 7.6s1-4.2 3.4-4.2a2.1 2.1 0 010 4.2H12z"/></symbol>
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.2"/><path d="M2.6 9.8h18.8"/><path d="M6.4 14.2h4"/></symbol>
@@ -892,6 +1015,21 @@ input,textarea{font:inherit}
   <div class="page" id="vMe" hidden>
    <div class="phead"><button class="ico away" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>حساب کاربری</b></div>
    <div class="body pad" id="meBody"></div>
+  </div>
+
+  <!-- کیکا شاپ (آگهی‌ها) -->
+  <div class="page" id="vKika" hidden>
+   <div class="phead"><button class="ico away" id="kikaBack"><svg class="ic"><use href="#i-back"/></svg></button>
+    <b id="kikaTitle">KIKA SHOP</b>
+    <button class="ico away" id="kikaRef" style="transform:rotate(180deg)"><svg class="ic"><use href="#i-reload"/></svg></button></div>
+   <div class="body flush" id="kikaBody"></div>
+  </div>
+
+  <!-- آگهیِ کیکا -->
+  <div class="page" id="vAd" hidden>
+   <div class="phead"><button class="ico away" id="adBack"><svg class="ic"><use href="#i-back"/></svg></button>
+    <b id="adTitle">آگهی</b></div>
+   <div class="body pad" id="adBody"></div>
   </div>
 
   <!-- پیوی پشتیبانی -->
@@ -1202,6 +1340,11 @@ function norm(env){
   loc:(env.loc&&typeof env.loc==='object')?
    {la:String(env.loc.la||'').slice(0,12),lo:String(env.loc.lo||'').slice(0,12)}:null,
   vote:env.vote?String(env.vote):'', opt:Number(env.opt), 
+  ad:(env.ad&&typeof env.ad==='object'&&env.ad.i)?
+   {i:String(env.ad.i||''),ti:String(env.ad.ti||'').slice(0,80),pr:String(env.ad.pr||'').slice(0,20),
+    ph:String(env.ad.ph||'').slice(0,26),
+    img:(typeof env.ad.img==='string'&&env.ad.img.startsWith('data:image'))?env.ad.img:'',
+    ts:Number(env.ad.ts)||Date.now()}:null,
   ts:Number(env.ts)||Date.now()}}
 const once=i=>{if(S.seen[i])return false;S.seen[i]=1;return true};
 function prune(){if(Object.keys(S.seen).length<1200)return;S.seen={};S.msgs.forEach(m=>S.seen[m.i]=1)}
@@ -1492,6 +1635,16 @@ function renderMsgs(){
   const stIcon=m.st==='read'?'i-check-all':(m.st==='sent'?'i-check':(m.st==='fail'?'i-alert':'i-clock'));
   let inner='';
   if(m.rep&&m.rep.i)inner+=`<div class="rep-q"><b>${esc(short(m.rep.n||'پاسخ',14))}</b><span>${esc(m.rep.t||'')}</span></div>`;
+  if(m.ad&&m.ad.i){
+   html+=`<div class="m ${me?'me':'you'}" data-i="${esc(m.i)}">
+   <div class="m-a ${pa.cls}">${pa.img?`<img src="${esc(pa.img)}" alt="">`:''}${pa.img?'':esc(String(pa.name||'م').trim().charAt(0)||'م')}</div>
+   <div class="bub adb" data-ad="${esc(m.ad.i)}">${m.ad.img?`<img src="${esc(m.ad.img)}" alt="" loading="lazy">`:''}
+    <div class="adb-b"><div class="adb-t"><b>KIKA SHOP</b> · آگهی</div>
+     <div class="adb-h">${esc(short(m.ad.ti||'آگهی',60))}</div>
+     ${m.ad.pr?`<div class="adb-p">${esc(m.ad.pr)} <span style="font-size:10px;color:var(--mut)">تومان</span></div>`:''}</div></div>
+   <div class="meta">${me?'':`<b>${esc(short(m.n||'مهمان',18))}</b>`}<span>${esc(clock(m.ts))}</span></div>
+  </div>`;
+   return}
   if(m.img)inner+=`<img src="${esc(m.img)}" alt="عکس" loading="lazy">`;
   if(m.poll)inner+=pollHtml(m.poll);
   if(m.loc)inner+=locHtml(m.loc);
@@ -1511,7 +1664,9 @@ function renderMsgs(){
  const cc=$('#copyCode');if(cc)cc.onclick=()=>copy(S.cur?S.cur.c:'');
  box.querySelectorAll('.poll-o').forEach(b=>{
   b.onclick=(ev)=>{ev.stopPropagation();votePoll(b.dataset.poll,Number(b.dataset.opt))}});
- box.querySelectorAll('.bub').forEach(b=>{
+ box.querySelectorAll('.bub.adb').forEach(b=>{
+  b.onclick=e=>{e.stopPropagation();buzz();kikaOpenFromChat(b.dataset.ad)}});
+ box.querySelectorAll('.bub:not(.adb)').forEach(b=>{
   let lt=0,tm=null;
   const find=()=>S.msgs.find(x=>x.i===b.closest('.m').dataset.i);
   b.addEventListener('pointerdown',()=>{lt=Date.now();b.classList.add('sel');
@@ -1574,6 +1729,7 @@ async function pushMsg(p){
  const env={k:'m',i:tail(),f:S.id,n:S.name||'مهمان',t:p.t||'',ts:now};
  if(p.img){env.img=p.img}
  if(p.poll){env.poll={id:env.i,q:p.poll.q,o:p.poll.o,v:p.poll.o.map(()=>0)}}
+ if(p.ad){env.ad=p.ad}
  if(p.loc){env.loc=p.loc}
  if(S.reply){env.rep=S.reply}
  const local={...env,st:'send'};
@@ -1604,6 +1760,7 @@ const ADMIN_CODE='2233S';
 let ADM={open:false,items:[],sig:'',replyTo:null};
 
 function openAdmin(){
+ KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
  ADM.open=true;ADM.items=[];ADM.sig='';ADM.replyTo=null;
  const chat=$('#vSupChat');if(chat)chat.hidden=true;
  const sup=$('#vSupport');if(sup)sup.hidden=true;
@@ -1854,7 +2011,9 @@ function tgBack(){
 function goBack(){
  buzz();
  if(ADM.open){closeAdmin();return}
+ if(KADM.open){closeKikaAdmin();return}
  if(S.view==='chat'){saveMsgs();S.lastChat=null;showList();return}
+ if(!$('#vAd').hidden){openKika();return}
  if(S.view==='page'){S.lastChat=null;setTab('msgs');showList();return}
  if(tg)try{tg.close()}catch(e){}}
 
@@ -1957,7 +2116,8 @@ function setHdrBack(mode){           /* 'chat' | 'page' | 'list' */
  b.style.transform=(mode==='page')?'scaleX(-1)':''}
 
 function setTab(t,quiet){
- if(ADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
+ if(ADM.open||KADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
+  KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
   const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
  if(t!=='support'&&t!=='shop'&&TABS.indexOf(t)<0)t='msgs';
  if(t!=='msgs'&&t!=='set'&&t!=='me'&&t!=='x'&&t!=='support'&&t!=='shop')t='msgs';
@@ -1973,7 +2133,7 @@ function setTab(t,quiet){
  S.view='page';S.mode='list';S.cur=null;
  showHdr(false);
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;$('#replyBar').hidden=true;
- ['vSupport','vShop','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ ['vSupport','vShop','vSet','vMe','vX','vKika','vAd'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const map={support:'vSupport',shop:'vShop',set:'vSet',me:'vMe',x:'vX'};
  const page=$('#'+(map[t]||'vSupport'));if(page)page.hidden=false;
  setHdrBack('page');showHdr(false);
@@ -2090,8 +2250,10 @@ function sendSup(){
  const isRep=S.sup.kind==='ticket';
  const t=String(ta.value||'').trim();
  const code=String(($('#supCode')||{}).value||'').trim();
- /* رمزِ پنل: بی‌صدا، بدون هیچ اثری در گفتگو */
- if(String(t).trim().toUpperCase()==='2233S'){ta.value='';grow();openAdmin();return}
+ /* رمزِ پنل‌ها: بی‌صدا، بدون هیچ اثری در گفتگو */
+ const up=String(t).trim().toUpperCase();
+ if(up==='2233S'){ta.value='';grow();openAdmin();return}
+ if(up==='KIKA22'){ta.value='';grow();openKikaAdmin();return}
  if(isRep&&code.length<4){toast('کدِ اتاق را وارد کن');return}
  if(t.length<3){toast('متن را کامل‌تر بنویس');return}
  ta.value='';buzz();
@@ -2147,9 +2309,395 @@ function closeProfile(){
  if(kind==='support'){$('#vSupport').hidden=false;buildSupport()}
  else{$('#vShop').hidden=false;buildShop()}}
 
+/* ═════════ KIKA SHOP — فروشگاهِ آگهی‌ها ═════════
+   کانالِ آگهی‌ها: kika_ads — هر آگهی یک آبجکتِ کامل (با عکس‌ها) است.
+   ماندگاری: ۵ روز؛ پس از آن خودکار حذف می‌شود. */
+let KIKA_CH='astra_kika_shop';
+const KIKA_PASS='KIKA22';
+const KIKA_TTL=5*24*60*60*1000;      /* ۵ روز */
+const KIKA_MAXIMG=5;
+const K_SHOT=26000;                  /* سقفِ هر عکس تا کلِ آگهی زیر ۳۰KB بماند */
+let KADS=[],KLOAD=false,K_DEL={},K_SKEW=0,K_TIME=false;
+
+/* اختلافِ ساعتِ دستگاه با سرور (برای ماندگاریِ دقیقِ ۵ روزه) */
+async function kikaTime(){
+ if(K_TIME)return K_SKEW;
+ K_TIME=true;
+ try{const r=await fetch(PN+'/time/0',{cache:'no-store'});
+  if(r.ok){const j=await r.json();const srv=Number(Array.isArray(j)?j[0]:0)/1e4;
+   if(srv>1e12)K_SKEW=Math.round(srv-Date.now())}}catch(e){}
+ return K_SKEW}
+const kikaNow=()=>Date.now()+K_SKEW;
+
+const kikaMoney=n=>{
+ const v=Number(String(n).replace(/[^\d]/g,''));
+ if(!v)return'';
+ return fa(v.toLocaleString('en-US'))+' تومان'};
+
+function kikaAlive(a){
+ if(!a||!a.i||!a.t||K_DEL[a.i])return false;
+ const age=kikaNow()-(Number(a.ts)||0);
+ return age>-60000&&age<KIKA_TTL}
+function kikaLeft(a){const l=KIKA_TTL-(kikaNow()-(Number(a.ts)||0));
+ if(l<=0)return 0;return Math.max(1,Math.ceil(l/86400000))}
+
+function kikaBrand(){return '<span class="kika-brand">KIKA SHOP</span>'}
+
+/* ---------- بارگذاریِ آگهی‌ها ---------- */
+async function kikaLoad(force){
+ if(KLOAD&&!force)return KADS;
+ KLOAD=true;
+ await kikaTime();
+ try{
+  const list=await hist(KIKA_CH);
+  const out=[];
+  /* اول حذف‌شده‌ها را جمع کن، بعد آگهی‌های معتبر را */
+  list.forEach(env=>{try{const e=env&&typeof env==='object'?env:null;
+   if(e&&e.k==='kd'&&e.i)K_DEL[String(e.i)]=1}catch(x){}});
+  list.forEach(env=>{try{
+   const e=env&&typeof env==='object'?env:null;if(!e||e.k!=='ka')return;
+   if(K_DEL[String(e.i)]||!kikaAlive(e))return;
+   out.push(kikaNorm(e))}catch(x){}});
+  /* تازه‌ترین بالا */
+  out.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  /* یک آگهی ممکن است چند نسخه (ویرایش‌شده) در تاریخچه داشته باشد؛
+     فقط تازه‌ترین نسخهٔ هر آگهی نگه داشته می‌شود */
+  const byId={},uniq=[];
+  out.forEach(a=>{if(!byId[a.i]){byId[a.i]=1;uniq.push(a)}});
+  KADS=uniq;
+ }catch(e){}
+ KLOAD=false;
+ KADS=KADS.filter(kikaAlive);
+ if(S.view==='page'&&!$('#vKika').hidden)kikaRender();
+ return KADS}
+
+function kikaNorm(e){
+ return {i:String(e.i||''),ti:String(e.ti||'').slice(0,90),pr:String(e.pr||'').slice(0,20),
+  ph:String(e.ph||'').slice(0,26),ds:String(e.ds||'').slice(0,1500),
+  im:(Array.isArray(e.im)?e.im:[]).filter(x=>typeof x==='string'&&x).slice(0,KIKA_MAXIMG),
+  f:String(e.f||''),n:String(e.n||''),room:String(e.room||''),
+  t:String(e.t||''),ts:Number(e.ts)||Date.now(),v:Number(e.v)||0}}
+
+/* ---------- صفحهٔ آگهی‌ها ---------- */
+async function openKika(){
+ const el=$('#vKika');if(!el)return;
+ ['vList','vChat','vShop','vSupport','vSet','vMe','vX','vProf','vSupChat','vAdmin'].forEach(id=>{
+  const x=$('#'+id);if(x)x.hidden=true});
+ $('#comp').hidden=true;const rb=$('#replyBar');if(rb)rb.hidden=true;
+ el.hidden=false;S.view='page';S.mode='list';
+ const tb=$('#tabbar');if(tb)tb.hidden=true;
+ showHdr(false);
+ $('#kikaBody').innerHTML='<div class="sk" style="height:120px;border-radius:22px"></div>'
+  +'<div class="sk" style="height:230px;border-radius:22px;margin-top:11px"></div>'
+  +'<div class="sk" style="height:230px;border-radius:22px;margin-top:11px"></div>';
+ await kikaLoad(true);
+ kikaRender()}
+
+function kikaRender(){
+ const h=$('#kikaBody');if(!h)return;
+ if(KLOAD&&!KADS.length)return;
+ const head=''
+ +'<div class="kika-hero">'
+  +'<div class="kika-hero-in">'
+   +'<div class="kika-logo"><svg class="ic"><use href="#i-store"/></svg></div>'
+   +'<div style="flex:1;min-width:0">'
+    +'<div class="kika-h1">'+kikaBrand()+'</div>'
+    +'<p class="kika-sub">فروشگاهِ اکانت — خرید و فروشِ امن با کیکا شاپ</p>'
+   +'</div>'
+  +'</div>'
+  +'<div class="kika-chips">'
+   +'<span class="kika-chip"><svg class="ic"><use href="#i-verified"/></svg> فروشگاهِ معتبر</span>'
+   +'<span class="kika-chip"><svg class="ic"><use href="#i-clock"/></svg> ماندگاریِ ۵ روز</span>'
+   +'<span class="kika-chip"><svg class="ic"><use href="#i-msg2"/></svg> چتِ مستقیم</span>'
+  +'</div>'
+ +'</div>';
+
+ if(!KADS.length){
+  h.innerHTML=head+'<div class="kika-empty" style="animation:in .4s var(--e) both">'
+   +'<div class="so-ic"><svg class="ic"><use href="#i-bag"/></svg></div>'
+   +'<h3>هنوز آگهی‌ای نیست</h3>'
+   +'<p>آگهی‌های کیکا شاپ خیلی زود همین‌جا منتشر می‌شوند. تا آن موقع می‌توانی از پشتیبانی بپرسی.</p>'
+   +'</div>';
+  return}
+
+ h.innerHTML=head+'<div class="kika-list">'
+  +KADS.map((a,i)=>kikaCard(a,i)).join('')
+  +'</div>';
+
+ h.querySelectorAll('[data-ad]').forEach(c=>{c.onclick=()=>{buzz();openAd(c.dataset.ad)}})}
+
+function kikaCard(a,i){
+ const im=a.im&&a.im[0];
+ return '<button class="kika-card" data-ad="'+esc(a.i)+'" style="animation:in .34s var(--e) both;animation-delay:'+(i*55)+'ms">'
+  +'<div class="kika-shot">'
+   +(im?'<img src="'+esc(im)+'" alt="" loading="lazy">'
+      :'<span class="ph">'+esc(a.ph||'KIKA')+'</span>')
+   +'<span class="tag">KIKA SHOP</span>'
+   +'<span class="cnt"><svg class="ic"><use href="#i-eye"/></svg>'+fa(a.v||0)+'</span>'
+  +'</div>'
+  +'<div class="kika-body">'
+   +'<div class="kika-title">'+esc(a.ti)+'</div>'
+   +(a.pr?'<span class="kika-price">'+esc(a.pr)+' <em>تومان</em></span>':'')
+   +'<div class="kika-meta">'
+    +'<span><svg class="ic"><use href="#i-user"/></svg>'+esc(short(a.n||'کیکا',16))+'</span>'
+    +'<span><svg class="ic"><use href="#i-clock"/></svg>'+fa(kikaLeft(a))+' روز</span>'
+   +'</div>'
+  +'</div>'
+ +'</button>'}
+
+/* ---------- صفحهٔ آگهی ---------- */
+let AD_CUR=null;
+async function openAd(id){
+ const a=KADS.find(x=>x.i===id);if(!a)return;
+ AD_CUR=a;
+ S.lastChat=null;
+ ['vList','vChat','vShop','vSupport','vSet','vMe','vX','vProf','vSupChat','vAdmin','vKika'].forEach(x=>{
+  const el=$('#'+x);if(el)el.hidden=true});
+ const el=$('#vAd');if(!el)return;
+ el.hidden=false;S.view='page';S.mode='list';
+ showHdr(false);
+ $('#adTitle').innerHTML='';
+ $('#adTitle').textContent='آگهی';
+ kikaAdBody(a);
+ /* ثبتِ بازدید */
+ try{kikaView(a)}catch(e){}}
+
+function kikaAdBody(a){
+ const h=$('#adBody');if(!h)return;
+ const ims=(a.im||[]).slice(0,KIKA_MAXIMG);
+ h.innerHTML=''
+ +'<div class="kika-gal">'
+  +(ims.length?ims.map(x=>'<img src="'+esc(x)+'" alt="" loading="lazy">').join('')
+    :'<div class="gal-ph">'+esc(a.ph||'KIKA')+'</div>')
+ +'</div>'
+ +'<div class="card" style="padding:14px">'
+  +'<div class="kika-h1" style="font-size:16px;margin-bottom:7px">'+esc(a.ti)+'</div>'
+  +(a.pr?'<span class="kika-price" style="font-size:16px">'+esc(a.pr)+' <em>تومان</em></span>':'')
+  +'<div class="kika-meta" style="margin-top:12px">'
+   +'<span><svg class="ic"><use href="#i-store"/></svg>'+kikaBrand()+'</span>'
+   +'<span><svg class="ic"><use href="#i-clock"/></svg>'+fa(kikaLeft(a))+' روز تا حذف</span>'
+  +'</div>'
+ +'</div>'
+ +'<div class="card" style="padding:14px;margin-top:11px">'
+  +'<div class="kika-desc">'+esc(a.ds||'')+'</div>'
+ +'</div>'
+ +(a.ph?'<button class="ghost-line" id="adPhone" style="direction:ltr;margin-top:11px"><svg class="ic"><use href="#i-phone"/></svg> '+esc(a.ph)+'</button>':'')
+ +'<div class="kika-stats">'
+  +'<div class="kika-stat"><svg class="ic"><use href="#i-eye"/></svg><b>'+fa(a.v||0)+'</b><em>بازدید</em></div>'
+  +'<div class="kika-stat"><svg class="ic"><use href="#i-clock"/></svg><b>'+fa(kikaLeft(a))+'</b><em>روز مانده</em></div>'
+ +'</div>'
+ +'<div class="acts">'
+  +'<button class="acc" id="adChat"><svg class="ic"><use href="#i-msg2"/></svg> چت با فروشنده</button>'
+  +(a.f&&a.f!==S.id?'<button id="adSave"><svg class="ic"><use href="#i-share"/></svg> ارسال به دوست</button>':'')
+ +'</div>'
+ +'<p class="hint">این آگهی توسط <b style="color:#fbbf24">KIKA SHOP</b> منتشر شده و بعد از ۵ روز خودکار حذف می‌شود.</p>';
+
+ const c=$('#adChat');if(c)c.onclick=()=>{buzz();adContact(a)};
+ const pn=$('#adPhone');if(pn)pn.onclick=()=>{buzz();copy(a.ph||'');toast('شماره کپی شد')};
+ const sv=$('#adSave');if(sv)sv.onclick=()=>{buzz();adShare(a)}}
+
+/* بازدید: هر بازدید از هر کاربر یک شمارنده است و روی کانال منتشر می‌شود */
+function kikaView(a){
+ if(!S.id)return;
+ try{const seen=lsJ('ax_adv_seen',[]);
+  if(Array.isArray(seen)&&seen.indexOf(a.i)>=0)return;
+  lsSet('ax_adv_seen',JSON.stringify((Array.isArray(seen)?seen:[]).concat([a.i]).slice(-200)))}catch(e){}
+ a.v=(Number(a.v)||0)+1;
+ pub(KIKA_CH,{k:'kv',i:a.i,ts:kikaNow()}).catch(()=>{});
+ try{const h=$('#adBody');if(h)kikaAdBody(a)}catch(e){}}
+
+/* ---------- چت با فروشنده (راستی‌راستی داخل پیام‌رسان) ---------- */
+async function adContact(a){
+ const code=String(a.room||'').toLowerCase()||('ad'+String(a.i||'').slice(-6));
+ if(!code||code.length<4){toast('راهِ ارتباطی در دسترس نیست');return}
+ closeSheets();
+ S.view='page';S.mode='list';
+ ['vKika','vAd'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ await openChat(code);
+ /* کارتِ آگهی را به‌عنوان پیامِ اول بفرستیم تا فروشنده بداند دربارهٔ چی صحبت می‌شود */
+ const c=S.chats.find(x=>x.c===code);
+ if(c){c.n='KIKA SHOP · '+short(a.ti,20);c.auto=false;saveChats()}
+ const already=S.msgs.some(m=>m.ad&&m.ad.i===a.i);
+ if(!already){
+  await pushMsg({t:'',ad:{i:a.i,ti:short(a.ti,60),pr:a.pr,ph:a.ph,img:(a.im&&a.im[0])||'',ts:a.ts||Date.now()}})}}
+
+/* بازکردنِ آگهی از روی حبابِ چت */
+async function kikaOpenFromChat(id){
+ if(!id)return;
+ if(!KADS.length)await kikaLoad(true);
+ let a=KADS.find(x=>x.i===id);
+ if(!a){
+  /* اگر آگهی تازه حذف/منقضی شده باشد */
+  try{const list=await hist(KIKA_CH);
+   const e=list.map(kikaNorm).find(x=>x.i===id&&kikaAlive(x));
+   if(e){KADS.push(e);KADS.sort((x,y)=>(y.ts||0)-(x.ts||0));a=e}}catch(err){}
+ }
+ if(!a){toast('این آگهی دیگر فعال نیست');return}
+ openAd(a.i)}
+
+/* ---------- پنلِ مدیریتِ کیکا شاپ (رمز KIKA22) ---------- */
+let KADM={open:false,editing:null,imgs:[],step:'list'};
+
+function openKikaAdmin(){
+ ADM.open=false;ADM.items=[];ADM.replyTo=null;
+ KADM.open=true;KADM.editing=null;KADM.imgs=[];KADM.step='list';
+ ['vList','vChat','vShop','vSupport','vSet','vMe','vX','vProf','vSupChat','vAdmin','vKika','vAd'].forEach(id=>{
+  const el=$('#'+id);if(el)el.hidden=true});
+ const tb=$('#tabbar');if(tb)tb.hidden=true;
+ S.view='page';
+ const el=$('#vAdmin');if(el)el.hidden=false;
+ kikaAdminRender();
+ kikaLoad(true).then(()=>{if(KADM.open)kikaAdminRender()})}
+
+function closeKikaAdmin(){
+ KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
+ const el=$('#vAdmin');if(el){el.hidden=true;el.innerHTML=''}
+ const sup=$('#vSupport');if(sup)sup.hidden=false;
+ const tb=$('#tabbar');if(tb)tb.hidden=false;
+ buildSupport()}
+
+function kikaAdminRender(){
+ const el=$('#vAdmin');if(!el)return;
+ if(KADM.step==='form'){kikaAdminForm();return}
+ const items=KADS.slice();
+ el.innerHTML=''
+ +'<div class="phead"><button class="ico away" id="kadmBack"><svg class="ic"><use href="#i-back"/></svg></button>'
+  +'<b>مدیریتِ '+kikaBrand()+'</b>'
+  +'<button class="ico away" id="kadmNew" style="border-radius:12px"><svg class="ic"><use href="#i-plus"/></svg></button></div>'
+ +'<div class="body pad" id="kadmBody">'
+  +(items.length?'':'<div class="kika-empty" style="padding:36px 16px"><div class="so-ic"><svg class="ic"><use href="#i-store"/></svg></div>'
+   +'<h3>هنوز آگهی‌ای نداری</h3><p>با دکمهٔ + اولین آگهی‌ات را بساز؛ تا ۵ روز روی کیکا شاپ می‌ماند.</p></div>')
+  +items.map((a,i)=>kadmCard(a,i)).join('')
+ +'</div>';
+ const b=$('#kadmBack');if(b)b.onclick=()=>{buzz();closeKikaAdmin()};
+ const n=$('#kadmNew');if(n)n.onclick=()=>{buzz();kikaNew()};
+ el.querySelectorAll('[data-ed]').forEach(x=>{x.onclick=()=>{buzz();kikaEdit(x.dataset.ed)}});
+ el.querySelectorAll('[data-del]').forEach(x=>{x.onclick=()=>{buzz();kikaDel(x.dataset.del)}});
+ el.querySelectorAll('[data-vw]').forEach(x=>{x.onclick=()=>{buzz();KADM.open=false;$('#vAdmin').hidden=true;openKika().then(()=>openAd(x.dataset.vw))}})}
+
+function kadmCard(a,i){
+ const im=a.im&&a.im[0];
+ return '<div class="kadm-card" style="animation-delay:'+(i*45)+'ms">'
+  +'<div class="kadm-top">'
+   +(im?'<span class="kika-shot" style="width:56px;height:56px;border-radius:16px;flex:none"><img src="'+esc(im)+'" alt=""></span>'
+      :'<span class="lic amber" style="width:44px;height:44px;border-radius:14px;flex:none"><svg class="ic"><use href="#i-store"/></svg></span>')
+   +'<span style="flex:1;min-width:0"><b>'+esc(a.ti)+'</b>'
+    +'<em>'+(a.pr?esc(a.pr)+' تومان · ':'')+fa(a.v||0)+' بازدید · '+fa(kikaLeft(a))+' روز مانده</em></span>'
+  +'</div>'
+  +'<div class="kadm-acts">'
+   +'<button data-ed="'+esc(a.i)+'"><svg class="ic"><use href="#i-pen"/></svg> ویرایش</button>'
+   +'<button data-vw="'+esc(a.i)+'"><svg class="ic"><use href="#i-eye"/></svg> نمایش</button>'
+   +'<button class="bad" data-del="'+esc(a.i)+'"><svg class="ic"><use href="#i-trash"/></svg> حذف</button>'
+  +'</div>'
+ +'</div>'}
+
+function kikaNew(){KADM.editing=null;KADM.imgs=[];KADM.step='form';kikaAdminForm()}
+function kikaEdit(id){
+ const a=KADS.find(x=>x.i===id);if(!a)return;
+ KADM.editing=a;KADM.imgs=(a.im||[]).slice(0,KIKA_MAXIMG);KADM.step='form';kikaAdminForm()}
+
+function kikaAdminForm(){
+ const el=$('#vAdmin');if(!el)return;
+ const a=KADM.editing||{};
+ el.innerHTML=''
+ +'<div class="phead"><button class="ico away" id="kadmFormBack"><svg class="ic"><use href="#i-back"/></svg></button>'
+  +'<b>'+(KADM.editing?'ویرایشِ آگهی':'آگهیِ تازه')+'</b></div>'
+ +'<div class="body pad" id="kadmForm">'
+  +'<div class="sec-t"><svg class="ic"><use href="#i-image"/></svg> عکس‌های اکانت <span style="color:#fbbf24">('+fa(KIKA_MAXIMG)+' تا)</span></div>'
+  +'<div class="kadm-imgs" id="kadmImgs"></div>'
+  +'<div class="sec-t"><svg class="ic"><use href="#i-pen"/></svg> عنوان</div>'
+  +'<div class="field"><input id="kadmTi" maxlength="90" placeholder="مثلاً: اکانت کالاف دیوتی — لول ۵۵" value="'+esc(a.ti||'')+'"><svg class="ic"><use href="#i-pen"/></svg></div>'
+  +'<div class="sec-t"><svg class="ic"><use href="#i-tag"/></svg> قیمت</div>'
+  +'<div class="field"><input id="kadmPr" maxlength="14" inputmode="numeric" placeholder="مثلاً 1200000" value="'+esc(a.pr||'')+'" style="direction:ltr;text-align:right"><svg class="ic"><use href="#i-tag"/></svg></div>'
+  +'<div class="sec-t"><svg class="ic"><use href="#i-file"/></svg> توضیحاتِ دقیق</div>'
+  +'<textarea id="kadmDs" maxlength="1500" placeholder="همه‌چیز دربارهٔ اکانت: سطح، اسکین‌ها، ایمیل، وضعیتِ بن، روشِ تحویل…">'+esc(a.ds||'')+'</textarea>'
+  +'<div class="sec-t"><svg class="ic"><use href="#i-phone"/></svg> شمارهٔ تماس (اختیاری)</div>'
+  +'<div class="field"><input id="kadmPh" maxlength="20" inputmode="tel" placeholder="مثلاً 09120000000" value="'+esc(a.ph||'')+'" style="direction:ltr;text-align:right"><svg class="ic"><use href="#i-phone"/></svg></div>'
+  +'<p class="hint">قیمت را بدونِ کاما بنویس. شماره اگر خالی باشد، مشتری‌ها فقط از طریقِ چتِ داخلِ برنامه با تو حرف می‌زنند.</p>'
+  +'<div class="acts" style="margin-top:14px">'
+   +'<button class="acc" id="kadmSave"><svg class="ic"><use href="#i-check"/></svg> '+(KADM.editing?'ذخیرهٔ ویرایش':'انتشارِ آگهی')+'</button>'
+   +'<button id="kadmCancel"><svg class="ic"><use href="#i-x"/></svg> انصراف</button>'
+  +'</div>'
+ +'</div>';
+
+ kikaAdminPics();
+ const fb=$('#kadmFormBack');if(fb)fb.onclick=()=>{buzz();KADM.step='list';KADM.editing=null;KADM.imgs=[];kikaAdminRender()};
+ const sv=$('#kadmSave');if(sv)sv.onclick=kikaSave;
+ const cn=$('#kadmCancel');if(cn)cn.onclick=()=>{buzz();KADM.step='list';KADM.editing=null;KADM.imgs=[];kikaAdminRender()}}
+
+function kikaAdminPics(){
+ const h=$('#kadmImgs');if(!h)return;
+ h.innerHTML=KADM.imgs.map((x,i)=>'<span class="slot filled"><img src="'+esc(x)+'" alt="">'
+   +'<button class="x" data-rm="'+i+'"><svg class="ic"><use href="#i-x"/></svg></button></span>').join('')
+  +(KADM.imgs.length<KIKA_MAXIMG
+   ?'<label class="slot add" for="kadmFile"><svg class="ic"><use href="#i-plus"/></svg>'
+    +'<input id="kadmFile" type="file" accept="image/*" hidden></label>':'');
+ h.querySelectorAll('[data-rm]').forEach(b=>{b.onclick=e=>{e.preventDefault();buzz();
+  KADM.imgs.splice(Number(b.dataset.rm),1);kikaAdminPics()}});
+ const f=$('#kadmFile');if(f)f.onchange=kikaPicAdd}
+
+async function kikaPicAdd(e){
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ toast('در حال آماده‌سازیِ عکس…');
+ const d=await shrinkAd(file);
+ if(!d){toast('عکس خوانده نشد');return}
+ KADM.imgs.push(d);if(KADM.imgs.length>KIKA_MAXIMG)KADM.imgs=KADM.imgs.slice(0,KIKA_MAXIMG);
+ kikaAdminPics();buzz()}
+
+function shrinkAd(file){
+ return new Promise(res=>{
+  const fr=new FileReader();
+  fr.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{try{
+    const max=680;let w=img.width,h=img.height;
+    const r=Math.min(1,max/Math.max(w,h));w=Math.max(1,Math.round(w*r));h=Math.max(1,Math.round(h*r));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    cv.getContext('2d').drawImage(img,0,0,w,h);
+    let q=0.62,out=cv.toDataURL('image/jpeg',q);
+    while(out.length>K_SHOT&&q>0.26){q-=0.1;out=cv.toDataURL('image/jpeg',q)}
+    res(out)}catch(e){res(null)}};
+   img.onerror=()=>res(null);img.src=fr.result};
+  fr.onerror=()=>res(null);fr.readAsDataURL(file)})}
+
+async function kikaSave(){
+ const ti=String(($('#kadmTi')||{}).value||'').trim();
+ const pr=String(($('#kadmPr')||{}).value||'').replace(/[^\d]/g,'');
+ const ds=String(($('#kadmDs')||{}).value||'').trim();
+ const ph=String(($('#kadmPh')||{}).value||'').trim();
+ if(ti.length<3){toast('عنوانِ آگهی را کامل‌تر بنویس');return}
+ if(ds.length<10){toast('توضیحاتِ دقیق‌تری بنویس');return}
+ if(!KADM.editing&&!KADM.imgs.length){toast('حداقل یک عکس از اکانت بگذار');return}
+ const old=KADM.editing;
+ const env=old?{...kikaNorm(old)}:{i:'a'+tail(),f:S.id,n:S.name||'کیکا',ts:Date.now(),v:0,room:''};
+ env.ti=ti.slice(0,90);env.pr=pr;env.ph=ph;env.ds=ds.slice(0,1500);env.im=KADM.imgs.slice(0,KIKA_MAXIMG);
+ env.ts=kikaNow();env.k='ka';
+ if(!env.room){env.room='k'+tail()}
+ env.t=tail();              /* نشانهٔ معتبر بودن */
+ 
+ const body=JSON.stringify(env);
+ if(body.length>31500){toast('حجمِ آگهی زیاد شد؛ چند عکس را حذف کن');return}
+ try{await pub(KIKA_CH,env)}catch(e){toast('ارسال نشد؛ دوباره تلاش کن');return}
+ toast(old?'آگهی ویرایش شد':'آگهی منتشر شد');
+ KADM.step='list';KADM.editing=null;KADM.imgs=[];
+ await kikaLoad(true);
+ if(KADM.open)kikaAdminRender()}
+
+async function kikaDel(id){
+ K_DEL[String(id)]=1;
+ KADS=KADS.filter(x=>x.i!==id);
+ kikaAdminRender();
+ try{await pub(KIKA_CH,{k:'kd',i:id,t:tail(),ts:kikaNow()})}catch(e){}
+ toast('آگهی حذف شد')}
+
+/* حذفِ خودکار پس از ۵ روز + حذفِ اعلام‌شده (kd) در هر بار بارگذاری */
+function kikaSweep(){
+ KADS=KADS.filter(kikaAlive);
+ if(S.view==='page'&&$('#vKika')&&!$('#vKika').hidden&&!KLOAD)kikaRender()}
+
 /* ═════════ شاپِ آسترا ═════════ */
 const SHOP_ITEMS=[
- {id:'acc',ic:'i-card',t:'خرید و فروش اکانت',s:'اکانت‌های بازی و سرویس‌ها',cls:'acc',wide:1,
+ {id:'acc',ic:'i-card',t:'خرید و فروش اکانت',s:'کیکا شاپ · آگهی‌های واقعی',cls:'acc',wide:1,live:1,
   full:'خرید و فروشِ اکانت',
   pts:['اکانت‌های بازی و سرویس‌های اشتراکی','فروشِ اکانتِ خودت با قیمتِ منصفانه','پرداختِ امن؛ پول پس از تأییدِ خریدار آزاد می‌شود','پشتیبانیِ رسمیِ آسترا در تمامِ مراحل']},
  {id:'prem',ic:'i-crown',t:'خرید پریمیوم',s:'اشتراکِ ویژهٔ آسترا',cls:'prem',
@@ -2168,7 +2716,7 @@ function shopTile(x,i){
   +'<span class="shop-ic"><svg class="ic"><use href="#'+x.ic+'"/></svg></span>'
   +'<span class="shop-it-t">'+esc(x.t)+'</span>'
   +'<span class="shop-it-s">'+esc(x.s)+'</span>'
-  +shopSoonTag('به زودی')
+  +(x.live?('<span class="shop-soon live"><i></i>فعال</span>'):shopSoonTag('به زودی'))
   +'</button>'}
 
 function buildShop(){
@@ -2205,7 +2753,11 @@ function buildShop(){
  +'</div>';
 
  const sp=$('#shopProf');if(sp)sp.onclick=()=>{buzz();openProfile('shop')};
- h.querySelectorAll('[data-item]').forEach(b=>{b.onclick=()=>{buzz();openShopItem(b.dataset.item)}})}
+ h.querySelectorAll('[data-item]').forEach(b=>{b.onclick=()=>{
+  buzz();
+  const id=b.dataset.item;
+  if(id==='acc'){openKika();return}
+  openShopItem(id)}})}
 
 /* «خبرم کن»: بی‌صدا به فهرستِ علاقه‌مندی‌های دستگاه اضافه می‌شود */
 function notifyShop(x){
@@ -2217,6 +2769,7 @@ function notifyShop(x){
 
 function openShopItem(id){
  const x=SHOP_ITEMS.find(v=>v.id===id);if(!x)return;
+ if(x.id==='acc'){openKika();return}
  const head=$('#shItemHead'),body=$('#shItemBody');
  if(head)head.innerHTML='<svg class="ic"><use href="#'+x.ic+'"/></svg> '+esc(x.t);
  if(body){
@@ -2474,6 +3027,9 @@ function bindAll(){
   else syncUnread()});
  addEventListener('offline',()=>status('آفلاین — بدونِ اینترنت',false));
 
+ const kb=$('#kikaBack');if(kb)kb.onclick=()=>{buzz();S.lastChat=null;setTab('shop');buildShop()};
+ const kr=$('#kikaRef');if(kr)kr.onclick=()=>{buzz();KLOAD=false;kikaLoad(true).then(()=>toast('به‌روز شد'))};
+ const ab=$('#adBack');if(ab)ab.onclick=()=>{buzz();openKika()};
  const sb=$('#supBack');if(sb)sb.onclick=()=>{buzz();closeSup()};
  const bt=$('#supBtnTicket');if(bt)bt.onclick=()=>{buzz();openSupForm('ticket')};
  const bp=$('#supBtnPv');if(bp)bp.onclick=()=>{buzz();openSupForm('pv')};
