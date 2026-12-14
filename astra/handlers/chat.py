@@ -59,7 +59,7 @@ def _share_url(text: str, url: str) -> str:
 # باز کردنِ پیام‌رسان
 # --------------------------------------------------------------------------- #
 @route("chat:open")
-@command("/chat", "/پیام‌رسان", "/messenger", "/pm")
+@command("/messenger", "/پیام‌رسان", "/pm")
 @guarded("chat.open")
 def open_chat(ctx: Context) -> None:
     """نمایشِ دکمه‌ی بازکردنِ پیام‌رسان."""

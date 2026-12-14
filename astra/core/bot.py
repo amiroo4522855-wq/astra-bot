@@ -166,6 +166,7 @@ class AstraBot:
                 {"command": "app", "description": "✨ باز کردن مینی‌اپ آسترا"},
                 {"command": "help", "description": "ℹ️ راهنما و پشتیبانی"},
                 {"command": "chat", "description": "💬 چت هوشمند — هرچه می‌خواهی بپرس"},
+                {"command": "messenger", "description": "✉️ پیام‌رسان آسترا — گفتگوی لحظه‌ای"},
                 {"command": "food", "description": "🍲 آشپزی ایرانی — ۱۰۰ غذا"},
                 {"command": "msg", "description": "✍️ پیام‌ساز — تبریک، تسلیت، عاشقانه…"},
                 {"command": "sticker", "description": "🎨 استیکر‌ساز — متن یا عکس"},
