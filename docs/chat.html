@@ -337,10 +337,36 @@ input,textarea{font:inherit}
 .shop-h1{font-size:16px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:5px;margin:0 0 3px}
 .shop-h1 .vf{width:15px;height:15px}
 .shop-sub{font-size:11.4px;color:var(--mut);line-height:1.9;margin:0}
+.shop-live{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:11px;width:100%;
+ padding:15px 14px 13px;border-radius:22px;text-align:right;font-family:inherit;color:var(--tx);cursor:pointer;
+ border:1px solid rgba(245,158,11,.36);
+ background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(180,83,9,.08) 46%,transparent 92%);
+ box-shadow:0 20px 46px -32px rgba(245,158,11,.85);
+ transition:transform .24s var(--e2),border-color .26s var(--e),box-shadow .26s var(--e)}
+.shop-live:hover{border-color:rgba(245,158,11,.62);box-shadow:0 24px 52px -30px rgba(245,158,11,.95)}
+.shop-live:active{transform:scale(.985)}
+.shop-live-glow{position:absolute;width:190px;height:190px;border-radius:50%;top:-108px;left:-56px;pointer-events:none;
+ background:radial-gradient(closest-side,rgba(245,158,11,.42),transparent);filter:blur(10px);
+ animation:shGlow 7s ease-in-out infinite alternate}
+.shop-live-top{position:relative;display:flex;align-items:center;gap:12px}
+.shop-live-brand{display:block;font-size:20px;line-height:1.35}
+.shop-live-sub{display:block;font-size:11.3px;color:var(--mut);line-height:1.85;margin-top:2px}
+.shop-live-meta{position:relative;display:flex;gap:8px;flex-wrap:wrap}
+.shop-live-meta>span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:750;
+ padding:6px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);color:var(--mut)}
+.shop-live-meta .ic{width:13px;height:13px;color:#fbbf24}
+.shop-live-meta b{color:var(--tx);font-weight:850}
+.shop-live-cta{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;
+ padding:11px;border-radius:15px;font-size:12.8px;font-weight:820;
+ background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1206;
+ box-shadow:0 12px 26px -16px rgba(245,158,11,.95)}
+.shop-live-cta .ic{width:16px;height:16px;stroke-width:2.2}
+
 .shop-marquee{margin-top:12px;display:flex;gap:7px;overflow:hidden;position:relative}
-.shop-marquee span{flex:none;font-size:10.6px;font-weight:750;padding:5px 10px;border-radius:99px;
+.shop-marquee span{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:10.6px;font-weight:750;padding:5px 10px;border-radius:99px;
  border:1px solid var(--line);background:var(--panel2);color:color-mix(in srgb,var(--tx) 78%,var(--mut));
  white-space:nowrap;animation:shPulse 3.4s var(--e) infinite}
+.shop-marquee span .ic{color:var(--a1)}
 .shop-marquee span:nth-child(2){animation-delay:.5s}
 .shop-marquee span:nth-child(3){animation-delay:1s}
 @keyframes shPulse{0%,100%{opacity:.6;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
@@ -2721,26 +2747,45 @@ function shopTile(x,i){
 
 function buildShop(){
  const h=$('#shopBody');if(!h)return;
- const acc=SHOP_ITEMS[0],rest=SHOP_ITEMS.slice(1);
+ const rest=SHOP_ITEMS.filter(x=>x.id!=='acc');
  h.innerHTML=''
  +'<div class="shop-hero">'
   +'<div class="shop-hero-in">'
    +'<div class="shop-logo"><svg class="ic"><use href="#i-bag"/></svg></div>'
    +'<div style="flex:1;min-width:0">'
     +'<div class="shop-h1">شاپ آسترا '+VF+'</div>'
-    +'<p class="shop-sub">فروشگاهِ رسمیِ پیام‌رسان آسترا · محصولات و خدماتِ ویژه</p>'
+    +'<p class="shop-sub">فروشگاهِ رسمیِ پیام‌رسان آسترا · خریدِ مطمئن، تحویلِ سریع</p>'
    +'</div>'
   +'</div>'
-  +'<div class="shop-marquee"><span>به‌زودی</span><span>پرداختِ امن</span><span>پشتیبانیِ رسمی</span></div>'
+  +'<div class="shop-marquee">'
+   +'<span><svg class="ic" style="width:12px;height:12px"><use href="#i-verified"/></svg> پرداختِ امن</span>'
+   +'<span><svg class="ic" style="width:12px;height:12px"><use href="#i-life"/></svg> پشتیبانیِ رسمی</span>'
+   +'<span><svg class="ic" style="width:12px;height:12px"><use href="#i-clock"/></svg> تحویلِ سریع</span>'
+  +'</div>'
  +'</div>'
 
- +'<div class="sec-t"><svg class="ic"><use href="#i-spark"/></svg> محصولاتِ تازه</div>'
- +'<div class="shop-grid">'+shopTile(acc,0)+'</div>'
+ +'<div class="sec-t"><svg class="ic"><use href="#i-spark"/></svg> فروشگاهِ فعال</div>'
+ +'<button class="shop-live" data-item="acc" style="animation:in .38s var(--e) both">'
+  +'<span class="shop-live-glow"></span>'
+  +'<span class="shop-live-top">'
+   +'<span class="kika-logo" style="width:52px;height:52px;border-radius:17px"><svg class="ic" style="width:26px;height:26px"><use href="#i-store"/></svg></span>'
+   +'<span style="flex:1;min-width:0">'
+    +'<span class="shop-live-brand">'+kikaBrand()+'</span>'
+    +'<span class="shop-live-sub">خرید و فروش اکانت — آگهی‌های واقعیِ فروشنده‌ها</span>'
+   +'</span>'
+   +'<span class="shop-soon live"><i></i>فعال</span>'
+  +'</span>'
+  +'<span class="shop-live-meta">'
+   +'<span><svg class="ic"><use href="#i-bag"/></svg><b id="shopAdCount">—</b> آگهیِ فعال</span>'
+   +'<span><svg class="ic"><use href="#i-msg2"/></svg> چتِ مستقیم با فروشنده</span>'
+  +'</span>'
+  +'<span class="shop-live-cta">ورود به فروشگاه <svg class="ic"><use href="#i-chev"/></svg></span>'
+ +'</button>'
 
- +'<div class="sec-t" style="margin-top:10px"><svg class="ic"><use href="#i-crown"/></svg> پریمیوم و گیفتِ آسترا</div>'
- +'<div class="shop-grid">'+rest.map((x,i)=>shopTile(x,i+1)).join('')+'</div>'
+ +'<div class="sec-t" style="margin-top:6px"><svg class="ic"><use href="#i-crown"/></svg> پریمیوم و گیفتِ آسترا</div>'
+ +'<div class="shop-grid">'+rest.map((x,i)=>shopTile(x,i)).join('')+'</div>'
 
- +'<div class="card" style="margin-top:12px">'
+ +'<div class="card" style="margin-top:14px">'
   +'<button class="lrow2" id="shopProf">'
    +'<span class="lic violet"><svg class="ic"><use href="#i-user"/></svg></span>'
    +'<span class="ltx"><b>پروفایل شاپ آسترا</b><em>رسمی می‌باشد</em></span>'
@@ -2749,7 +2794,8 @@ function buildShop(){
 
  +'<div class="shop-note">'
   +'<svg class="ic"><use href="#i-info"/></svg>'
-  +'<p>محصولاتِ شاپ آسترا مرحله‌به‌مرحله اضافه می‌شوند. هر کدام که آماده شود، همین‌جا قابلِ خرید است؛ تا آن موقع می‌توانی از پشتیبانی بپرسی.</p>'
+  +'<p><b style="color:var(--tx)">KIKA SHOP</b> همین حالا فعال است — آگهی‌ها را ببین و مستقیم با فروشنده چت کن. '
+  +'پریمیوم و گیفتِ آسترا هم به‌زودی اضافه می‌شوند.</p>'
  +'</div>';
 
  const sp=$('#shopProf');if(sp)sp.onclick=()=>{buzz();openProfile('shop')};
@@ -2757,7 +2803,12 @@ function buildShop(){
   buzz();
   const id=b.dataset.item;
   if(id==='acc'){openKika();return}
-  openShopItem(id)}})}
+  openShopItem(id)}});
+
+ /* تعدادِ واقعیِ آگهی‌های فعال (بدونِ کندکردنِ صفحه) */
+ (async()=>{
+  try{const l=await kikaLoad(false);const n=(l||[]).length;
+   const el=$('#shopAdCount');if(el)el.textContent=fa(n)}catch(e){}})()}
 
 /* «خبرم کن»: بی‌صدا به فهرستِ علاقه‌مندی‌های دستگاه اضافه می‌شود */
 function notifyShop(x){
