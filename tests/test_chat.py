@@ -127,5 +127,52 @@ class TestChatSafety(unittest.TestCase):
         self.assertIn("46000", CHAT_JS)
 
 
+class TestMobileMenuAndProfile(unittest.TestCase):
+    """منوی موبایلی، پروفایل و صفحه‌های تازه."""
+
+    def test_tabbar_has_six_tabs_in_order(self):
+        tabs = re.findall(r'data-tab="([a-z]+)"', CHAT_HTML)
+        self.assertEqual(tabs, ["msgs", "set", "me", "shop", "support", "x"])
+
+    def test_shop_and_support_are_under_construction(self):
+        self.assertIn("در حال ساخت", CHAT_JS)
+        self.assertIn("buildSoonPages", CHAT_JS)
+        self.assertIn("'i-bag','در حال ساخت'", CHAT_JS)
+        self.assertIn("'i-life','در حال ساخت'", CHAT_JS)
+
+    def test_twitter_is_locked(self):
+        self.assertIn("i-xlogo", CHAT_HTML)
+        self.assertIn("قفل است", CHAT_JS)
+        self.assertIn("این بخش قفل است", CHAT_JS)
+
+    def test_onboarding_asks_name_then_profile(self):
+        self.assertIn('id="onbName"', CHAT_HTML)
+        self.assertIn('id="onbStep1"', CHAT_HTML)
+        self.assertIn('id="onbStep2"', CHAT_HTML)
+        self.assertIn('id="onbPick"', CHAT_HTML)
+        self.assertIn('id="onbDone"', CHAT_HTML)
+        self.assertIn("function buildPick", CHAT_JS)
+
+    def test_profile_is_editable_from_account(self):
+        self.assertIn('id="meAva"', CHAT_JS)
+        self.assertIn('id="mePick"', CHAT_JS)
+        self.assertIn("function paintAva", CHAT_JS)
+        self.assertIn("function shrinkAva", CHAT_JS)
+        self.assertIn("ax_ava", CHAT_JS)
+
+    def test_avatar_is_shared_in_chat(self):
+        self.assertIn("k:'av'", CHAT_JS)
+        self.assertIn("learnPeer", CHAT_JS)
+        self.assertIn("m-a", CHAT_HTML)
+
+    def test_icon_font_is_loaded(self):
+        self.assertIn("Vazirmatn", CHAT_HTML)
+        self.assertIn("cdn.jsdelivr.net", CHAT_HTML)
+
+    def test_settings_has_theme_and_wipe(self):
+        for bit in ('id="setTheme"', 'id="setNotif"', 'id="setWipe"', 'id="setMe"'):
+            self.assertIn(bit, CHAT_JS)
+
+
 if __name__ == "__main__":
     unittest.main()
