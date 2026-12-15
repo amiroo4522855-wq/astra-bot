@@ -1,0 +1,70 @@
+/* Astra game hub additions. All controls stay inside the messenger viewport. */
+#vGame{position:relative}
+#vGame .g-card.dooz .g-card-ic{background:rgba(251,113,133,.13);color:#fda4af}
+#vGame .g-card.words .g-card-ic{background:rgba(56,189,248,.13);color:#7dd3fc}
+#vGame .g-card.quiz .g-tag{color:#7ee7d7;background:rgba(45,212,191,.09);border-color:rgba(45,212,191,.15)}
+#vGame .g-card.dooz .g-tag{color:#fda4af;background:rgba(251,113,133,.09);border-color:rgba(251,113,133,.15)}
+#vGame .g-card.words .g-tag{color:#7dd3fc;background:rgba(56,189,248,.09);border-color:rgba(56,189,248,.15)}
+#vGame .g-card:focus-visible,#vGame .g-back:focus-visible,#vGame .g-primary:focus-visible,#vGame .g-secondary:focus-visible,#vGame .g-level:focus-visible,#vGame .g-category:focus-visible,#vGame .g-option:focus-visible,#vGame .g-word:focus-visible,#vGame .g-dooz-cell:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}
+#vGame .g-card.scores{min-height:82px;grid-column:1/-1;flex-direction:row;align-items:center;gap:11px}
+#vGame .g-card.scores .g-card-ic{background:rgba(245,158,11,.12);color:#fcd34d}
+#vGame .g-card.scores .g-score-copy{flex:1;min-width:0}
+#vGame .g-card.scores b,#vGame .g-card.scores em{display:block}
+#vGame .g-card.scores em{margin-top:3px}
+#vGame .g-card.scores .g-tag{margin-top:0;white-space:nowrap}
+#vGame .g-modes,#vGame .g-rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#vGame .g-rounds{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vGame .g-modes button,#vGame .g-rounds button{min-height:43px;padding:8px 6px;border:1px solid rgba(255,255,255,.11);border-radius:13px;background:rgba(255,255,255,.035);color:#aeb8c6;font-size:11px;font-weight:740}
+#vGame .g-modes button.sel,#vGame .g-rounds button.sel{color:#e3e1ff;background:rgba(129,140,248,.15);border-color:rgba(165,180,252,.48)}
+#vGame .g-modes button:focus-visible,#vGame .g-rounds button:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}
+#vGame .g-info{padding:12px;margin-top:12px;font-size:10.5px;line-height:1.9;color:#9ba5b4}
+#vGame .g-status{width:100%;min-height:44px;display:flex;align-items:center;gap:8px;padding:10px 12px;color:#d4dbe6;font-size:11.3px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px}
+#vGame .g-status .ic{width:18px;height:18px;color:#a5b4fc}
+#vGame .g-status.good{color:#86efac;border-color:rgba(52,211,153,.25)}
+#vGame .g-status.bad{color:#fda4af;border-color:rgba(251,113,133,.25)}
+#vGame .g-dooz-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+#vGame .g-dooz-board{width:min(100%,330px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:7px;padding:7px;border-radius:21px;border:1px solid rgba(165,180,252,.19);background:rgba(255,255,255,.025);direction:ltr;touch-action:manipulation}
+#vGame .g-dooz-cell{min-width:0;min-height:0;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));display:grid;place-items:center;color:#a5b4fc;position:relative;touch-action:manipulation;transition:background .18s,border-color .18s,transform .18s}
+#vGame .g-dooz-cell:not(:disabled):hover{border-color:rgba(165,180,252,.48);background:rgba(129,140,248,.13)}
+#vGame .g-dooz-cell:not(:disabled):active{transform:scale(.94)}
+#vGame .g-dooz-cell:disabled{opacity:1;cursor:default}
+#vGame .g-dooz-cell span{font-size:11px;color:#657183}
+#vGame .g-dooz-cell .ic{width:48%;height:48%;stroke-width:2.3;filter:drop-shadow(0 3px 7px rgba(0,0,0,.35))}
+#vGame .g-dooz-cell.o{color:#67e8f9}
+#vGame .g-dooz-cell.win{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.6);color:#86efac;box-shadow:inset 0 0 18px rgba(52,211,153,.12)}
+#vGame .g-dooz-legend{width:100%;display:flex;justify-content:space-between;gap:8px;color:#9ba5b4;font-size:10.5px}
+#vGame .g-dooz-legend b{color:#c7d2fe;font-weight:750}
+#vGame .g-word-card{padding:14px}
+#vGame .g-word-hint{margin:4px 0 12px;font-size:11.4px;color:#aeb8c6;line-height:1.8}
+#vGame .g-word-answer{min-height:65px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;margin:8px 0 12px;border:1px dashed rgba(165,180,252,.35);border-radius:14px;background:rgba(129,140,248,.06);direction:rtl}
+#vGame .g-word-answer.empty:before{content:'کلمات یا حروف را از پایین انتخاب کن';color:#778398;font-size:10.5px}
+#vGame .g-word-answer.letters{gap:3px}
+#vGame .g-word-pool{display:flex;flex-wrap:wrap;gap:7px;direction:rtl;margin:0 0 10px}
+#vGame .g-word{min-height:39px;min-width:43px;padding:7px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055);color:#e5e7eb;font-size:12px;font-weight:750;touch-action:manipulation;transition:transform .15s,background .15s,border-color .15s}
+#vGame .g-word:not(:disabled):active{transform:scale(.93)}
+#vGame .g-word:not(:disabled):hover{border-color:rgba(165,180,252,.5);background:rgba(129,140,248,.15)}
+#vGame .g-word:disabled{cursor:default;opacity:.28}
+#vGame .g-word.selected{color:#e0e7ff;background:rgba(129,140,248,.17);border-color:rgba(165,180,252,.38)}
+#vGame .g-word.letter{min-width:34px;padding:6px 8px;font-size:15px}
+#vGame .g-word-tools{display:flex;gap:7px;margin:8px 0 0}
+#vGame .g-word-tools button{flex:1}
+#vGame .g-word-solution{color:#c4b5fd;font-weight:750}
+#vGame .g-primary:disabled,#vGame .g-secondary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+#vGame .g-dialog{position:absolute;inset:0;z-index:20;background:rgba(2,5,10,.70);display:grid;place-items:center;padding:18px;backdrop-filter:blur(4px)}
+#vGame .g-dialog-panel{width:min(100%,340px);padding:20px 17px 15px;border-radius:20px;border:1px solid rgba(165,180,252,.25);background:#141a24;color:#edf0f7;box-shadow:0 25px 75px rgba(0,0,0,.6)}
+#vGame .g-dialog-panel h3{margin:0 0 8px;font-size:15px}
+#vGame .g-dialog-panel p{margin:0;color:#aeb8c6;font-size:11.7px;line-height:1.9}
+#vGame .g-dialog-panel .g-actions{margin-top:17px}
+#vGame .g-quiz-card .g-feedback{min-height:35px}
+#vGame .g-quiz-card .g-feedback small{display:block;margin-top:3px;color:#9ba5b4;font-size:10px}
+#vGame .g-categories{grid-template-columns:1fr}
+#vGame .g-cat-ic.teal{background:rgba(45,212,191,.11);color:#7ee7d7}
+#vGame .g-cat-ic.blue{background:rgba(96,165,250,.12);color:#93c5fd}
+#vGame .g-cat-ic.amber{background:rgba(245,158,11,.10);color:#fcd34d}
+#vGame .g-cat-ic.pink{background:rgba(244,114,182,.11);color:#f9a8d4}
+#vGame .g-cat-ic.green{background:rgba(74,222,128,.11);color:#86efac}
+#vGame .g-cat-ic.cyan{background:rgba(34,211,238,.11);color:#67e8f9}
+#vGame .g-cat-ic.orange{background:rgba(251,146,60,.11);color:#fdba74}
+@media(min-width:480px){#vGame .g-categories{grid-template-columns:1fr 1fr}#vGame .g-category{padding:10px;gap:8px}#vGame .g-category .g-count{font-size:9px}}
+@media(max-width:360px){#vGame .g-card em{font-size:10.5px}#vGame .g-card.scores{min-height:76px}#vGame .g-card.scores .g-tag{padding:4px 6px;font-size:8.5px}#vGame .g-word{padding:6px 8px;min-width:37px}#vGame .g-word.letter{min-width:29px;padding:5px 6px}}
+@media(prefers-reduced-motion:reduce){#vGame *,#vGame *:before,#vGame *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
