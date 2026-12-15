@@ -84,8 +84,7 @@ class AstraBot:
             updates = self.client.get_updates(offset_id=self.offset or None)
         except RubikaError as exc:
             self.db.log("ERROR", "getUpdates", str(exc))
-            time.sleep(config.POLL_INTERVAL * 2)
-            return 0
+            raise
         if not updates:
             return 0
         for raw in updates:
@@ -119,13 +118,16 @@ class AstraBot:
         except Exception as exc:                      # هرگز نباید ربات را متوقف کند
             self.db.log("ERROR", "broadcast", str(exc))
 
-    def run(self) -> None:
+    def run(self) -> int:
         """حلقه‌ی اصلی (Long Polling)."""
         self._install_signals()
-        self.bootstrap()
+        if not self.bootstrap():
+            self.shutdown()
+            return 1
         self._start_publisher()          # انتشار دوره‌ای قیمت‌ها برای مینی‌اپ
         self._send_pending_broadcast()   # پیام همگانیِ یک‌باره (در صورت وجود)
         failures = 0
+        result = 0
         while self.running:
             try:
                 count = self.poll_once()
@@ -136,13 +138,19 @@ class AstraBot:
             except Exception as exc:                        # خطای غیرمنتظره در حلقه
                 failures += 1
                 self.db.log("ERROR", "bot.run", f"{type(exc).__name__}: {exc}")
-                time.sleep(min(30, config.POLL_INTERVAL * (2 ** min(failures, 5))))
+                print(f"⚠️ دریافت پیام ناموفق بود: {exc}", flush=True)
+                code = exc.payload.get('error_code') if isinstance(exc, RubikaError) and isinstance(exc.payload, dict) else None
+                if (self.platform == 'telegram' and code in (401, 403, 409)) or failures >= 5:
+                    result = 1
+                    break
+                time.sleep(min(30, config.POLL_INTERVAL * (2 ** min(failures - 1, 5))))
         self.shutdown()
+        return result
 
     # ------------------------------------------------------------------ #
     # راه‌اندازی و پایان
     # ------------------------------------------------------------------ #
-    def bootstrap(self) -> None:
+    def bootstrap(self) -> bool:
         """بررسی اتصال و ثبت دستورات (در صورت امکان)."""
         label = "تلگرام 🤖" if self.platform == "telegram" else "روبیکا ✨"
         if config.PLATFORM == "auto" and config.BOT_TOKEN and config.TELEGRAM_BOT_TOKEN:
@@ -157,14 +165,15 @@ class AstraBot:
             if username:
                 self.db.set_setting("bot_username", str(username))
         except RubikaError as exc:
-            print(f"⚠️ خطا در اتصال به روبیکا: {exc}\n"
-                  "   توکن را در فایل .env بررسی کن.")
-            return
+            print(f"⚠️ خطا در اتصال به {label}: {exc}\n"
+                  "   توکن را در تنظیمات امن محیط اجرا بررسی کن.")
+            return False
         try:
             if getattr(config, "MESSENGER_ONLY", False):
-                # حالتِ «فقط پیام‌رسان»: فقط یک دستور
+                # حالتِ «فقط پیام‌رسان»: پیام‌رسان و ورود مستقیم به توییتر
                 self.client.set_commands([
                     {"command": "start", "description": "پیام‌رسان آسترا"},
+                    {"command": "twitter", "description": "توییتر آسترا"},
                 ])
             else:
                 self.client.set_commands([
@@ -173,6 +182,7 @@ class AstraBot:
                     {"command": "help", "description": "ℹ️ راهنما و پشتیبانی"},
                     {"command": "chat", "description": "💬 چت هوشمند — هرچه می‌خواهی بپرس"},
                     {"command": "messenger", "description": "✉️ پیام‌رسان آسترا — گفتگوی لحظه‌ای"},
+                    {"command": "twitter", "description": "توییتر آسترا — پست‌های عمومی"},
                     {"command": "food", "description": "🍲 آشپزی ایرانی — ۱۰۰ غذا"},
                     {"command": "msg", "description": "✍️ پیام‌ساز — تبریک، تسلیت، عاشقانه…"},
                     {"command": "sticker", "description": "🎨 استیکر‌ساز — متن یا عکس"},
@@ -191,6 +201,7 @@ class AstraBot:
                 print("✨ دکمه‌ی مینی‌اپ به منوی تلگرام اضافه شد")
             except Exception as exc:                        # دکمه اختیاری است
                 self.db.log("ERROR", "setChatMenuButton", str(exc))
+        return True
 
     def set_webhook(self, url: str) -> str:
         """تنظیم آدرس دریافت آپدیت‌ها (Webhook)."""

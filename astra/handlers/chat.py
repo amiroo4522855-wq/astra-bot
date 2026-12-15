@@ -55,6 +55,14 @@ def _share_url(text: str, url: str) -> str:
     return f"https://t.me/share/url?url={quote(url, safe='')}&text={quote(text, safe='')}"
 
 
+def _twitter_url() -> str:
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    url = urlsplit(_app_url())
+    query = dict(parse_qsl(url.query, keep_blank_values=True))
+    query['view'] = 'twitter'
+    return urlunsplit((url.scheme, url.netloc, url.path, urlencode(query), url.fragment))
+
+
 # --------------------------------------------------------------------------- #
 # باز کردنِ پیام‌رسان
 # --------------------------------------------------------------------------- #
@@ -108,7 +116,7 @@ def messenger_only_guard(ctx: Context) -> bool:
         return False                       # داده‌ی مینی‌اپ → مسیر خودش
     if update.kind == "callback":
         bid = (update.button_id or "")
-        if bid.startswith(("chat:", "nav:", "app:")) or bid in ("start",):
+        if bid.startswith(("chat:", "twitter:", "nav:", "app:")) or bid in ("start",):
             return False                   # دکمه‌های مجاز → مسیر خودشان
         open_chat(ctx)                     # بقیه‌ی دکمه‌ها → پیام‌رسان
         return True
@@ -116,12 +124,30 @@ def messenger_only_guard(ctx: Context) -> bool:
         return False
     if ctx.text.startswith("/"):
         name = ctx.text.split()[0].split("@")[0].lower()
-        if name in ("/start", "/messenger", "/pm", "/پیام‌رسان", "/شروع"):
+        if name in ("/start", "/messenger", "/pm", "/پیام‌رسان", "/شروع", "/twitter", "/توییتر", "/تویتر"):
             return False
         open_chat(ctx)
         return True
     open_chat(ctx)                         # هر متنِ دیگری → پیام‌رسان
     return True
+
+
+@route("twitter:open")
+@command("/twitter", "/توییتر", "/تویتر")
+@guarded("twitter.open")
+def open_twitter(ctx: Context) -> None:
+    """Open the public Twitter section inside the standalone messenger."""
+    if not config.APP_URL:
+        ctx.answer("توییتر هنوز تنظیم نشده است.")
+        return
+    url = _twitter_url()
+    if getattr(ctx.client, "platform", "rubika") != "telegram":
+        ctx.answer(header("توییتر آسترا", f"پست‌های عمومی، عکس، کامنت و لایک.\n{url}"),
+                   kb().row(btn("منوی اصلی", "nav:home")).build())
+        return
+    ctx.answer(header("توییتر آسترا", "پست‌های عمومی، عکس، لایک، کامنت و اشتراک‌گذاری.\nحساب توییتر از پیام‌رسان جداست."),
+               kb().row({"id": "twitter:open", "type": "WebApp", "button_text": "باز کردن توییتر", "url": url})
+                  .row(btn("منوی اصلی", "nav:home")).build())
 
 
 @route("chat:launch")

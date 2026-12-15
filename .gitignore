@@ -18,6 +18,9 @@ data/tmp/
 data/*.log
 data/transcript.json
 
+# فایل‌های موقت مرورگر و پیش‌نمایش Arena
+.arena/
+
 # سیستم
 .DS_Store
 Thumbs.db

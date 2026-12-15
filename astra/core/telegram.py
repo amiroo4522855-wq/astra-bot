@@ -114,13 +114,14 @@ class TelegramClient(RubikaClient):
                 body = response.json()
                 if body.get("ok"):
                     return body.get("result") or {}
-                raise RubikaError(body.get("description") or f"کد {response.status_code}",
-                                  method, body)
+                description = str(body.get("description") or f"کد {response.status_code}")
+                raise RubikaError(description.replace(self.token, '[redacted]'), method, body)
             except (requests.RequestException, ValueError) as exc:
                 last_error = exc
                 if attempt + 1 < attempts:
                     continue
-        raise RubikaError(f"ارتباط با تلگرام برقرار نشد: {last_error}", method, payload)
+        detail = str(last_error).replace(self.token, '[redacted]') if self.token else str(last_error)
+        raise RubikaError(f"ارتباط با تلگرام برقرار نشد: {detail}", method, payload)
 
     # ------------------------------------------------------------------ #
     # پیام
@@ -283,6 +284,9 @@ class TelegramClient(RubikaClient):
 
     def update_bot_endpoint(self, url: str, endpoint_type: str = "Update") -> dict:
         return self.call("setWebhook", {"url": url})
+
+    def delete_webhook(self, drop_pending_updates: bool = False) -> bool:
+        return bool(self.call("deleteWebhook", {"drop_pending_updates": drop_pending_updates}))
 
     def ban_member(self, chat_id: str, member_id: str) -> dict:
         return self.call("banChatMember", {"chat_id": chat_id, "user_id": member_id})
