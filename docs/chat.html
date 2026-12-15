@@ -591,6 +591,10 @@ input,textarea{font:inherit}
 [data-theme="light"] .tabbar{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.78));
  box-shadow:0 -14px 34px -26px rgba(15,23,42,.35)}
 .tabbar[hidden]{display:none}
+.tabbar.game-on{border-top-color:rgba(255,255,255,.075);background:linear-gradient(180deg,rgba(14,16,21,.96),rgba(8,10,14,.99));box-shadow:0 -18px 42px -32px #000}
+[data-theme="light"] .tabbar.game-on{background:linear-gradient(180deg,rgba(14,16,21,.96),rgba(8,10,14,.99));box-shadow:0 -18px 42px -32px #000}
+.tabbar.game-on .tab{color:#9099a8}
+.tabbar.game-on .tab.on{color:#a5b4fc}
 .tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;
  justify-content:center;gap:5px;padding:9px 2px 8px;border-radius:16px;color:var(--mut);
  font-size:10.2px;font-weight:750;letter-spacing:-.1px;position:relative;
@@ -916,6 +920,132 @@ input,textarea{font:inherit}
 #supContact:focus{border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 13%,transparent)}
 .sup-lede{font-size:11.8px;color:var(--mut);line-height:2;padding:12px 4px 0;text-align:center}
 
+/* ═══════════ گیم آسترا: مشکیِ مات و شیشهٔ آرام ═══════════ */
+#vGame{background:#080a0e;color:#f1f4f8}
+#vGame .game-phead{background:linear-gradient(180deg,rgba(16,19,25,.98),rgba(9,11,15,.96));border-color:rgba(255,255,255,.075);color:#f1f4f8}
+#vGame .game-phead .ico{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.09);color:#aab3c1}
+#vGame .game-live{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:780;color:#b7f4dc;padding:6px 9px;border-radius:99px;background:rgba(46,230,168,.09);border:1px solid rgba(46,230,168,.17)}
+#vGame .game-live i{width:6px;height:6px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 8px #2ee6a8}
+#vGame .game-body{background:#080a0e;padding:14px 13px 24px;gap:0;color:#f1f4f8;scrollbar-color:rgba(255,255,255,.15) transparent}
+.game-root{flex:0 0 auto;min-width:0;color:#f1f4f8;animation:gameIn .28s ease both}
+@keyframes gameIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.g-hero{position:relative;overflow:hidden;padding:20px 17px;border:1px solid rgba(255,255,255,.09);border-radius:23px;
+ background:radial-gradient(ellipse at 88% 0%,rgba(79,70,229,.17),transparent 48%),linear-gradient(135deg,#12151b,#0d1016 58%,#0b0d12);
+ box-shadow:0 20px 46px -35px rgba(0,0,0,.95);margin-bottom:12px}
+.g-hero:after{content:'';position:absolute;inset:auto auto -90px -48px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(56,189,248,.12),transparent);pointer-events:none}
+.g-brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.g-brand-ic{width:49px;height:49px;border-radius:17px;display:grid;place-items:center;flex:none;color:#dbd8ff;
+ background:linear-gradient(145deg,rgba(129,140,248,.22),rgba(56,189,248,.11));border:1px solid rgba(165,180,252,.2);box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.g-brand-ic .ic{width:24px;height:24px}
+.g-title{font-size:19px;font-weight:850;letter-spacing:-.3px;margin:0 0 2px}
+.g-sub{font-size:11.5px;color:#9ba5b4;line-height:1.8;margin:0}
+.g-hero-foot{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px;position:relative;z-index:1}
+.g-chip{font-size:10px;font-weight:720;color:#c2cad5;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);padding:6px 9px;border-radius:99px}
+.g-panel{background:linear-gradient(145deg,rgba(255,255,255,.052),rgba(255,255,255,.023));border:1px solid rgba(255,255,255,.085);border-radius:20px;box-shadow:0 16px 34px -28px #000,inset 0 1px rgba(255,255,255,.035)}
+.g-sec{display:flex;align-items:center;gap:7px;padding:14px 4px 8px;color:#aeb8c6;font-size:11.4px;font-weight:820;letter-spacing:.15px}
+.g-sec .ic{width:15px;height:15px;color:#a5b4fc}
+.g-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:5px}
+.g-stat{padding:11px 8px;text-align:center;min-width:0}
+.g-stat b{display:block;font-size:16px;font-weight:850;color:#e9eaff;line-height:1.35}
+.g-stat em{display:block;font-style:normal;font-size:9.7px;color:#8d97a7;margin-top:3px;white-space:nowrap}
+.g-cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g-card{position:relative;overflow:hidden;min-width:0;min-height:154px;padding:13px 12px;border-radius:19px;border:1px solid rgba(255,255,255,.09);
+ background:linear-gradient(145deg,rgba(255,255,255,.057),rgba(255,255,255,.02));color:#f1f4f8;text-align:right;cursor:pointer;
+ display:flex;flex-direction:column;align-items:flex-start;gap:8px;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,background .2s}
+.g-card:active{transform:scale(.975)}
+.g-card:hover{border-color:rgba(165,180,252,.28);background:linear-gradient(145deg,rgba(129,140,248,.09),rgba(255,255,255,.025))}
+.g-card-ic{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.09)}
+.g-card-ic .ic{width:21px;height:21px}
+.g-card.chess .g-card-ic{background:rgba(129,140,248,.15);color:#c4b5fd}
+.g-card.quiz .g-card-ic{background:rgba(45,212,191,.12);color:#7ee7d7}
+.g-card.shop .g-card-ic{background:rgba(245,158,11,.12);color:#fcd34d}
+.g-card b{font-size:13px;font-weight:820}
+.g-card em{font-size:10.5px;line-height:1.75;color:#9ba5b4;font-style:normal}
+.g-card .g-tag{margin-top:auto;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:99px;font-size:9.3px;font-weight:780;color:#c6c8ff;background:rgba(129,140,248,.11);border:1px solid rgba(129,140,248,.17)}
+.g-card.shop .g-tag{color:#f6d48c;background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.15)}
+.g-score-row{display:flex;align-items:center;gap:11px;padding:13px;width:100%;text-align:right;color:#f1f4f8;cursor:pointer}
+.g-score-row .g-score-ic{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fcd34d;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.16)}
+.g-score-row .g-score-ic .ic{width:19px;height:19px}
+.g-score-row span:nth-child(2){flex:1;min-width:0}
+.g-score-row b,.g-score-row em{display:block}.g-score-row b{font-size:12.7px}.g-score-row em{font-style:normal;color:#929cab;font-size:10.4px;margin-top:3px}
+.g-score-row>.ic{width:16px;height:16px;color:#8993a2}
+.g-screen{flex:0 0 auto;min-width:0;animation:gameIn .24s ease both}
+.g-screen-head{display:flex;align-items:center;gap:10px;margin:0 0 13px}
+.g-back{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);color:#d7dce5}
+.g-back .ic{width:18px;height:18px}
+.g-screen-title{margin:0;font-size:16px;font-weight:840;flex:1}
+.g-screen-sub{margin:2px 0 0;font-size:10.8px;color:#929cab;line-height:1.7}
+.g-levels,.g-categories{display:grid;grid-template-columns:1fr;gap:9px}
+.g-level,.g-category{width:100%;display:flex;align-items:center;gap:11px;padding:12px;text-align:right;color:#f1f4f8;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:17px;cursor:pointer;transition:.2s}
+.g-level:active,.g-category:active{transform:scale(.985)}
+.g-level.sel{border-color:rgba(129,140,248,.55);background:rgba(129,140,248,.10);box-shadow:0 0 0 2px rgba(129,140,248,.08)}
+.g-level .g-round{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.19);display:grid;place-items:center;flex:none}
+.g-level.sel .g-round{background:#a5b4fc;border-color:#a5b4fc;color:#10121a}
+.g-level .g-round .ic{width:12px;height:12px}
+.g-level span:nth-child(2),.g-category span:nth-child(2){flex:1;min-width:0}
+.g-level b,.g-level em,.g-category b,.g-category em{display:block}
+.g-level b,.g-category b{font-size:12.3px;font-weight:810}
+.g-level em,.g-category em{font-style:normal;color:#98a2b1;font-size:10.4px;margin-top:2px;line-height:1.7}
+.g-level .g-level-mark{font-size:10px;color:#b9b6ff;font-weight:750}
+.g-category{min-height:73px}
+.g-cat-ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none;background:rgba(129,140,248,.12);color:#c4b5fd}
+.g-cat-ic .ic{width:19px;height:19px}
+.g-category .g-count{font-size:9.5px;color:#8993a2;white-space:nowrap}
+.g-primary{width:100%;min-height:45px;border:1px solid rgba(165,180,252,.24);border-radius:15px;background:linear-gradient(135deg,#7776e7,#4d65bd);color:#fff;font-size:12.4px;font-weight:820;box-shadow:0 12px 26px -18px rgba(129,140,248,.8);display:flex;align-items:center;justify-content:center;gap:7px}
+.g-primary:active{transform:scale(.985)}
+.g-secondary{min-height:41px;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.035);color:#d3d9e2;padding:9px 12px;font-size:11.3px;font-weight:730;display:flex;align-items:center;justify-content:center;gap:6px}
+.g-actions{display:flex;gap:8px;margin-top:12px}.g-actions>*{flex:1}
+.g-note{margin:12px 2px 2px;color:#7f8998;font-size:10.3px;line-height:1.8;text-align:center}
+.g-quiz-card{padding:15px}
+.g-progress{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 11px;color:#aab3c1;font-size:10.5px}
+.g-progress-track{height:5px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:15px}
+.g-progress-track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#5eead4,#818cf8);transition:width .35s ease}
+.g-question{font-size:16px;line-height:1.9;font-weight:800;margin:3px 0 15px;color:#f5f6fa}
+.g-options{display:grid;gap:8px}
+.g-option{width:100%;min-height:48px;padding:10px 11px;display:flex;align-items:center;gap:9px;text-align:right;color:#e7eaf0;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.085);border-radius:14px;font-size:11.7px;line-height:1.6;transition:.18s}
+.g-option:not(:disabled):active{transform:scale(.985);background:rgba(129,140,248,.12)}
+.g-option:disabled{cursor:default;opacity:1}
+.g-option .g-letter{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none;color:#aab3c1;background:rgba(255,255,255,.055);font-size:10px;font-weight:820}
+.g-option.correct{border-color:rgba(52,211,153,.45);background:rgba(16,185,129,.11)}
+.g-option.correct .g-letter{color:#082a20;background:#6ee7b7}
+.g-option.wrong{border-color:rgba(251,113,133,.4);background:rgba(244,63,94,.09)}
+.g-option.wrong .g-letter{color:#4b101a;background:#fda4af}
+.g-feedback{min-height:28px;margin:10px 1px 0;font-size:11px;color:#96a2b2;line-height:1.7}
+.g-feedback.good{color:#86efac}.g-feedback.bad{color:#fda4af}
+.g-result{text-align:center;padding:20px 16px}
+.g-result .g-result-icon{width:58px;height:58px;border-radius:20px;margin:0 auto 11px;display:grid;place-items:center;color:#fcd34d;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.18)}
+.g-result .g-result-icon .ic{width:27px;height:27px}
+.g-result h2{font-size:17px;margin:0 0 4px}.g-result p{font-size:11px;color:#9ba5b4;line-height:1.8;margin:0}
+.g-score-big{font-size:34px;line-height:1.2;font-weight:900;color:#fcd34d;margin:12px 0 4px}
+.g-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g-score-tile{padding:13px;text-align:center}.g-score-tile b{display:block;font-size:17px;color:#eeeaff}.g-score-tile em{display:block;font-style:normal;color:#929cab;font-size:10px;margin-top:3px}
+.g-cat-score{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.055);font-size:11px;color:#c8ced8}
+.g-cat-score b{margin-inline-start:auto;color:#fcd34d}
+.g-chess-wrap{display:flex;flex-direction:column;align-items:center;gap:11px}
+.g-chess-status{width:100%;display:flex;align-items:center;gap:8px;padding:10px 11px;color:#c7ced8;font-size:10.7px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075);border-radius:14px}
+.g-turn-dot{width:9px;height:9px;border-radius:50%;background:#fafafa;box-shadow:0 0 0 3px rgba(255,255,255,.09);flex:none}
+.g-turn-dot.black{background:#626b78;box-shadow:0 0 0 3px rgba(255,255,255,.07)}
+.g-board{width:min(100%,430px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);direction:ltr;overflow:hidden;border:4px solid #1c222c;border-radius:15px;background:#1c222c;box-shadow:0 18px 50px -24px #000;touch-action:manipulation}
+.g-square{position:relative;min-width:0;min-height:0;border:0;padding:0;display:grid;place-items:center;cursor:pointer;user-select:none;touch-action:manipulation}
+.g-square.light{background:#c8c2b6}.g-square.dark{background:#586577}
+.g-square.last{background:#b7a96d}.g-square.light.last{background:#d8cb86}
+.g-square.selected{box-shadow:inset 0 0 0 3px #8c82ef;z-index:1}
+.g-square.check{background:#e26868!important;box-shadow:inset 0 0 0 3px rgba(132,20,20,.45)}
+.g-square.legal:after{content:'';position:absolute;width:25%;height:25%;border-radius:50%;background:rgba(18,24,33,.35);pointer-events:none}
+.g-square.capture:after{width:82%;height:82%;background:none;border:4px solid rgba(18,24,33,.32)}
+.g-piece{position:relative;z-index:1;width:clamp(27px,8.8vw,44px);height:clamp(30px,9.5vw,46px);overflow:visible;pointer-events:none;user-select:none}
+.g-piece use{fill:currentColor;stroke:#364252;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.g-piece.white{color:#f5f2e9;filter:drop-shadow(0 2px 2px rgba(0,0,0,.38))}
+.g-piece.black{color:#202b3a;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+.g-piece.black use{stroke:#e5e9ef}
+.g-piece use path[fill="none"]{fill:none}
+.g-square .g-coord{position:absolute;z-index:2;bottom:2px;left:3px;font-size:8px;font-weight:800;opacity:.55;pointer-events:none}
+.g-square.light .g-coord{color:#35404d}.g-square.dark .g-coord{color:#e1e5ec}
+.g-promo{width:100%;padding:9px;border:1px solid rgba(245,158,11,.24);border-radius:14px;background:rgba(245,158,11,.08);display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;color:#e9d8a6;font-size:10.5px}
+.g-promo button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06)}
+.g-promo .g-piece{width:25px;height:30px}
+@media(max-width:360px){.g-board{border-width:3px;border-radius:12px}.g-piece{font-size:clamp(24px,8.2vw,35px)}.g-card{min-height:145px;padding:11px 10px}.g-card em{font-size:10px}}
+
 /* ═══════════ پین‌های پشتیبانی و شاپ ═══════════ */
 .pins{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
 .pin{display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:12px 13px;
@@ -931,6 +1061,9 @@ input,textarea{font:inherit}
  box-shadow:0 10px 24px -12px color-mix(in srgb,var(--a1) 70%,transparent),
   inset 0 1px 0 rgba(255,255,255,.4)}
 .pin.sup .pin-ic{background:linear-gradient(135deg,#2ee6a8,#0ea5e9)}
+.pin.game{background:linear-gradient(135deg,color-mix(in srgb,#818cf8 15%,transparent),color-mix(in srgb,#38bdf8 8%,transparent))}
+.pin.game .pin-ic{background:linear-gradient(140deg,#818cf8,#38bdf8);color:#07101b}
+.pin.game .pin-soon{color:#c4b5fd;background:rgba(129,140,248,.14);border-color:rgba(129,140,248,.27)}
 .pin-ic .ic{width:21px;height:21px}
 .pin-tx{flex:1;min-width:0;line-height:1.5}
 .pin-tx b{display:block;font-size:14px;font-weight:800}
@@ -1029,6 +1162,13 @@ input,textarea{font:inherit}
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.2 12S5.6 5.9 12 5.9 21.8 12 21.8 12 18.4 18.1 12 18.1 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.6h3l1.5 4-2 1.4a10.6 10.6 0 005.9 5.9l1.4-2 4 1.5v3a1.8 1.8 0 01-1.9 1.8C11.7 18.9 5.1 12.3 4.8 5.5A1.8 1.8 0 016.6 3.6z"/></symbol>
 <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.4V19a1.4 1.4 0 001.4 1.4h13.2A1.4 1.4 0 0020 19V9.4"/><path d="M3 5.6h18l1 3.8a3 3 0 01-5.7 1.2 3 3 0 01-5.6 0 3 3 0 01-5.7-1.2L3 5.6z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="g-piece-king" viewBox="0 0 40 48"><path d="M18 2h4v7h6v4h-6v6h9l-3 7-2.5 10h-11L12 26l-3-7h9v-6h-6V9h6zM11 35h18v4H11zM8 40h24v4H8z"/><path d="M14 23h12M16 29h8" fill="none"/></symbol>
+<symbol id="g-piece-queen" viewBox="0 0 40 48"><path d="M5 10l7 5 4-9 4 8 5-8 4 9 7-5-3 17H8zM10 29h20l2 7H8zM7 38h26v5H7z"/><circle cx="5" cy="8" r="2.5"/><circle cx="16" cy="5" r="2.5"/><circle cx="25" cy="5" r="2.5"/><circle cx="35" cy="8" r="2.5"/></symbol>
+<symbol id="g-piece-rook" viewBox="0 0 40 48"><path d="M8 5h6v6h4V5h5v6h4V5h6v13l-3 5-2 12H12l-2-12-2-5zM11 36h18v4H11zM8 41h24v4H8z"/><path d="M13 21h14M15 27h10" fill="none"/></symbol>
+<symbol id="g-piece-bishop" viewBox="0 0 40 48"><path d="M20 4c-5 5-9 10-9 16 0 4 2 7 5 9l-3 7h14l-3-7c3-2 5-5 5-9 0-6-4-11-9-16zM12 36h16v4H12zM8 41h24v4H8z"/><path d="M23 9l-7 13 7-2" fill="none"/></symbol>
+<symbol id="g-piece-knight" viewBox="0 0 40 48"><path d="M9 40c1-6 0-11 2-16 2-6 7-11 14-15l-1-5 8 4-2 9 4 7-3 6-1 10zM7 41h27v4H7z"/><path d="M21 13l7 3-4 5-7-1M27 12h.1" fill="none"/><circle cx="28" cy="12" r="1.5"/></symbol>
+<symbol id="g-piece-pawn" viewBox="0 0 40 48"><circle cx="20" cy="10" r="6"/><path d="M16 16h8l-1 7 7 11H10l7-11zM11 35h18v4H11zM8 40h24v5H8z"/><path d="M14 31h12" fill="none"/></symbol>
 <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 8.2l3.7 3 4.8-6 4.8 6 3.7-3-1.6 9.3a1.5 1.5 0 01-1.5 1.2H6.6a1.5 1.5 0 01-1.5-1.2L3.5 8.2z"/><path d="M8 17.6h8"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11.6h15v7.6a1.3 1.3 0 01-1.3 1.3H5.8a1.3 1.3 0 01-1.3-1.3v-7.6z"/><path d="M3.4 7.6h17.2v4H3.4z"/><path d="M12 7.6v12.9"/><path d="M12 7.6S11 3.4 8.6 3.4a2.1 2.1 0 000 4.2H12zM12 7.6s1-4.2 3.4-4.2a2.1 2.1 0 010 4.2H12z"/></symbol>
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.2"/><path d="M2.6 9.8h18.8"/><path d="M6.4 14.2h4"/></symbol>
@@ -1109,6 +1249,12 @@ input,textarea{font:inherit}
   <div class="page" id="vShop" hidden>
    <div class="phead"><button class="ico away" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>شاپ آسترا</b></div>
    <div class="body flush" id="shopBody"></div>
+  </div>
+
+  <!-- گیم آسترا -->
+  <div class="page" id="vGame" hidden>
+   <div class="phead game-phead"><button class="ico away" id="gameBack" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>گیم آسترا</b><span class="game-live"><i></i>بازی کن</span></div>
+   <div class="body flush game-body" id="gameBody"></div>
   </div>
 
   <!-- تنظیمات -->
@@ -1643,8 +1789,9 @@ function codeFrom(raw){
 async function openChat(code){
  tgBack();
  S.tab='msgs';S.lastChat=lower(code);
- ['vSupport','vShop','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const hd0=document.querySelector('.hdr');if(hd0)hd0.hidden=false;
+ if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
  code=lower(code);const ch=addChat(code);
  if(!ch){toast('کدِ گفتگو معتبر نیست');return}
  S.cur={c:ch.c,n:ch.n};S.view='chat';S.mode='chat';S.ackTs=0;S.ackT=0;S.ackAt=0;S.reply=null;
@@ -1682,15 +1829,16 @@ function catchUp(code){
 function status(t,on){const s=$('#hSub'),d=$('#hDot');if(s)s.textContent=t;if(d)d.classList.toggle('on',!!on)}
 
 function pinHtml(kind){
- const isShop=kind==='shop';
- const t=isShop?'شاپ آسترا':'پشتیبانی آسترا';
- const sub=isShop?'KIKA SHOP · فروشگاهِ فعال':'پاسخ‌گویی رسمی · تا ۲۴ ساعت';
- const ic=isShop?'i-bag':'i-life';
- const cl=isShop?'pin shop':'pin sup';
+ const isShop=kind==='shop',isGame=kind==='game';
+ const t=isShop?'شاپ آسترا':(isGame?'گیم آسترا':'پشتیبانی آسترا');
+ const sub=isShop?'KIKA SHOP · فروشگاهِ فعال':(isGame?'شطرنج · کوییز':'پاسخ‌گویی رسمی · تا ۲۴ ساعت');
+ const ic=isShop?'i-bag':(isGame?'i-spark':'i-life');
+ const cl='pin '+(isShop?'shop':(isGame?'game':'sup'));
+ const badge=isShop?'رسمی':(isGame?'بازی کن':'پاسخ‌گو');
  return '<button class="'+cl+'" data-pin="'+kind+'">'
   +'<span class="pin-ic"><svg class="ic"><use href="#'+ic+'"/></svg></span>'
   +'<span class="pin-tx"><b>'+t+' '+VF+'</b><em>'+sub+'</em></span>'
-  +'<span class="pin-soon'+(isShop?' shop':'')+'">'+(isShop?'رسمی':'پاسخ‌گو')+'</span></button>'}
+  +'<span class="pin-soon'+(isShop?' shop':'')+'">'+badge+'</span></button>'}
 
 let pinsSig='';
 function renderPins(q){
@@ -1700,9 +1848,9 @@ function renderPins(q){
  if(sig===pinsSig){return}
  pinsSig=sig;
  host.hidden=!show;
- host.innerHTML=show?pinHtml('support')+pinHtml('shop'):'';
+ host.innerHTML=show?pinHtml('support')+pinHtml('shop')+pinHtml('game'):'';
  host.querySelectorAll('[data-pin]').forEach(b=>{
-  b.onclick=()=>{buzz();openSoon(b.dataset.pin)}})}
+  b.onclick=()=>{buzz();if(b.dataset.pin==='game')openGame();else openSoon(b.dataset.pin)}})}
 
 function renderList(){
  const box=$('#list');if(!box)return;
@@ -1883,11 +2031,13 @@ const ADMIN_CODE='2233S';
 let ADM={open:false,items:[],sig:'',replyTo:null};
 
 function openAdmin(){
+ if(GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
+ const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
  KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
  ADM.open=true;ADM.items=[];ADM.sig='';ADM.replyTo=null;
  const chat=$('#vSupChat');if(chat)chat.hidden=true;
  const sup=$('#vSupport');if(sup)sup.hidden=true;
- ['vList','vChat','vShop','vSet','vMe','vX','vProf'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ ['vList','vChat','vShop','vGame','vSet','vMe','vX','vProf'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const tb=$('#tabbar');if(tb)tb.hidden=true;
  S.view='page';
  const el=$('#vAdmin');if(el)el.hidden=false;
@@ -2113,11 +2263,13 @@ function openChatMenu(){
 
 /* ---------- ناوبری ---------- */
 function showList(){
+ if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
+ const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
  if(ADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
   const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
  if(S.cur){const c=S.chats.find(x=>x.c===S.cur.c);if(c){c.rd=Math.max(c.rd||0,Date.now());saveChats()}}
  S.view='list';S.mode='list';S.cur=null;S.reply=null;clearReply();S.tab='msgs';
- ['vSupport','vShop','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const hd=document.querySelector('.hdr');if(hd)hd.hidden=false;
  setHdrBack('list');
  const tb1=$('#tabbar');if(tb1&&S.name)tb1.hidden=false;
@@ -2136,6 +2288,7 @@ function tgBack(){
 
 function goBack(){
  buzz();
+ if(GAME.open){gameBack();return}
  if(ADM.open){closeAdmin();return}
  if(KADM.open){closeKikaAdmin();return}
  if(S.view==='chat'){saveMsgs();S.lastChat=null;showList();return}
@@ -2244,6 +2397,8 @@ function setHdrBack(mode){           /* 'chat' | 'page' | 'list' */
  b.style.transform=(mode==='page')?'scaleX(-1)':''}
 
 function setTab(t,quiet){
+ if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
+ const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
  if(ADM.open||KADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
   KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
   const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
@@ -2261,7 +2416,7 @@ function setTab(t,quiet){
  S.view='page';S.mode='list';S.cur=null;
  showHdr(false);
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;$('#replyBar').hidden=true;
- ['vSupport','vShop','vSet','vMe','vX','vKika','vAd'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ ['vSupport','vShop','vGame','vSet','vMe','vX','vKika','vAd'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const map={support:'vSupport',shop:'vShop',set:'vSet',me:'vMe',x:'vX'};
  const page=$('#'+(map[t]||'vSupport'));if(page)page.hidden=false;
  setHdrBack('page');showHdr(false);
@@ -2289,7 +2444,7 @@ function openSoon(kind){
  const id=map[kind]||'vSupport';
  S.view='page';
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;
- ['vSupport','vShop','vSet','vMe','vX'].forEach(x=>{const el=$('#'+x);if(el)el.hidden=true});
+ ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(x=>{const el=$('#'+x);if(el)el.hidden=true});
  const el=$('#'+id);if(el)el.hidden=false;
  showHdr(false);
  const p=el&&el.querySelector('.phead b');if(p)p.textContent=kind==='shop'?'شاپ آسترا':'پشتیبانی';
@@ -2704,7 +2859,7 @@ let KADM={open:false,editing:null,imgs:[],step:'list'};
 function openKikaAdmin(){
  ADM.open=false;ADM.items=[];ADM.replyTo=null;
  KADM.open=true;KADM.editing=null;KADM.imgs=[];KADM.step='list';
- ['vList','vChat','vShop','vSupport','vSet','vMe','vX','vProf','vSupChat','vAdmin','vKika','vAd'].forEach(id=>{
+ ['vList','vChat','vShop','vSupport','vGame','vSet','vMe','vX','vProf','vSupChat','vAdmin','vKika','vAd'].forEach(id=>{
   const el=$('#'+id);if(el)el.hidden=true});
  const tb=$('#tabbar');if(tb)tb.hidden=true;
  S.view='page';
@@ -3120,6 +3275,293 @@ function paintBadge(){
  const b=$('#tbMsgs');if(!b)return;
  const u=totalUnread();
  if(u){b.textContent=fa(u);b.hidden=false}else{b.hidden=true}}
+
+/* ═══════════════ گیم آسترا: شطرنج، کوییز و امتیازها ═══════════════ */
+const GAME_STATS_KEY='ax_game_stats';
+const GAME={open:false,screen:'home',level:'medium',quiz:null,chess:null,stats:null};
+const GAME_LEVELS=[
+ {id:'easy',name:'آسان',desc:'حرکت‌های ساده؛ مناسبِ شروع و تمرین',mark:'آرام'},
+ {id:'medium',name:'متوسط',desc:'حریفِ حسابگرتر با انتخاب‌های متعادل',mark:'متعادل'},
+ {id:'hard',name:'چالشی',desc:'چند حرکتِ جلوتر را هم بررسی می‌کند',mark:'چالشی'}
+];
+const GAME_CATEGORIES=[
+ {id:'general',name:'دانشِ عمومی',desc:'سؤال‌های کوتاه از دانستنی‌های روزمره',icon:'i-spark',q:[
+  {q:'بزرگ‌ترین اقیانوسِ زمین کدام است؟',o:['اقیانوسِ آرام','اقیانوسِ اطلس','اقیانوسِ هند','اقیانوسِ منجمدِ شمالی'],a:0},
+  {q:'کدام سیاره به حلقه‌هایش معروف است؟',o:['مریخ','زحل','زهره','عطارد'],a:1},
+  {q:'نزدیک‌ترین ستاره به زمین چیست؟',o:['شباهنگ','خورشید','قطبی','نسر واقع'],a:1},
+  {q:'پایتختِ فرانسه کدام شهر است؟',o:['لیون','مارسی','پاریس','نیس'],a:2},
+  {q:'یک هفته چند روز دارد؟',o:['پنج','شش','هفت','هشت'],a:2},
+  {q:'بیشترین سهمِ هوای زمین را کدام گاز دارد؟',o:['اکسیژن','نیتروژن','دی‌اکسید کربن','هیدروژن'],a:1}
+ ]},
+ {id:'science',name:'علم و طبیعت',desc:'بدن، فضا و پدیده‌های طبیعی',icon:'i-palette',q:[
+  {q:'فرمولِ شیمیاییِ آب چیست؟',o:['CO₂','O₂','H₂O','NaCl'],a:2},
+  {q:'کدام اندام خون را در بدن به جریان می‌اندازد؟',o:['ریه','کبد','قلب','معده'],a:2},
+  {q:'کدام سیاره به «سیارهٔ سرخ» مشهور است؟',o:['مشتری','مریخ','نپتون','زهره'],a:1},
+  {q:'گیاهان در فتوسنتز بیشتر کدام گاز را جذب می‌کنند؟',o:['اکسیژن','نیتروژن','دی‌اکسید کربن','هلیوم'],a:2},
+  {q:'واحدِ اندازه‌گیریِ جریانِ الکتریکی چیست؟',o:['ولت','آمپر','اهم','وات'],a:1},
+  {q:'در منظومهٔ شمسی چند سیاره شناخته‌شده داریم؟',o:['هفت','هشت','نه','ده'],a:1}
+ ]},
+ {id:'geography',name:'جغرافیا',desc:'کشورها، شهرها و طبیعتِ زمین',icon:'i-globe',q:[
+  {q:'توکیو پایتختِ کدام کشور است؟',o:['چین','ژاپن','کرهٔ جنوبی','تایلند'],a:1},
+  {q:'بلندترین قلهٔ جهان از سطحِ دریا کدام است؟',o:['دماوند','کی۲','اورست','آکونکاگوا'],a:2},
+  {q:'صحرای بزرگِ آفریقا در کدام قاره قرار دارد؟',o:['آسیا','آفریقا','آمریکای جنوبی','استرالیا'],a:1},
+  {q:'پایتختِ کانادا کدام شهر است؟',o:['تورنتو','ونکوور','اتاوا','مونترآل'],a:2},
+  {q:'خطِ استوا زمین را به کدام دو نیم‌کره تقسیم می‌کند؟',o:['شرقی و غربی','شمالی و جنوبی','خشک و مرطوب','گرم و سرد'],a:1},
+  {q:'رود آمازون بیشتر در کدام قاره جریان دارد؟',o:['آفریقا','آسیا','آمریکای جنوبی','اروپا'],a:2}
+ ]},
+ {id:'sport',name:'ورزش',desc:'قانون‌ها و دانستنی‌های ورزشی',icon:'i-up',q:[
+  {q:'هر تیم فوتبال در شروعِ بازی چند بازیکن در زمین دارد؟',o:['۹','۱۰','۱۱','۱۲'],a:2},
+  {q:'هر تیم بسکتبال چند بازیکن را هم‌زمان در زمین دارد؟',o:['چهار','پنج','شش','هفت'],a:1},
+  {q:'مسابقهٔ ویمبلدون مربوط به کدام ورزش است؟',o:['گلف','تنیس','راگبی','کریکت'],a:1},
+  {q:'نمادِ حلقه‌های المپیک چند حلقه دارد؟',o:['چهار','پنج','شش','هفت'],a:1},
+  {q:'مسافتِ رسمیِ ماراتن چقدر است؟',o:['۲۱٫۱ کیلومتر','۳۵ کیلومتر','۴۲٫۱۹۵ کیلومتر','۵۰ کیلومتر'],a:2},
+  {q:'هر تیم والیبال چند بازیکن در زمین دارد؟',o:['پنج','شش','هفت','هشت'],a:1}
+ ]},
+ {id:'culture',name:'فرهنگ و ادبیات',desc:'کتاب، هنر و رسم‌های آشنا',icon:'i-file',q:[
+  {q:'سرایندهٔ شاهنامه کیست؟',o:['سعدی','فردوسی','حافظ','مولانا'],a:1},
+  {q:'آرامگاهِ حافظ در کدام شهر است؟',o:['شیراز','یزد','تبریز','همدان'],a:0},
+  {q:'تابلوی «مونالیزا» اثرِ کدام هنرمند است؟',o:['ون‌گوگ','میکل‌آنژ','لئوناردو داوینچی','پیکاسو'],a:2},
+  {q:'نمایشنامهٔ «هملت» را چه کسی نوشته است؟',o:['چارلز دیکنز','ویلیام شکسپیر','جین آستن','اسکار وایلد'],a:1},
+  {q:'نوروز با آغازِ کدام فصل همراه است؟',o:['تابستان','پاییز','زمستان','بهار'],a:3},
+  {q:'آرامگاهِ سعدی نیز در کدام شهر قرار دارد؟',o:['شیراز','اصفهان','کرمان','قزوین'],a:0}
+ ]},
+ {id:'tech',name:'فناوری',desc:'رایانه، اینترنت و ابزارهای دیجیتال',icon:'i-gear',q:[
+  {q:'HTML بیشتر برای چه کاری استفاده می‌شود؟',o:['ساختاردهیِ صفحهٔ وب','ویرایشِ عکس','فشرده‌سازیِ فایل','مدیریتِ برق'],a:0},
+  {q:'هر بایت معمولاً چند بیت دارد؟',o:['چهار','هشت','شانزده','سی‌ودو'],a:1},
+  {q:'CPU در رایانه چه نقشی دارد؟',o:['پردازشِ دستورها','نمایشِ تصویر','ذخیرهٔ دائمیِ فایل','پخشِ صدا'],a:0},
+  {q:'بلوتوث برای چه نوع ارتباطی به‌کار می‌رود؟',o:['ارتباطِ بی‌سیمِ نزدیک‌برد','پخشِ تلویزیونی','چاپِ کاغذی','ذخیرهٔ ابری'],a:0},
+  {q:'چه کسی از چهره‌های اصلیِ ابداعِ وبِ جهان‌گستر (WWW) بود؟',o:['تیم برنرز-لی','آلن تورینگ','استیو وزنیاک','گریس هاپر'],a:0},
+  {q:'میان‌برِ رایجِ کپی در ویندوز کدام است؟',o:['Ctrl + V','Ctrl + X','Ctrl + C','Ctrl + Z'],a:2}
+ ]}
+];
+const GAME_PIECES={K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn',k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
+const GAME_PIECE_NAMES={K:'شاهِ سفید',Q:'وزیرِ سفید',R:'رخِ سفید',B:'فیلِ سفید',N:'اسبِ سفید',P:'سربازِ سفید',k:'شاهِ سیاه',q:'وزیرِ سیاه',r:'رخِ سیاه',b:'فیلِ سیاه',n:'اسبِ سیاه',p:'سربازِ سیاه'};
+function gameStatsLoad(){
+ const d={points:0,quizPlayed:0,quizBest:0,quizCorrect:0,chessPlayed:0,chessWins:0,chessDraws:0,chessLosses:0,categoryBest:{}};
+ try{const x=JSON.parse(localStorage.getItem(GAME_STATS_KEY)||'null');if(!x||typeof x!=='object')return d;
+  Object.keys(d).forEach(k=>{if(k==='categoryBest')return;d[k]=Math.max(0,Number(x[k])||0)});
+  d.categoryBest=x.categoryBest&&typeof x.categoryBest==='object'?x.categoryBest:{};return d}catch(e){return d}}
+function gameStatsSave(){try{localStorage.setItem(GAME_STATS_KEY,JSON.stringify(GAME.stats||gameStatsLoad()))}catch(e){}}
+function gameShuf(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x}
+function gameCat(id){return GAME_CATEGORIES.find(x=>x.id===id)||GAME_CATEGORIES[0]}
+function openGame(){
+ GAME.open=true;GAME.screen='home';GAME.stats=gameStatsLoad();GAME.chess=null;GAME.quiz=null;
+ S.view='page';S.mode='list';S.cur=null;
+ $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;$('#replyBar').hidden=true;
+ ['vSupport','vShop','vSet','vMe','vX','vKika','vAd','vGame','vSupChat','vProf','vAdmin'].forEach(id=>{const e=$('#'+id);if(e)e.hidden=true});
+ const page=$('#vGame');if(page)page.hidden=false;
+ const head=document.querySelector('.hdr');if(head)head.hidden=true;
+ const bar=$('#tabbar');if(bar){bar.hidden=false;bar.classList.add('game-on')}
+ const gameTabbar=$$('#tabbar .tab');gameTabbar.forEach(x=>x.classList.toggle('on',x.dataset.tab==='msgs'));
+ buildGame();tgBack()}
+function buildGame(){GAME.stats=GAME.stats||gameStatsLoad();renderGame()}
+function renderGame(){
+ const host=$('#gameBody');if(!host)return;
+ const playing=GAME.screen==='chess'||GAME.screen==='quiz';
+ const bar=$('#tabbar');if(bar)bar.hidden=playing;
+ if(GAME.screen==='home')renderGameHome();
+ else if(GAME.screen==='chess-setup')renderChessSetup();
+ else if(GAME.screen==='chess')renderChess();
+ else if(GAME.screen==='quiz-setup')renderQuizSetup();
+ else if(GAME.screen==='quiz')renderQuiz();
+ else if(GAME.screen==='quiz-result')renderQuizResult();
+ else if(GAME.screen==='scores')renderGameScores();
+}
+function renderGameHome(){
+ const h=$('#gameBody'),s=GAME.stats||gameStatsLoad();
+ h.innerHTML=`<main class="game-root">
+  <section class="g-hero"><div class="g-brand"><span class="g-brand-ic"><svg class="ic"><use href="#i-spark"/></svg></span><div><h1 class="g-title">گیم آسترا</h1><p class="g-sub">چند دقیقه فکر، رقابت و سرگرمی</p></div></div>
+   <div class="g-hero-foot"><span class="g-chip">بازی‌های کوتاه</span><span class="g-chip">امتیازِ شخصی</span><span class="g-chip">بدونِ دانلود</span></div></section>
+  <section class="g-stats"><div class="g-panel g-stat"><b>${fa(s.points)}</b><em>امتیازِ کل</em></div><div class="g-panel g-stat"><b>${fa(s.quizPlayed+s.chessPlayed)}</b><em>بازی‌شده</em></div><div class="g-panel g-stat"><b>${fa(s.chessWins)}</b><em>بردِ شطرنج</em></div></section>
+  <div class="g-sec"><svg class="ic"><use href="#i-spark"/></svg> بازی‌ها</div>
+  <div class="g-cards">
+   <button class="g-card chess" id="gameChess"><span class="g-card-ic"><svg class="ic"><use href="#i-crown"/></svg></span><b>شطرنج</b><em>یک بازیِ دونفره با حریفِ کامپیوتری؛ سطحش را خودت انتخاب کن.</em><span class="g-tag">۳ سطحِ بازی</span></button>
+   <button class="g-card quiz" id="gameQuiz"><span class="g-card-ic"><svg class="ic"><use href="#i-poll"/></svg></span><b>کوییزِ چهارگزینه‌ای</b><em>از موضوع‌های مختلف انتخاب کن، جواب بده و امتیاز جمع کن.</em><span class="g-tag">۶ دسته‌بندی</span></button>
+   <button class="g-card shop" id="gameStore"><span class="g-card-ic"><svg class="ic"><use href="#i-bag"/></svg></span><b>فروشگاهِ بازی</b><em>بازی‌ها و آیتم‌های تازه در راه‌اند.</em><span class="g-tag">به‌زودی</span></button>
+   <button class="g-card" id="gameScores"><span class="g-card-ic" style="background:rgba(245,158,11,.12);color:#fcd34d"><svg class="ic"><use href="#i-verified"/></svg></span><b>امتیازها</b><em>امتیازِ کوییز و نتیجه‌های شطرنجت را ببین.</em><span class="g-tag">${fa(s.points)} امتیاز</span></button>
+  </div>
+  <div class="g-sec"><svg class="ic"><use href="#i-info"/></svg> همه‌چیز آمادهٔ بازی است</div>
+  <div class="g-panel" style="padding:12px 13px;color:#9ba5b4;font-size:10.7px;line-height:1.9">امتیازها روی همین دستگاه نگه‌داری می‌شوند. بازیِ شطرنج تک‌نفره است و حریف بر اساس سطحی که انتخاب می‌کنی حرکت می‌کند.</div>
+ </main>`;
+ $('#gameChess').onclick=()=>{GAME.screen='chess-setup';renderGame()};
+ $('#gameQuiz').onclick=()=>{GAME.screen='quiz-setup';renderGame()};
+ $('#gameScores').onclick=()=>{GAME.screen='scores';renderGame()};
+ $('#gameStore').onclick=()=>{toast('فروشگاهِ بازی فعلاً به‌زودی اضافه می‌شود')};
+}
+function gameHead(title,sub){return `<div class="g-screen-head"><button class="g-back" data-game-back aria-label="بازگشت"><svg class="ic"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><h2 class="g-screen-title">${title}</h2><p class="g-screen-sub">${sub||''}</p></div></div>`}
+function renderChessSetup(){
+ const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('شطرنج','سطحِ بازی را انتخاب کن')}
+  <div class="g-sec"><svg class="ic"><use href="#i-crown"/></svg> حریفِ کامپیوتری</div>
+  <div class="g-levels">${GAME_LEVELS.map(x=>`<button class="g-level ${GAME.level===x.id?'sel':''}" data-level="${x.id}"><span class="g-round">${GAME.level===x.id?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-level-mark">${x.mark}</span></button>`).join('')}</div>
+  <div class="g-panel" style="padding:12px;margin-top:12px;font-size:10.5px;line-height:1.9;color:#9ba5b4">تو با مهره‌های سفید شروع می‌کنی. برای حرکت، مهره و سپس خانهٔ مقصد را لمس کن.</div>
+  <div class="g-actions"><button class="g-secondary" data-game-back>بازگشت</button><button class="g-primary" id="chessStart"><svg class="ic"><use href="#i-play"/></svg> شروعِ بازی</button></div>
+ </main>`;
+ $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
+ $$('[data-level]').forEach(x=>x.onclick=()=>{GAME.level=x.dataset.level;renderChessSetup()});
+ $('#chessStart').onclick=startChess}
+function chessParseSquare(s){if(!s||s==='-')return -1;const f='abcdefgh'.indexOf(s[0]);const r=8-Number(s[1]);return f<0||r<0||r>7?-1:r*8+f}
+function chessSquareName(i){return 'abcdefgh'[i%8]+String(8-Math.floor(i/8))}
+function chessParseFen(fen){
+ const parts=String(fen).split(/\s+/),rows=(parts[0]||'').split('/');if(rows.length!==8)throw Error('bad FEN');
+ const b=[];for(const row of rows){for(const c of row){if(/[1-8]/.test(c)){for(let i=0;i<Number(c);i++)b.push(null)}else b.push(c)}}
+ if(b.length!==64)throw Error('bad board');
+ return {b,turn:parts[1]==='b'?'b':'w',castling:parts[2]&&parts[2]!=='-'?parts[2]:'',ep:chessParseSquare(parts[3]),half:Number(parts[4])||0,full:Number(parts[5])||1}}
+function chessInitial(){return chessParseFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1')}
+function chessColor(p){return !p?null:(p===p.toUpperCase()?'w':'b')}
+function chessInside(r,c){return r>=0&&r<8&&c>=0&&c<8}
+function chessIsAttacked(pos,sq,by){
+ const b=pos.b,r=Math.floor(sq/8),c=sq%8;
+ const pawnRow=r+(by==='w'?1:-1);for(const dc of [-1,1])if(chessInside(pawnRow,c+dc)){const p=b[pawnRow*8+c+dc];if(p===(by==='w'?'P':'p'))return true}
+ for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])if(chessInside(r+dr,c+dc)){const p=b[(r+dr)*8+c+dc];if(p===(by==='w'?'N':'n'))return true}
+ for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc){if(chessInside(r+dr,c+dc)){const p=b[(r+dr)*8+c+dc];if(p===(by==='w'?'K':'k'))return true}}
+ const rays=[[-1,-1,'b'],[-1,1,'b'],[1,-1,'b'],[1,1,'b'],[-1,0,'r'],[1,0,'r'],[0,-1,'r'],[0,1,'r']];
+ for(const [dr,dc,type] of rays){let rr=r+dr,cc=c+dc,d=1;while(chessInside(rr,cc)){const p=b[rr*8+cc];if(p){if(chessColor(p)===by){const t=p.toLowerCase();if(t==='q'||t===type||(d===1&&t==='k'))return true}break}rr+=dr;cc+=dc;d++}}
+ return false}
+function chessInCheck(pos,color){const king=color==='w'?'K':'k',sq=pos.b.indexOf(king);return sq<0||chessIsAttacked(pos,sq,color==='w'?'b':'w')}
+function chessPushPawn(out,from,to,color,extra){const last=color==='w'?0:7;if(Math.floor(to/8)===last){for(const promo of ['q','r','b','n'])out.push({from,to,promo,...(extra||{})})}else out.push({from,to,...(extra||{})})}
+function chessPseudo(pos,color){
+ const b=pos.b,out=[],dirsB=[[-1,-1],[-1,1],[1,-1],[1,1]],dirsR=[[-1,0],[1,0],[0,-1],[0,1]],dirsN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+ for(let from=0;from<64;from++){const p=b[from];if(!p||chessColor(p)!==color)continue;const type=p.toLowerCase(),r=from>>3,c=from&7;
+  if(type==='p'){const d=color==='w'?-1:1,one=(r+d)*8+c,start=color==='w'?6:1;if(chessInside(r+d,c)&&!b[one]){chessPushPawn(out,from,one,color);const two=(r+2*d)*8+c;if(r===start&&!b[two])out.push({from,to:two})}
+   for(const dc of [-1,1])if(chessInside(r+d,c+dc)){const to=(r+d)*8+c+dc,target=b[to];if(target&&chessColor(target)!==color)chessPushPawn(out,from,to,color);else if(to===pos.ep)out.push({from,to,ep:true})}}
+  else if(type==='n'){for(const [dr,dc] of dirsN)if(chessInside(r+dr,c+dc)){const to=(r+dr)*8+c+dc;if(!b[to]||chessColor(b[to])!==color)out.push({from,to})}}
+  else if(type==='k'){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc){if(chessInside(r+dr,c+dc)){const to=(r+dr)*8+c+dc;if(!b[to]||chessColor(b[to])!==color)out.push({from,to})}}
+   const base=color==='w'?60:4,enemy=color==='w'?'b':'w';if(from===base&&!chessInCheck(pos,color)){
+    const kRight=color==='w'?'K':'k',qRight=color==='w'?'Q':'q',rookK=color==='w'?'R':'r',rookQ=rookK,kingPath=color==='w'?[61,62]:[5,6],queenPath=color==='w'?[59,58,57]:[3,2,1];
+    if(pos.castling.includes(kRight)&&b[color==='w'?63:7]===rookK&&kingPath.every(i=>!b[i])&&!chessIsAttacked(pos,kingPath[0],enemy)&&!chessIsAttacked(pos,kingPath[1],enemy))out.push({from,to:base+2,castle:'K'});
+    if(pos.castling.includes(qRight)&&b[color==='w'?56:0]===rookQ&&queenPath.every(i=>!b[i])&&!chessIsAttacked(pos,queenPath[0],enemy)&&!chessIsAttacked(pos,queenPath[1],enemy))out.push({from,to:base-2,castle:'Q'})}}
+  else{const dirs=type==='b'?dirsB:(type==='r'?dirsR:dirsB.concat(dirsR));for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(chessInside(rr,cc)){const to=rr*8+cc;if(!b[to])out.push({from,to});else{if(chessColor(b[to])!==color)out.push({from,to});break}rr+=dr;cc+=dc}}}
+ }
+ return out}
+function chessApply(pos,m){
+ const b=pos.b.slice(),p=b[m.from],color=chessColor(p),captured=m.ep?b[m.to+(color==='w'?8:-8)]:b[m.to];b[m.from]=null;
+ if(m.ep)b[m.to+(color==='w'?8:-8)]=null;
+ let moved=p;if(m.promo)moved=color==='w'?m.promo.toUpperCase():m.promo;b[m.to]=moved;
+ if(m.castle){if(m.castle==='K'){const rookFrom=color==='w'?63:7,rookTo=m.to-1;b[rookTo]=b[rookFrom];b[rookFrom]=null}else{const rookFrom=color==='w'?56:0,rookTo=m.to+1;b[rookTo]=b[rookFrom];b[rookFrom]=null}}
+ let rights=pos.castling;
+ const clear=x=>{rights=rights.replace(x,'')};
+ if(p==='K'){clear('K');clear('Q')}if(p==='k'){clear('k');clear('q')}
+ if(m.from===63||m.to===63&&captured==='R')clear('K');if(m.from===56||m.to===56&&captured==='R')clear('Q');
+ if(m.from===7||m.to===7&&captured==='r')clear('k');if(m.from===0||m.to===0&&captured==='r')clear('q');
+ const ep=(p.toLowerCase()==='p'&&Math.abs(m.to-m.from)===16)?(m.to+m.from)/2:-1;
+ return {b,turn:color==='w'?'b':'w',castling:rights,ep,half:(p.toLowerCase()==='p'||captured)?0:pos.half+1,full:pos.full+(color==='b'?1:0)}}
+function chessLegal(pos,color=pos.turn){return chessPseudo(pos,color).filter(m=>!chessInCheck(chessApply(pos,m),color))}
+function chessHash(pos){return pos.b.map(x=>x||'-').join('')+' '+pos.turn+' '+(pos.castling||'-')+' '+pos.ep}
+function chessInsufficient(pos){const x=[];pos.b.forEach((p,i)=>{if(p&&p.toLowerCase()!=='k')x.push([p.toLowerCase(),(i>>3)+(i&7)])});if(!x.length)return true;if(x.length===1&&['b','n'].includes(x[0][0]))return true;if(x.every(a=>a[0]==='b')&&new Set(x.map(a=>a[1]%2)).size===1)return true;return false}
+function chessOutcome(pos,reps){const moves=chessLegal(pos);if(!moves.length)return chessInCheck(pos,pos.turn)?(pos.turn==='w'?'loss':'win'):'draw';if(pos.half>=100||(reps&&reps[chessHash(pos)]>=3)||chessInsufficient(pos))return 'draw';return null}
+function chessValue(p){return ({p:100,n:320,b:330,r:500,q:900,k:20000})[p.toLowerCase()]||0}
+function chessEval(pos,side){let score=0;for(let i=0;i<64;i++){const p=pos.b[i];if(!p)continue;const v=chessValue(p);score+=chessColor(p)==='w'?v:-v}return side==='w'?score:-score}
+let CHESS_SEARCH_NODES=0;
+function chessSearch(pos,depth,alpha,beta){
+ if(++CHESS_SEARCH_NODES>1800)return chessEval(pos,pos.turn);
+ const moves=chessLegal(pos);if(!moves.length)return chessInCheck(pos,pos.turn)?-30000-depth:0;
+ if(pos.half>=100||chessInsufficient(pos))return 0;
+ if(depth<=0)return chessEval(pos,pos.turn);
+ let best=-32000;for(const m of moves){const v=-chessSearch(chessApply(pos,m),depth-1,-beta,-alpha);if(v>best)best=v;if(v>alpha)alpha=v;if(alpha>=beta)break}return best}
+function chessAiPick(pos,level){
+ const moves=chessLegal(pos);if(!moves.length)return null;if(level==='easy')return moves[Math.random()*moves.length|0];
+ CHESS_SEARCH_NODES=0;let best=-Infinity,chosen=[];
+ for(const m of gameShuf(moves)){const next=chessApply(pos,m);let score;
+  if(level==='hard')score=-chessSearch(next,2,-32000,-best);
+  else score=chessEval(next,'b');
+  if(score>best){best=score;chosen=[m]}else if(score===best)chosen.push(m)}
+ return chosen[Math.random()*chosen.length|0]}
+function startChess(){
+ GAME.chess={pos:chessInitial(),legal:[],selected:null,last:null,pending:null,thinking:false,outcome:null,level:GAME.level,reps:{},epoch:Date.now()};
+ GAME.chess.reps[chessHash(GAME.chess.pos)]=1;GAME.chess.legal=chessLegal(GAME.chess.pos);GAME.screen='chess';renderGame()}
+function chessFinish(result){
+ const c=GAME.chess;if(!c||c.outcome)return;c.outcome=result;c.thinking=false;
+ const s=GAME.stats||gameStatsLoad();s.chessPlayed++;
+ if(result==='win'){s.chessWins++;s.points+=30}else if(result==='draw'){s.chessDraws++;s.points+=10}else s.chessLosses++;
+ GAME.stats=s;gameStatsSave()}
+function chessPlayMove(m,side){
+ const c=GAME.chess;if(!c||c.outcome||c.pos.turn!==side)return;
+ c.pos=chessApply(c.pos,m);c.last={from:m.from,to:m.to};c.selected=null;c.pending=null;c.legal=chessLegal(c.pos);const hash=chessHash(c.pos);c.reps[hash]=(c.reps[hash]||0)+1;
+ const out=chessOutcome(c.pos,c.reps);if(out)chessFinish(out);renderGame();
+ if(!c.outcome&&c.pos.turn==='b')setTimeout(chessAiTurn,160)}
+function chessAiTurn(){
+ const c=GAME.chess;if(!GAME.open||GAME.screen!=='chess'||!c||c.outcome||c.pos.turn!=='b')return;
+ c.thinking=true;renderGame();const epoch=c.epoch;
+ setTimeout(()=>{const active=GAME.chess;if(!GAME.open||GAME.screen!=='chess'||!active||active.epoch!==epoch||active.outcome)return;
+  const m=chessAiPick(active.pos,active.level);active.thinking=false;if(m)chessPlayMove(m,'b');else{const o=chessOutcome(active.pos,active.reps);chessFinish(o||'draw');renderGame()}},35)}
+function chessClickSquare(i){
+ const c=GAME.chess;if(!c||c.outcome||c.thinking||c.pos.turn!=='w')return;
+ const p=c.pos.b[i];
+ if(c.selected!=null){const opts=c.legal.filter(m=>m.from===c.selected&&m.to===i);if(opts.length){if(opts.some(m=>m.promo)){c.pending={from:opts[0].from,to:opts[0].to,opts};renderGame();return}chessPlayMove(opts[0],'w');return}}
+ if(p&&chessColor(p)==='w'){c.selected=i;c.pending=null}else c.selected=null;renderGame()}
+function renderChess(){
+ const h=$('#gameBody'),c=GAME.chess;if(!c){GAME.screen='chess-setup';renderChessSetup();return}
+ const pos=c.pos,sideName=pos.turn==='w'?'نوبتِ تو · مهره‌های سفید':'نوبتِ حریف · مهره‌های سیاه';
+ const checked=chessInCheck(pos,pos.turn);let status=c.thinking?'حریف دارد حرکتش را انتخاب می‌کند…':(c.outcome?({win:'آفرین! این بازی را بردی.',loss:'این دور به حریف رسید؛ یک بار دیگر امتحان کن.',draw:'بازی مساوی شد.'}[c.outcome]):(checked?'شاه در کیش است · باید از کیش خارج شوی':sideName));
+ const legalFrom=c.selected==null?[]:c.legal.filter(m=>m.from===c.selected);const checkSq=checked?pos.b.indexOf(pos.turn==='w'?'K':'k'):-1;
+ const labels=[];
+ for(let i=0;i<64;i++){
+  const r=i>>3,col=i&7,piece=pos.b[i],target=legalFrom.find(m=>m.to===i),selected=i===c.selected,last=c.last&&(i===c.last.from||i===c.last.to),isCheck=i===checkSq;
+  const classes=['g-square',((r+col)%2===0?'dark':'light'),selected?'selected':'',last?'last':'',isCheck?'check':'',target?'legal':'',target&&piece?'capture':''].filter(Boolean).join(' ');
+  const coords=(r===7?'abcdefgh'[col]:'')+(col===0?String(8-r):'');
+  const label=piece?GAME_PIECE_NAMES[piece]+'، خانهٔ '+chessSquareName(i):'خانهٔ '+chessSquareName(i);
+  labels.push(`<button class="${classes}" type="button" data-sq="${i}" aria-label="${label}" ${c.thinking||c.outcome?'disabled':''}>${piece?`<svg class="g-piece ${chessColor(piece)==='w'?'white':'black'}" viewBox="0 0 40 48" aria-hidden="true"><use href="#g-piece-${GAME_PIECES[piece]}"/></svg>`:''}${target&&!piece?'<i></i>':''}${coords?`<small class="g-coord">${coords}</small>`:''}</button>`)}
+ const promo=c.pending?`<div class="g-promo"><span>مهرهٔ تازه را انتخاب کن:</span>${c.pending.opts.map(m=>`<button data-prom="${m.promo}" aria-label="${GAME_PIECE_NAMES[m.promo.toUpperCase()]||m.promo}"><svg class="g-piece white" viewBox="0 0 40 48" aria-hidden="true"><use href="#g-piece-${GAME_PIECES[m.promo.toUpperCase()]}"/></svg></button>`).join('')}</div>`:'';
+ const level=GAME_LEVELS.find(x=>x.id===c.level)||GAME_LEVELS[1];
+ h.innerHTML=`<main class="game-root g-screen">${gameHead('شطرنج',`حریفِ کامپیوتری · سطحِ ${level.name}`)}
+  <div class="g-chess-wrap"><div class="g-chess-status"><i class="g-turn-dot ${pos.turn==='b'?'black':''}"></i><span>${status}</span></div>${promo}<div class="g-board" role="grid" aria-label="صفحهٔ شطرنج">${labels.join('')}</div>
+  <div class="g-panel" style="width:100%;padding:9px 11px;display:flex;justify-content:space-between;gap:8px;color:#9ba5b4;font-size:10px"><span>${c.thinking?'در حال فکر…':(c.outcome?'نتیجهٔ بازی':'مهره و خانهٔ مقصد را لمس کن')}</span><span>${fa(c.pos.full)} · حرکت</span></div></div>
+  <div class="g-actions">${c.outcome?`<button class="g-secondary" id="chessHome">بازگشت به گیم</button><button class="g-primary" id="chessAgain">بازیِ دوباره</button>`:`<button class="g-secondary" id="chessResign">پایانِ بازی</button><button class="g-secondary" data-game-back>خروج از صفحه</button>`}</div>
+ </main>`;
+ $$('.g-square[data-sq]').forEach(x=>x.onclick=()=>chessClickSquare(Number(x.dataset.sq)));
+ $$('[data-prom]').forEach(x=>x.onclick=()=>{const m=c.pending&&c.pending.opts.find(y=>y.promo===x.dataset.prom);if(m)chessPlayMove(m,'w')});
+ $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
+ const resign=$('#chessResign');if(resign)resign.onclick=()=>{if(confirm('این بازی را تمام کنی؟ نتیجهٔ این دور باخت ثبت می‌شود.')){chessFinish('loss');renderGame()}};
+ const home=$('#chessHome');if(home)home.onclick=()=>{GAME.screen='home';GAME.chess=null;renderGame()};
+ const again=$('#chessAgain');if(again)again.onclick=()=>{GAME.screen='chess-setup';GAME.chess=null;renderGame()}}
+function renderQuizSetup(){
+ const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییزِ چهارگزینه‌ای','یک دسته‌بندی انتخاب کن · هر پاسخِ درست ۱۰ امتیاز')}
+  <div class="g-categories">${GAME_CATEGORIES.map((x,i)=>`<button class="g-category" data-cat="${x.id}"><span class="g-cat-ic" style="${i%3===1?'background:rgba(45,212,191,.11);color:#7ee7d7':i%3===2?'background:rgba(245,158,11,.10);color:#fcd34d':''}"><svg class="ic"><use href="#${x.icon}"/></svg></span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-count">${fa(x.q.length)} پرسش</span></button>`).join('')}</div>
+  <p class="g-note">هر دور شامل ${fa(6)} پرسش است؛ گزینه‌ها هر بار جابه‌جا می‌شوند.</p></main>`;
+ $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
+ $$('[data-cat]').forEach(x=>x.onclick=()=>startQuiz(x.dataset.cat))}
+function startQuiz(id){
+ const cat=gameCat(id);GAME.quiz={cat:id,qs:gameShuf(cat.q).slice(0,6),i:0,score:0,current:null,answered:false,saved:false};
+ quizPrepare();GAME.screen='quiz';renderGame()}
+function quizPrepare(){
+ const q=GAME.quiz&&GAME.quiz.qs[GAME.quiz.i];if(!q)return;
+ GAME.quiz.current={...q,opts:gameShuf(q.o.map((text,i)=>({text,correct:i===q.a})))};GAME.quiz.answered=false}
+function renderQuiz(){
+ const h=$('#gameBody'),z=GAME.quiz;if(!z){GAME.screen='quiz-setup';renderQuizSetup();return}
+ const q=z.current,cat=gameCat(z.cat),pct=Math.round((z.i/z.qs.length)*100),letters=['الف','ب','ج','د'];
+ h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییز · '+cat.name,'امتیازِ این دور: '+fa(z.score))}
+  <section class="g-panel g-quiz-card"><div class="g-progress"><span>پرسشِ ${fa(z.i+1)} از ${fa(z.qs.length)}</span><span>${fa(z.score)} امتیاز</span></div><div class="g-progress-track"><i style="width:${pct}%"></i></div>
+   <h2 class="g-question">${q.q}</h2><div class="g-options">${q.opts.map((o,i)=>`<button class="g-option ${z.answered&&o.correct?'correct':''} ${z.answered&&z.selected===i&&!o.correct?'wrong':''}" data-answer="${i}" ${z.answered?'disabled':''}><span class="g-letter">${letters[i]}</span><span>${o.text}</span></button>`).join('')}</div>
+   <div class="g-feedback ${z.answered?(z.wasCorrect?'good':'bad'):''}">${z.answered?(z.wasCorrect?'درست بود؛ ۱۰ امتیاز گرفتی.':`پاسخِ درست: ${q.opts.find(x=>x.correct).text}`):'یک گزینه را انتخاب کن.'}</div>
+   ${z.answered?`<button class="g-primary" id="quizNext">${z.i===z.qs.length-1?'دیدنِ نتیجه':'پرسشِ بعدی'} <svg class="ic"><use href="#i-back"/></svg></button>`:''}
+  </section><p class="g-note">امتیازِ این دور پس از پایان به کارنامه اضافه می‌شود.</p></main>`;
+ $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
+ $$('[data-answer]').forEach(x=>x.onclick=()=>quizAnswer(Number(x.dataset.answer)));
+ const next=$('#quizNext');if(next)next.onclick=quizNext}
+function quizAnswer(i){const z=GAME.quiz;if(!z||z.answered)return;const o=z.current.opts[i];if(!o)return;z.answered=true;z.selected=i;z.wasCorrect=!!o.correct;if(o.correct)z.score+=10;renderQuiz()}
+function quizNext(){const z=GAME.quiz;if(!z||!z.answered)return;z.i++;if(z.i>=z.qs.length){finishQuiz();return}quizPrepare();renderQuiz()}
+function finishQuiz(){
+ const z=GAME.quiz;if(!z||z.saved)return;z.saved=true;const s=GAME.stats||gameStatsLoad();s.quizPlayed++;s.quizCorrect+=z.score/10;s.points+=z.score;s.quizBest=Math.max(s.quizBest,z.score);s.categoryBest[z.cat]=Math.max(Number(s.categoryBest[z.cat])||0,z.score);GAME.stats=s;gameStatsSave();GAME.screen='quiz-result';renderGame()}
+function renderQuizResult(){
+ const h=$('#gameBody'),z=GAME.quiz,cat=gameCat(z&&z.cat);h.innerHTML=`<main class="game-root g-screen">${gameHead('کارنامهٔ این دور','')}
+  <section class="g-panel g-result"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><h2>${z.score>=50?'عالی بود!':(z.score>=30?'خوب پیش رفتی':'یک دورِ دیگر تمرین کن')}</h2><p>دستهٔ ${cat.name} · ${fa(z.qs.length)} پرسش</p><div class="g-score-big">${fa(z.score)}</div><p>امتیازِ این دور از ${fa(z.qs.length*10)}</p></section>
+  <div class="g-actions"><button class="g-secondary" id="quizHome">بازگشت</button><button class="g-primary" id="quizAgain">یک دورِ دیگر</button></div></main>`;
+ $('#quizHome').onclick=()=>{GAME.quiz=null;GAME.screen='home';renderGame()};$('#quizAgain').onclick=()=>startQuiz(z.cat)}
+function renderGameScores(){
+ const h=$('#gameBody'),s=GAME.stats||gameStatsLoad();h.innerHTML=`<main class="game-root g-screen">${gameHead('امتیازها','کارنامهٔ بازی‌های تو روی همین دستگاه')}
+  <section class="g-panel g-result" style="padding:16px"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><p>امتیازِ کل</p><div class="g-score-big">${fa(s.points)}</div><p>کوییز: هر پاسخِ درست ۱۰ امتیاز · شطرنج: برد ۳۰، مساوی ۱۰</p></section>
+  <div class="g-sec"><svg class="ic"><use href="#i-poll"/></svg> خلاصهٔ بازی‌ها</div>
+  <div class="g-score-grid"><div class="g-panel g-score-tile"><b>${fa(s.quizPlayed)}</b><em>دورِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.quizBest)}</b><em>بهترین امتیازِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessPlayed)}</b><em>بازیِ شطرنج</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessWins)} · ${fa(s.chessDraws)} · ${fa(s.chessLosses)}</b><em>برد · مساوی · باخت</em></div></div>
+  <div class="g-sec"><svg class="ic"><use href="#i-spark"/></svg> بهترین نتیجه‌ها</div>
+  <div class="g-panel">${GAME_CATEGORIES.map(x=>`<div class="g-cat-score"><span>${x.name}</span><b>${fa(Number(s.categoryBest[x.id])||0)} امتیاز</b></div>`).join('')}</div>
+  <p class="g-note">کارنامه فقط روی همین دستگاه ذخیره می‌شود.</p></main>`;
+ $$('[data-game-back]').forEach(x=>x.onclick=gameBack)}
+function gameBack(){
+ if(!GAME.open)return;
+ if(GAME.screen==='chess'&&GAME.chess&&!GAME.chess.outcome){if(!confirm('از بازی خارج شوی؟ این دور در امتیازها ثبت نمی‌شود.'))return;GAME.chess.epoch++}
+ if(GAME.screen==='quiz'&&GAME.quiz&&!GAME.quiz.saved&&!confirm('از کوییز خارج شوی؟ امتیازِ این دور ثبت نمی‌شود.'))return;
+ if(GAME.screen!=='home'){GAME.screen='home';GAME.quiz=null;GAME.chess=null;renderGame();return}
+ GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;const p=$('#vGame');if(p)p.hidden=true;const b=$('#tabbar');if(b)b.hidden=false;S.view='page';setTab('msgs')}
 
 /* ---------- راه‌اندازی ---------- */
 function boot(){
