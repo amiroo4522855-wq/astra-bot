@@ -175,10 +175,13 @@ class TestMobileMenuAndProfile(unittest.TestCase):
         self.assertIn("function votePoll", CHAT_JS)
         self.assertIn("function pollHtml", CHAT_JS)
 
-    def test_twitter_is_locked(self):
+    def test_twitter_is_unlocked(self):
         self.assertIn("i-xlogo", CHAT_HTML)
-        self.assertIn("قفل است", CHAT_JS)
-        self.assertIn("این بخش قفل است", CHAT_JS)
+        self.assertIn('id="twitterRoot"', CHAT_HTML)
+        self.assertIn("window.AstraTwitter.open()", CHAT_JS)
+        self.assertNotIn("این بخش قفل است", CHAT_JS)
+        self.assertTrue((ROOT / "docs" / "twitter.js").exists())
+        self.assertTrue((ROOT / "docs" / "twitter.css").exists())
 
     def test_onboarding_asks_name_then_profile(self):
         self.assertIn('id="onbName"', CHAT_HTML)

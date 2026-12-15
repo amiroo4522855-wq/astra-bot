@@ -81,6 +81,11 @@ MINIAPP_TEXT = env("MINIAPP_TEXT", "پیام‌رسان")
 CHAT_URL = env("CHAT_URL", APP_URL.rstrip("/") + "/chat.html")
 # حالتِ «فقط پیام‌رسان»: منو و دستورهای ربات فقط پیام‌رسان را نشان می‌دهند
 MESSENGER_ONLY = env_bool("MESSENGER_ONLY", True)
+# توییتر: آدرس API روی GitHub Pages فقط در صورت میزبانی جداگانه لازم است.
+TWITTER_API_URL = env("TWITTER_API_URL", "")
+TWITTER_DB_PATH = Path(env("TWITTER_DB_PATH", str(DATA_DIR / "twitter.db")))
+TWITTER_ALLOWED_ORIGINS = env_list("TWITTER_ALLOWED_ORIGINS", "https://amiroo4522855-wq.github.io,https://*.e2b.app")
+TWITTER_NOTIFY_TELEGRAM = env_bool("TWITTER_NOTIFY_TELEGRAM", True)
 
 # تلگرام: توکن از @BotFather تلگرام (قالب: 123456789:AAxxxxxxxx...)
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", "")

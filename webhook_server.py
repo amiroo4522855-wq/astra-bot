@@ -14,10 +14,14 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
 
 from astra import config
 from astra.core.bot import AstraBot
+from astra.core.twitter_http import twitter_request
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(message)s")
 BOT = AstraBot()
@@ -38,6 +42,8 @@ class WebhookHandler(BaseHTTPRequestHandler):
 
     # ------------------------------------------------------------------ #
     def do_POST(self) -> None:                              # noqa: N802
+        if twitter_request(self):
+            return
         if self.path.rstrip("/") != self.path_expected.rstrip("/"):
             self._reply(404, "not found")
             return
@@ -57,7 +63,54 @@ class WebhookHandler(BaseHTTPRequestHandler):
             logging.exception("خطا در پردازش وب‌هوک")
 
     def do_GET(self) -> None:                               # noqa: N802
+        if twitter_request(self):
+            return
+        path = urlsplit(self.path).path
+        if path in ('/twitter', '/twitter.html'):
+            self.send_response(302)
+            self.send_header('Location', '/chat.html?view=twitter')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
+        if path == '/twitter-config.js' and config.TWITTER_API_URL:
+            payload = ('window.ASTRA_TWITTER_API = ' + json.dumps(config.TWITTER_API_URL) + ';\n').encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/javascript; charset=utf-8')
+            self.send_header('Content-Length', str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+        if self._static(path):
+            return
         self._reply(200, "آسترا آماده است ✨")
+
+    def _static(self, path: str) -> bool:
+        if path not in ('/chat.html', '/twitter.css', '/twitter.js', '/twitter-config.js', '/icon.png') and not path.startswith('/assets/'):
+            return False
+        root = (Path(__file__).resolve().parent / 'docs').resolve()
+        target = (root / path.lstrip('/')).resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            return False
+        payload = target.read_bytes()
+        self.send_response(200)
+        self.send_header('Content-Type', mimetypes.guess_type(target.name)[0] or 'application/octet-stream')
+        self.send_header('Content-Length', str(len(payload)))
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.end_headers()
+        self.wfile.write(payload)
+        return True
+
+    def do_PATCH(self) -> None:                             # noqa: N802
+        if not twitter_request(self):
+            self._reply(404, "not found")
+
+    def do_DELETE(self) -> None:                            # noqa: N802
+        if not twitter_request(self):
+            self._reply(404, "not found")
+
+    def do_OPTIONS(self) -> None:                            # noqa: N802
+        if not twitter_request(self):
+            self._reply(404, "not found")
 
     def log_message(self, fmt: str, *args) -> None:         # لاگ خلوت‌تر
         logging.info("%s - %s", self.address_string(), fmt % args)

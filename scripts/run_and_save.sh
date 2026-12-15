@@ -8,7 +8,11 @@ SECONDS_PER_ROUND="${ASTRA_ROUND_SECONDS:-3300}"
 
 for round in $(seq 1 "$ROUNDS"); do
   echo "▶️ دور $round از $ROUNDS"
-  timeout "$SECONDS_PER_ROUND" python -u main.py --platform telegram || true
+  timeout --kill-after=15s "$SECONDS_PER_ROUND" python -u main.py --platform telegram
+  result=$?
+  if [[ $result -ne 0 && $result -ne 124 ]]; then
+    echo "❌ ربات با کد $result متوقف شد؛ لاگ بالا را بررسی کن." >&2
+  fi
 
   git add -f state/astra.db 2>/dev/null || true
   if ! git diff --quiet --cached; then
@@ -18,6 +22,9 @@ for round in $(seq 1 "$ROUNDS"); do
     echo "💾 دیتابیس ذخیره شد"
   else
     echo "💾 تغییری در دیتابیس نبود"
+  fi
+  if [[ $result -ne 0 && $result -ne 124 ]]; then
+    exit "$result"
   fi
 done
 

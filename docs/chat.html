@@ -1117,6 +1117,7 @@ input,textarea{font:inherit}
 .page{min-height:0}
 #vSet .body,#vMe .body{align-content:flex-start}
 </style>
+<link rel="stylesheet" href="./twitter.css">
 </head>
 <body>
 
@@ -1312,7 +1313,7 @@ input,textarea{font:inherit}
   <div class="page" id="vAdmin" hidden></div>
 
   <!-- توییتر -->
-  <div class="page" id="vX" hidden></div>
+  <div class="page" id="vX" hidden><div id="twitterRoot" aria-label="توییتر آسترا"></div></div>
  </div>
 
  <!-- تب‌بارِ پایین -->
@@ -1472,6 +1473,8 @@ input,textarea{font:inherit}
 <input type="file" id="avaFile" accept="image/*" hidden>
 <div class="toast" id="toast"></div>
 
+<script src="./twitter-config.js"></script>
+<script src="./twitter.js"></script>
 <script>
 /* ═════════════════ پیام‌رسان آسترا — نسخهٔ مستقل ═════════════════
    رله: PubNub (نشر + تاریخچه + long-poll لحظه‌ای، CORS باز)
@@ -1787,6 +1790,7 @@ function codeFrom(raw){
  return lower(t)}
 
 async function openChat(code){
+ if(window.AstraTwitter)window.AstraTwitter.close();
  tgBack();
  S.tab='msgs';S.lastChat=lower(code);
  ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
@@ -2263,6 +2267,7 @@ function openChatMenu(){
 
 /* ---------- ناوبری ---------- */
 function showList(){
+ if(window.AstraTwitter)window.AstraTwitter.close();
  if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
  const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
  if(ADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
@@ -2284,10 +2289,11 @@ function showList(){
 
 function tgBack(){
  try{if(!tg||!tg.BackButton)return;
-  if(S.view==='chat')tg.BackButton.show();else tg.BackButton.hide()}catch(e){}}
+  if(S.view==='chat'||S.tab==='x'&&window.AstraTwitter&&window.AstraTwitter.canBack())tg.BackButton.show();else tg.BackButton.hide()}catch(e){}}
 
 function goBack(){
  buzz();
+ if(S.tab==='x'&&window.AstraTwitter&&window.AstraTwitter.back())return;
  if(GAME.open){gameBack();return}
  if(ADM.open){closeAdmin();return}
  if(KADM.open){closeKikaAdmin();return}
@@ -2422,7 +2428,8 @@ function setTab(t,quiet){
  setHdrBack('page');showHdr(false);
  if(t==='set')buildSet();
  if(t==='me')buildMe();
- if(t==='x'){toast('این بخش قفل است');buzz()}
+ if(t==='x'){if(window.AstraTwitter)window.AstraTwitter.open();buzz()}
+ else if(window.AstraTwitter)window.AstraTwitter.close();
  const bar3=$('#tabbar');if(bar3)Array.from(bar3.querySelectorAll('.tab')).forEach(b=>b.classList.toggle('on',b.dataset.tab===t))
  const bar2=$('#tabbar');if(bar2)bar2.hidden=false;
  tgBack();
@@ -3132,9 +3139,7 @@ function openShopItem(id){
 function buildSoonPages(){
  buildSupport();
  buildShop();
- const x=$('#vX');if(x){
-  x.innerHTML='<div class="phead"><button class="ico away" id="pHeadBack" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>توییتر</b></div><div class="body flush" id="xBody"></div>';
-  soonPage('#xBody','i-lock','قفل است','این بخش قفل است.<br>به‌زودی باز می‌شود.')}}
+ if(window.AstraTwitter)window.AstraTwitter.mount($('#twitterRoot'))}
 const CHAT_WALLPAPERS=[
  {id:'plain',name:'ساده',preview:'linear-gradient(145deg,#202631,#111827 58%,#10141c)'},
  {id:'aurora',name:'شفق',preview:'radial-gradient(at 80% 10%,#38bdf8 0,transparent 48%),linear-gradient(145deg,#101827,#22204a)'},
@@ -3576,7 +3581,8 @@ function boot(){
    if(sp.startsWith('mx_'))inv=lower(sp.slice(3))}
  }catch(e){}
 
- if(!S.name){
+ const directTwitter=new URLSearchParams(location.search).get('view')==='twitter'||!!new URLSearchParams(location.search).get('post');
+ if(!S.name&&!directTwitter){
   const onb=$('#onb');onb.hidden=false;
   try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
    if(u&&u.first_name)$('#onbName').value=[u.first_name,u.last_name].filter(Boolean).join(' ')}catch(e){}
@@ -3600,7 +3606,8 @@ function boot(){
   setTimeout(()=>{const i=$('#onbName');if(i)i.focus()},260);
  }else{
   bootTabs();
-  if(inv){showList();openChat(inv)}
+  if(directTwitter){setTab('x')}
+  else if(inv){showList();openChat(inv)}
   else{showList();setTimeout(syncUnread,300)}
  }
  bindAll();

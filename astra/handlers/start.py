@@ -68,6 +68,10 @@ def start(ctx: Context) -> None:
 
     # لینک عمیقِ چت ناشناس: ‎/start a<token>‎
     arg = (ctx.arg or "").strip()
+    if arg.lower() == "twitter":
+        from .chat import open_twitter
+        open_twitter(ctx)
+        return
     if arg.startswith("a") and len(arg) > 6:
         from .anon import join_request
         join_request(ctx, arg[1:])
