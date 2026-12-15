@@ -1118,6 +1118,7 @@ input,textarea{font:inherit}
 #vSet .body,#vMe .body{align-content:flex-start}
 </style>
 <link rel="stylesheet" href="./twitter.css">
+<link rel="stylesheet" href="./assets/games.css">
 </head>
 <body>
 
@@ -1132,6 +1133,7 @@ input,textarea{font:inherit}
 <symbol id="i-check-all" viewBox="0 0 24 24"><path d="M2.5 12.5l4 4 7.5-8.5"/><path d="M11 16.5l1.5 1.5 8-9"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.8" cy="9.8" r="1.5"/><path d="M3.8 17.5l4.6-4.4 3.4 3 3-2.6 5.4 4.6"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0115 0"/></symbol>
@@ -1177,6 +1179,8 @@ input,textarea{font:inherit}
 <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 105.6 6.6"/><path d="M4 4.5v4.2h4.2"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.4 8.4a4.6 4.6 0 01-6.5-6.5l8.8-8.8a3.1 3.1 0 014.4 4.4l-8.6 8.6a1.6 1.6 0 01-2.3-2.3l7.8-7.8"/></symbol>
 <symbol id="i-poll" viewBox="0 0 24 24"><path d="M6.5 19v-6.5"/><path d="M12 19V5.5"/><path d="M17.5 19v-9.5"/><path d="M4 19h16"/></symbol>
+<symbol id="i-dooz" viewBox="0 0 24 24"><path d="M8 3.5v17M16 3.5v17M3.5 8h17M3.5 16h17"/><circle cx="12" cy="12" r="2.1"/><path d="M18 3.5l2 2m0-2l-2 2M4 18l2 2m0-2l-2 2"/></symbol>
+<symbol id="i-words" viewBox="0 0 24 24"><path d="M4 5h16M12 5v14M8 19h8M6 8l-2 3m14-3l2 3"/><path d="M3.5 15.5h3m11 0h3"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6.1 6.5-10.5a6.5 6.5 0 10-13 0C5.5 14.9 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
 <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 2.6l2.6 1.9 3.2-.2.9 3.1 2.5 2-1.4 2.9.9 3.1-3 1.1-2 2.5-3.1-.9-3.1.9-2-2.5-3-1.1.9-3.1L3.3 9.4l2.5-2 .9-3.1 3.2.2z" fill="currentColor" stroke="none"/><path d="M8.6 12.2l2.3 2.3 4.5-4.7" stroke="#fff" stroke-width="2.1" fill="none"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4.2"/><path d="M6 4.6c3.4-1.6 6.4 1.4 9.8-.2v7.4c-3.4 1.6-6.4-1.4-9.8.2z"/></symbol>
@@ -1254,8 +1258,9 @@ input,textarea{font:inherit}
 
   <!-- گیم آسترا -->
   <div class="page" id="vGame" hidden>
-   <div class="phead game-phead"><button class="ico away" id="gameBack" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>گیم آسترا</b><span class="game-live"><i></i>بازی کن</span></div>
+   <div class="phead game-phead"><button class="ico away" id="gameBack" data-back="1" aria-label="بازگشت از گیم"><svg class="ic"><use href="#i-back"/></svg></button><b>گیم آسترا</b><span class="game-live"><i></i>بازی کن</span></div>
    <div class="body flush game-body" id="gameBody"></div>
+   <div class="g-dialog" id="gameConfirm" hidden><div class="g-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="gameConfirmTitle" aria-describedby="gameConfirmText"><h3 id="gameConfirmTitle">خروج از بازی؟</h3><p id="gameConfirmText"></p><div class="g-actions"><button class="g-secondary" id="gameCancel">ادامهٔ بازی</button><button class="g-primary" id="gameAccept">خروج</button></div></div></div>
   </div>
 
   <!-- تنظیمات -->
@@ -1475,6 +1480,9 @@ input,textarea{font:inherit}
 
 <script src="./twitter-config.js"></script>
 <script src="./twitter.js"></script>
+<script src="./assets/games-data.js"></script>
+<script src="./assets/games-engine.js"></script>
+<script src="./assets/games-chess.js"></script>
 <script>
 /* ═════════════════ پیام‌رسان آسترا — نسخهٔ مستقل ═════════════════
    رله: PubNub (نشر + تاریخچه + long-poll لحظه‌ای، CORS باز)
@@ -1795,7 +1803,7 @@ async function openChat(code){
  S.tab='msgs';S.lastChat=lower(code);
  ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const hd0=document.querySelector('.hdr');if(hd0)hd0.hidden=false;
- if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
+ if(typeof GAME!=='undefined'&&GAME.open)gameReset()
  code=lower(code);const ch=addChat(code);
  if(!ch){toast('کدِ گفتگو معتبر نیست');return}
  S.cur={c:ch.c,n:ch.n};S.view='chat';S.mode='chat';S.ackTs=0;S.ackT=0;S.ackAt=0;S.reply=null;
@@ -1835,7 +1843,7 @@ function status(t,on){const s=$('#hSub'),d=$('#hDot');if(s)s.textContent=t;if(d)
 function pinHtml(kind){
  const isShop=kind==='shop',isGame=kind==='game';
  const t=isShop?'شاپ آسترا':(isGame?'گیم آسترا':'پشتیبانی آسترا');
- const sub=isShop?'KIKA SHOP · فروشگاهِ فعال':(isGame?'شطرنج · کوییز':'پاسخ‌گویی رسمی · تا ۲۴ ساعت');
+ const sub=isShop?'KIKA SHOP · فروشگاهِ فعال':(isGame?'شطرنج · کوییز · دوز · چینش کلمات':'پاسخ‌گویی رسمی · تا ۲۴ ساعت');
  const ic=isShop?'i-bag':(isGame?'i-spark':'i-life');
  const cl='pin '+(isShop?'shop':(isGame?'game':'sup'));
  const badge=isShop?'رسمی':(isGame?'بازی کن':'پاسخ‌گو');
@@ -2035,7 +2043,7 @@ const ADMIN_CODE='2233S';
 let ADM={open:false,items:[],sig:'',replyTo:null};
 
 function openAdmin(){
- if(GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
+ if(GAME.open)gameReset()
  const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
  KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
  ADM.open=true;ADM.items=[];ADM.sig='';ADM.replyTo=null;
@@ -2268,7 +2276,7 @@ function openChatMenu(){
 /* ---------- ناوبری ---------- */
 function showList(){
  if(window.AstraTwitter)window.AstraTwitter.close();
- if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
+ if(typeof GAME!=='undefined'&&GAME.open)gameReset()
  const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
  if(ADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
   const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
@@ -2289,7 +2297,7 @@ function showList(){
 
 function tgBack(){
  try{if(!tg||!tg.BackButton)return;
-  if(S.view==='chat'||S.tab==='x'&&window.AstraTwitter&&window.AstraTwitter.canBack())tg.BackButton.show();else tg.BackButton.hide()}catch(e){}}
+  if(S.view==='chat'||typeof GAME!=='undefined'&&GAME.open||S.tab==='x'&&window.AstraTwitter&&window.AstraTwitter.canBack())tg.BackButton.show();else tg.BackButton.hide()}catch(e){}}
 
 function goBack(){
  buzz();
@@ -2403,7 +2411,7 @@ function setHdrBack(mode){           /* 'chat' | 'page' | 'list' */
  b.style.transform=(mode==='page')?'scaleX(-1)':''}
 
 function setTab(t,quiet){
- if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
+ if(typeof GAME!=='undefined'&&GAME.open)gameReset()
  const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
  if(ADM.open||KADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
   KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
@@ -2447,12 +2455,14 @@ function soonPage(host,icon,title,txt){
   +'</div>'}
 
 function openSoon(kind){
+ if(typeof GAME!=='undefined'&&GAME.open)gameReset();
  const map={support:'vSupport',shop:'vShop'};
  const id=map[kind]||'vSupport';
  S.view='page';
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;
  ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(x=>{const el=$('#'+x);if(el)el.hidden=true});
  const el=$('#'+id);if(el)el.hidden=false;
+ const bar=$('#tabbar');if(bar)bar.hidden=false;
  showHdr(false);
  const p=el&&el.querySelector('.phead b');if(p)p.textContent=kind==='shop'?'شاپ آسترا':'پشتیبانی';
  tgBack()}
@@ -2705,6 +2715,7 @@ function kikaNorm(e){
 
 /* ---------- صفحهٔ آگهی‌ها ---------- */
 async function openKika(){
+ if(typeof GAME!=='undefined'&&GAME.open)gameReset();
  const el=$('#vKika');if(!el)return;
  ['vList','vChat','vShop','vSupport','vSet','vMe','vX','vProf','vSupChat','vAdmin'].forEach(id=>{
   const x=$('#'+id);if(x)x.hidden=true});
@@ -2773,6 +2784,7 @@ function kikaCard(a,i){
 /* ---------- صفحهٔ آگهی ---------- */
 let AD_CUR=null;
 async function openAd(id){
+ if(typeof GAME!=='undefined'&&GAME.open)gameReset();
  const a=KADS.find(x=>x.i===id);if(!a)return;
  AD_CUR=a;
  S.lastChat=null;
@@ -2864,6 +2876,7 @@ async function kikaOpenFromChat(id){
 let KADM={open:false,editing:null,imgs:[],step:'list'};
 
 function openKikaAdmin(){
+ if(typeof GAME!=='undefined'&&GAME.open)gameReset();
  ADM.open=false;ADM.items=[];ADM.replyTo=null;
  KADM.open=true;KADM.editing=null;KADM.imgs=[];KADM.step='list';
  ['vList','vChat','vShop','vSupport','vGame','vSet','vMe','vX','vProf','vSupChat','vAdmin','vKika','vAd'].forEach(id=>{
@@ -3281,77 +3294,50 @@ function paintBadge(){
  const u=totalUnread();
  if(u){b.textContent=fa(u);b.hidden=false}else{b.hidden=true}}
 
-/* ═══════════════ گیم آسترا: شطرنج، کوییز و امتیازها ═══════════════ */
+/* ═══════════════ گیم آسترا: شطرنج، کوییز، دوز و چینش کلمات ═══════════════ */
 const GAME_STATS_KEY='ax_game_stats';
-const GAME={open:false,screen:'home',level:'medium',quiz:null,chess:null,stats:null};
+const GAME={open:false,screen:'home',level:'medium',quiz:null,chess:null,dooz:null,words:null,stats:null,quizSize:10,doozMode:'bot',doozLevel:'medium',wordMode:'letters',timers:{chess:null,dooz:null},confirm:null};
+const GAME_ENGINE=window.AstraGameEngine;
+const GAME_DATA=window.AstraGameData;
+const GAME_CATEGORIES=GAME_DATA.categories;
+const GAME_MIX=GAME_ENGINE.quizCategory(GAME_CATEGORIES,'mix');
 const GAME_LEVELS=[
  {id:'easy',name:'آسان',desc:'حرکت‌های ساده؛ مناسبِ شروع و تمرین',mark:'آرام'},
  {id:'medium',name:'متوسط',desc:'حریفِ حسابگرتر با انتخاب‌های متعادل',mark:'متعادل'},
  {id:'hard',name:'چالشی',desc:'چند حرکتِ جلوتر را هم بررسی می‌کند',mark:'چالشی'}
 ];
-const GAME_CATEGORIES=[
- {id:'general',name:'دانشِ عمومی',desc:'سؤال‌های کوتاه از دانستنی‌های روزمره',icon:'i-spark',q:[
-  {q:'بزرگ‌ترین اقیانوسِ زمین کدام است؟',o:['اقیانوسِ آرام','اقیانوسِ اطلس','اقیانوسِ هند','اقیانوسِ منجمدِ شمالی'],a:0},
-  {q:'کدام سیاره به حلقه‌هایش معروف است؟',o:['مریخ','زحل','زهره','عطارد'],a:1},
-  {q:'نزدیک‌ترین ستاره به زمین چیست؟',o:['شباهنگ','خورشید','قطبی','نسر واقع'],a:1},
-  {q:'پایتختِ فرانسه کدام شهر است؟',o:['لیون','مارسی','پاریس','نیس'],a:2},
-  {q:'یک هفته چند روز دارد؟',o:['پنج','شش','هفت','هشت'],a:2},
-  {q:'بیشترین سهمِ هوای زمین را کدام گاز دارد؟',o:['اکسیژن','نیتروژن','دی‌اکسید کربن','هیدروژن'],a:1}
- ]},
- {id:'science',name:'علم و طبیعت',desc:'بدن، فضا و پدیده‌های طبیعی',icon:'i-palette',q:[
-  {q:'فرمولِ شیمیاییِ آب چیست؟',o:['CO₂','O₂','H₂O','NaCl'],a:2},
-  {q:'کدام اندام خون را در بدن به جریان می‌اندازد؟',o:['ریه','کبد','قلب','معده'],a:2},
-  {q:'کدام سیاره به «سیارهٔ سرخ» مشهور است؟',o:['مشتری','مریخ','نپتون','زهره'],a:1},
-  {q:'گیاهان در فتوسنتز بیشتر کدام گاز را جذب می‌کنند؟',o:['اکسیژن','نیتروژن','دی‌اکسید کربن','هلیوم'],a:2},
-  {q:'واحدِ اندازه‌گیریِ جریانِ الکتریکی چیست؟',o:['ولت','آمپر','اهم','وات'],a:1},
-  {q:'در منظومهٔ شمسی چند سیاره شناخته‌شده داریم؟',o:['هفت','هشت','نه','ده'],a:1}
- ]},
- {id:'geography',name:'جغرافیا',desc:'کشورها، شهرها و طبیعتِ زمین',icon:'i-globe',q:[
-  {q:'توکیو پایتختِ کدام کشور است؟',o:['چین','ژاپن','کرهٔ جنوبی','تایلند'],a:1},
-  {q:'بلندترین قلهٔ جهان از سطحِ دریا کدام است؟',o:['دماوند','کی۲','اورست','آکونکاگوا'],a:2},
-  {q:'صحرای بزرگِ آفریقا در کدام قاره قرار دارد؟',o:['آسیا','آفریقا','آمریکای جنوبی','استرالیا'],a:1},
-  {q:'پایتختِ کانادا کدام شهر است؟',o:['تورنتو','ونکوور','اتاوا','مونترآل'],a:2},
-  {q:'خطِ استوا زمین را به کدام دو نیم‌کره تقسیم می‌کند؟',o:['شرقی و غربی','شمالی و جنوبی','خشک و مرطوب','گرم و سرد'],a:1},
-  {q:'رود آمازون بیشتر در کدام قاره جریان دارد؟',o:['آفریقا','آسیا','آمریکای جنوبی','اروپا'],a:2}
- ]},
- {id:'sport',name:'ورزش',desc:'قانون‌ها و دانستنی‌های ورزشی',icon:'i-up',q:[
-  {q:'هر تیم فوتبال در شروعِ بازی چند بازیکن در زمین دارد؟',o:['۹','۱۰','۱۱','۱۲'],a:2},
-  {q:'هر تیم بسکتبال چند بازیکن را هم‌زمان در زمین دارد؟',o:['چهار','پنج','شش','هفت'],a:1},
-  {q:'مسابقهٔ ویمبلدون مربوط به کدام ورزش است؟',o:['گلف','تنیس','راگبی','کریکت'],a:1},
-  {q:'نمادِ حلقه‌های المپیک چند حلقه دارد؟',o:['چهار','پنج','شش','هفت'],a:1},
-  {q:'مسافتِ رسمیِ ماراتن چقدر است؟',o:['۲۱٫۱ کیلومتر','۳۵ کیلومتر','۴۲٫۱۹۵ کیلومتر','۵۰ کیلومتر'],a:2},
-  {q:'هر تیم والیبال چند بازیکن در زمین دارد؟',o:['پنج','شش','هفت','هشت'],a:1}
- ]},
- {id:'culture',name:'فرهنگ و ادبیات',desc:'کتاب، هنر و رسم‌های آشنا',icon:'i-file',q:[
-  {q:'سرایندهٔ شاهنامه کیست؟',o:['سعدی','فردوسی','حافظ','مولانا'],a:1},
-  {q:'آرامگاهِ حافظ در کدام شهر است؟',o:['شیراز','یزد','تبریز','همدان'],a:0},
-  {q:'تابلوی «مونالیزا» اثرِ کدام هنرمند است؟',o:['ون‌گوگ','میکل‌آنژ','لئوناردو داوینچی','پیکاسو'],a:2},
-  {q:'نمایشنامهٔ «هملت» را چه کسی نوشته است؟',o:['چارلز دیکنز','ویلیام شکسپیر','جین آستن','اسکار وایلد'],a:1},
-  {q:'نوروز با آغازِ کدام فصل همراه است؟',o:['تابستان','پاییز','زمستان','بهار'],a:3},
-  {q:'آرامگاهِ سعدی نیز در کدام شهر قرار دارد؟',o:['شیراز','اصفهان','کرمان','قزوین'],a:0}
- ]},
- {id:'tech',name:'فناوری',desc:'رایانه، اینترنت و ابزارهای دیجیتال',icon:'i-gear',q:[
-  {q:'HTML بیشتر برای چه کاری استفاده می‌شود؟',o:['ساختاردهیِ صفحهٔ وب','ویرایشِ عکس','فشرده‌سازیِ فایل','مدیریتِ برق'],a:0},
-  {q:'هر بایت معمولاً چند بیت دارد؟',o:['چهار','هشت','شانزده','سی‌ودو'],a:1},
-  {q:'CPU در رایانه چه نقشی دارد؟',o:['پردازشِ دستورها','نمایشِ تصویر','ذخیرهٔ دائمیِ فایل','پخشِ صدا'],a:0},
-  {q:'بلوتوث برای چه نوع ارتباطی به‌کار می‌رود؟',o:['ارتباطِ بی‌سیمِ نزدیک‌برد','پخشِ تلویزیونی','چاپِ کاغذی','ذخیرهٔ ابری'],a:0},
-  {q:'چه کسی از چهره‌های اصلیِ ابداعِ وبِ جهان‌گستر (WWW) بود؟',o:['تیم برنرز-لی','آلن تورینگ','استیو وزنیاک','گریس هاپر'],a:0},
-  {q:'میان‌برِ رایجِ کپی در ویندوز کدام است؟',o:['Ctrl + V','Ctrl + X','Ctrl + C','Ctrl + Z'],a:2}
- ]}
+const DOOZ_LEVELS=[
+ {id:'easy',name:'آسان',desc:'حریف آرام؛ برای یادگیری و تمرین',mark:'آرام'},
+ {id:'medium',name:'متوسط',desc:'بعضی فرصت‌ها را می‌بیند؛ گاهی اشتباه می‌کند',mark:'متعادل'},
+ {id:'hard',name:'حرفه‌ای',desc:'تمام فرصت‌ها را بررسی می‌کند؛ شکست‌ناپذیر',mark:'چالشی'}
 ];
+const WORD_MODES=[{id:'letters',name:'چینش حروف',desc:'با حروفِ به‌هم‌ریخته یک کلمه بساز',icon:'i-words'},{id:'sentences',name:'چینش جمله',desc:'کلمات را به ترتیبِ درست بچین',icon:'i-file'}];
+const QUIZ_SIZES=[5,10,15];
+let CHESS_WORKER=null,CHESS_JOB=null,CHESS_JOB_ID=0;
+function chessStopWorker(){if(CHESS_JOB&&CHESS_JOB.timer!=null)clearTimeout(CHESS_JOB.timer);CHESS_JOB=null;if(CHESS_WORKER){try{CHESS_WORKER.terminate()}catch(e){}CHESS_WORKER=null}}
+function chessWorkerPick(pos,level,done){
+ if(level==='easy'){done(chessAiPick(pos,level));return}
+ if(!window.Worker){setTimeout(()=>done(chessAiPick(pos,level)),0);return}
+ try{
+  if(!CHESS_WORKER){CHESS_WORKER=new Worker('./assets/games-chess.js');CHESS_WORKER.onmessage=e=>{const data=e.data||{},job=CHESS_JOB;if(!job||data.id!==job.id)return;clearTimeout(job.timer);CHESS_JOB=null;if(data.error)job.fallback();else job.done(data.move)};CHESS_WORKER.onerror=()=>{const job=CHESS_JOB;chessStopWorker();if(job)job.fallback()}}
+  if(CHESS_JOB&&CHESS_JOB.timer!=null)clearTimeout(CHESS_JOB.timer);const id=++CHESS_JOB_ID;const fallback=()=>{if(CHESS_JOB&&CHESS_JOB.id===id){clearTimeout(CHESS_JOB.timer);CHESS_JOB=null}setTimeout(()=>done(chessAiPick(pos,level)),0)};const job={id,done,fallback,timer:null};CHESS_JOB=job;job.timer=setTimeout(()=>{chessStopWorker();fallback()},2500);CHESS_WORKER.postMessage({id,pos,level});
+ }catch(e){chessStopWorker();setTimeout(()=>done(chessAiPick(pos,level)),0)}
+}
 const GAME_PIECES={K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn',k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
 const GAME_PIECE_NAMES={K:'شاهِ سفید',Q:'وزیرِ سفید',R:'رخِ سفید',B:'فیلِ سفید',N:'اسبِ سفید',P:'سربازِ سفید',k:'شاهِ سیاه',q:'وزیرِ سیاه',r:'رخِ سیاه',b:'فیلِ سیاه',n:'اسبِ سیاه',p:'سربازِ سیاه'};
-function gameStatsLoad(){
- const d={points:0,quizPlayed:0,quizBest:0,quizCorrect:0,chessPlayed:0,chessWins:0,chessDraws:0,chessLosses:0,categoryBest:{}};
- try{const x=JSON.parse(localStorage.getItem(GAME_STATS_KEY)||'null');if(!x||typeof x!=='object')return d;
-  Object.keys(d).forEach(k=>{if(k==='categoryBest')return;d[k]=Math.max(0,Number(x[k])||0)});
-  d.categoryBest=x.categoryBest&&typeof x.categoryBest==='object'?x.categoryBest:{};return d}catch(e){return d}}
+function gameStatsLoad(){try{return GAME_ENGINE.stats(JSON.parse(localStorage.getItem(GAME_STATS_KEY)||'null'))}catch(e){return GAME_ENGINE.stats(null)}}
 function gameStatsSave(){try{localStorage.setItem(GAME_STATS_KEY,JSON.stringify(GAME.stats||gameStatsLoad()))}catch(e){}}
-function gameShuf(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x}
-function gameCat(id){return GAME_CATEGORIES.find(x=>x.id===id)||GAME_CATEGORIES[0]}
+function gameShuf(a){return GAME_ENGINE.shuffle(a)}
+function gameCat(id){return GAME_ENGINE.quizCategory(GAME_CATEGORIES,id)}
+function gameClearTimers(){for(const key of Object.keys(GAME.timers)){if(GAME.timers[key]!=null)clearTimeout(GAME.timers[key]);GAME.timers[key]=null}chessStopWorker()}
+function gameReset(){gameClearTimers();gameCloseConfirm();GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;GAME.dooz=null;GAME.words=null;const page=$('#vGame');if(page)page.hidden=true;const bar=$('#tabbar');if(bar)bar.classList.remove('game-on')}
+function gameCloseConfirm(){const el=$('#gameConfirm');if(el)el.hidden=true;GAME.confirm=null;const focus=GAME.confirmFocus;GAME.confirmFocus=null;if(focus&&focus.isConnected&&typeof focus.focus==='function')focus.focus()}
+function gameAsk(message,action,title='خروج از بازی؟'){const el=$('#gameConfirm');if(!el){action();return}if(GAME.confirm)return;GAME.confirmFocus=document.activeElement;GAME.confirm=action;$('#gameConfirmTitle').textContent=title;$('#gameConfirmText').textContent=message;el.hidden=false;el.onclick=e=>{if(e.target===el)gameCloseConfirm()};const accept=$('#gameAccept'),cancel=$('#gameCancel');accept.textContent=title==='پایانِ بازی؟'?'پایانِ بازی':title==='شروعِ دوباره؟'?'شروعِ دوباره':'خروج';accept.onclick=()=>{const fn=GAME.confirm;gameCloseConfirm();if(fn)fn()};cancel.onclick=gameCloseConfirm;cancel.focus()}
+function gameWireBack(){const host=$('#gameBody');if(host)host.querySelectorAll('[data-game-back]').forEach(x=>x.onclick=gameBack)}
+function gameScreen(screen){GAME.screen=screen;renderGame();const h=$('#gameBody');if(h)h.scrollTop=0}
 function openGame(){
- GAME.open=true;GAME.screen='home';GAME.stats=gameStatsLoad();GAME.chess=null;GAME.quiz=null;
- S.view='page';S.mode='list';S.cur=null;
+ gameReset();GAME.open=true;GAME.screen='home';GAME.stats=gameStatsLoad();
+ S.view='page';S.mode='list';S.cur=null;S.tab='msgs';
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;$('#replyBar').hidden=true;
  ['vSupport','vShop','vSet','vMe','vX','vKika','vAd','vGame','vSupChat','vProf','vAdmin'].forEach(id=>{const e=$('#'+id);if(e)e.hidden=true});
  const page=$('#vGame');if(page)page.hidden=false;
@@ -3361,8 +3347,8 @@ function openGame(){
  buildGame();tgBack()}
 function buildGame(){GAME.stats=GAME.stats||gameStatsLoad();renderGame()}
 function renderGame(){
- const host=$('#gameBody');if(!host)return;
- const playing=GAME.screen==='chess'||GAME.screen==='quiz';
+ const host=$('#gameBody');if(!host||!GAME.open)return;
+ const playing=['chess','quiz','dooz','words'].includes(GAME.screen);
  const bar=$('#tabbar');if(bar)bar.hidden=playing;
  if(GAME.screen==='home')renderGameHome();
  else if(GAME.screen==='chess-setup')renderChessSetup();
@@ -3370,125 +3356,61 @@ function renderGame(){
  else if(GAME.screen==='quiz-setup')renderQuizSetup();
  else if(GAME.screen==='quiz')renderQuiz();
  else if(GAME.screen==='quiz-result')renderQuizResult();
+ else if(GAME.screen==='dooz-setup')renderDoozSetup();
+ else if(GAME.screen==='dooz')renderDooz();
+ else if(GAME.screen==='words-setup')renderWordsSetup();
+ else if(GAME.screen==='words')renderWords();
+ else if(GAME.screen==='words-result')renderWordsResult();
  else if(GAME.screen==='scores')renderGameScores();
+ tgBack();
 }
 function renderGameHome(){
  const h=$('#gameBody'),s=GAME.stats||gameStatsLoad();
  h.innerHTML=`<main class="game-root">
   <section class="g-hero"><div class="g-brand"><span class="g-brand-ic"><svg class="ic"><use href="#i-spark"/></svg></span><div><h1 class="g-title">گیم آسترا</h1><p class="g-sub">چند دقیقه فکر، رقابت و سرگرمی</p></div></div>
-   <div class="g-hero-foot"><span class="g-chip">بازی‌های کوتاه</span><span class="g-chip">امتیازِ شخصی</span><span class="g-chip">بدونِ دانلود</span></div></section>
-  <section class="g-stats"><div class="g-panel g-stat"><b>${fa(s.points)}</b><em>امتیازِ کل</em></div><div class="g-panel g-stat"><b>${fa(s.quizPlayed+s.chessPlayed)}</b><em>بازی‌شده</em></div><div class="g-panel g-stat"><b>${fa(s.chessWins)}</b><em>بردِ شطرنج</em></div></section>
+   <div class="g-hero-foot"><span class="g-chip">۴ بازیِ فعال</span><span class="g-chip">امتیازِ شخصی</span><span class="g-chip">بدونِ دانلود</span></div></section>
+  <section class="g-stats"><div class="g-panel g-stat"><b>${fa(s.points)}</b><em>امتیازِ کل</em></div><div class="g-panel g-stat"><b>${fa(s.quizPlayed+s.chessPlayed+s.doozPlayed+s.wordPlayed)}</b><em>بازی‌شده</em></div><div class="g-panel g-stat"><b>${fa(s.chessWins+s.doozWins)}</b><em>بردِ بازی‌ها</em></div></section>
   <div class="g-sec"><svg class="ic"><use href="#i-spark"/></svg> بازی‌ها</div>
   <div class="g-cards">
-   <button class="g-card chess" id="gameChess"><span class="g-card-ic"><svg class="ic"><use href="#i-crown"/></svg></span><b>شطرنج</b><em>یک بازیِ دونفره با حریفِ کامپیوتری؛ سطحش را خودت انتخاب کن.</em><span class="g-tag">۳ سطحِ بازی</span></button>
-   <button class="g-card quiz" id="gameQuiz"><span class="g-card-ic"><svg class="ic"><use href="#i-poll"/></svg></span><b>کوییزِ چهارگزینه‌ای</b><em>از موضوع‌های مختلف انتخاب کن، جواب بده و امتیاز جمع کن.</em><span class="g-tag">۶ دسته‌بندی</span></button>
-   <button class="g-card shop" id="gameStore"><span class="g-card-ic"><svg class="ic"><use href="#i-bag"/></svg></span><b>فروشگاهِ بازی</b><em>بازی‌ها و آیتم‌های تازه در راه‌اند.</em><span class="g-tag">به‌زودی</span></button>
-   <button class="g-card" id="gameScores"><span class="g-card-ic" style="background:rgba(245,158,11,.12);color:#fcd34d"><svg class="ic"><use href="#i-verified"/></svg></span><b>امتیازها</b><em>امتیازِ کوییز و نتیجه‌های شطرنجت را ببین.</em><span class="g-tag">${fa(s.points)} امتیاز</span></button>
+   <button class="g-card chess" id="gameChess"><span class="g-card-ic"><svg class="ic"><use href="#i-crown"/></svg></span><b>شطرنج</b><em>با حریفِ کامپیوتری بازی کن و سطحش را خودت انتخاب کن.</em><span class="g-tag">۳ سطحِ بازی</span></button>
+   <button class="g-card quiz" id="gameQuiz"><span class="g-card-ic"><svg class="ic"><use href="#i-poll"/></svg></span><b>کوییزِ چهارگزینه‌ای</b><em>از موضوع‌های مختلف انتخاب کن و به پرسش‌ها پاسخ بده.</em><span class="g-tag">${fa(GAME_CATEGORIES.length)} دسته · ${fa(GAME_MIX.q.length)} پرسش</span></button>
+   <button class="g-card dooz" id="gameDooz"><span class="g-card-ic"><svg class="ic"><use href="#i-dooz"/></svg></span><b>دوز</b><em>سه علامت در یک خط؛ با ربات یا دونفره روی یک دستگاه.</em><span class="g-tag">تک‌نفره و دونفره</span></button>
+   <button class="g-card words" id="gameWords"><span class="g-card-ic"><svg class="ic"><use href="#i-words"/></svg></span><b>چینش کلمات</b><em>حروف به‌هم‌ریخته را بچین یا جملهٔ درست را بساز.</em><span class="g-tag">حروف و جمله</span></button>
+   <button class="g-card scores" id="gameScores"><span class="g-card-ic"><svg class="ic"><use href="#i-verified"/></svg></span><span class="g-score-copy"><b>امتیازها</b><em>کارنامه و بهترین نتیجهٔ همهٔ بازی‌ها</em></span><span class="g-tag">${fa(s.points)} امتیاز</span></button>
   </div>
   <div class="g-sec"><svg class="ic"><use href="#i-info"/></svg> همه‌چیز آمادهٔ بازی است</div>
-  <div class="g-panel" style="padding:12px 13px;color:#9ba5b4;font-size:10.7px;line-height:1.9">امتیازها روی همین دستگاه نگه‌داری می‌شوند. بازیِ شطرنج تک‌نفره است و حریف بر اساس سطحی که انتخاب می‌کنی حرکت می‌کند.</div>
+  <div class="g-panel" style="padding:12px 13px;color:#9ba5b4;font-size:10.7px;line-height:1.9">امتیازها روی همین دستگاه نگه‌داری می‌شوند. بازی‌ها بدون نیاز به سرورِ بازی اجرا می‌شوند.</div>
  </main>`;
- $('#gameChess').onclick=()=>{GAME.screen='chess-setup';renderGame()};
- $('#gameQuiz').onclick=()=>{GAME.screen='quiz-setup';renderGame()};
- $('#gameScores').onclick=()=>{GAME.screen='scores';renderGame()};
- $('#gameStore').onclick=()=>{toast('فروشگاهِ بازی فعلاً به‌زودی اضافه می‌شود')};
+ $('#gameChess').onclick=()=>gameScreen('chess-setup');$('#gameQuiz').onclick=()=>gameScreen('quiz-setup');$('#gameDooz').onclick=()=>gameScreen('dooz-setup');$('#gameWords').onclick=()=>gameScreen('words-setup');$('#gameScores').onclick=()=>gameScreen('scores');
 }
-function gameHead(title,sub){return `<div class="g-screen-head"><button class="g-back" data-game-back aria-label="بازگشت"><svg class="ic"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><h2 class="g-screen-title">${title}</h2><p class="g-screen-sub">${sub||''}</p></div></div>`}
+function gameHead(title,sub){return `<div class="g-screen-head"><button class="g-back" data-game-back aria-label="بازگشت"><svg class="ic"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><h2 class="g-screen-title">${esc(title)}</h2><p class="g-screen-sub">${esc(sub||'')}</p></div></div>`}
 function renderChessSetup(){
  const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('شطرنج','سطحِ بازی را انتخاب کن')}
   <div class="g-sec"><svg class="ic"><use href="#i-crown"/></svg> حریفِ کامپیوتری</div>
-  <div class="g-levels">${GAME_LEVELS.map(x=>`<button class="g-level ${GAME.level===x.id?'sel':''}" data-level="${x.id}"><span class="g-round">${GAME.level===x.id?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-level-mark">${x.mark}</span></button>`).join('')}</div>
-  <div class="g-panel" style="padding:12px;margin-top:12px;font-size:10.5px;line-height:1.9;color:#9ba5b4">تو با مهره‌های سفید شروع می‌کنی. برای حرکت، مهره و سپس خانهٔ مقصد را لمس کن.</div>
+  <div class="g-levels">${GAME_LEVELS.map(x=>`<button class="g-level ${GAME.level===x.id?'sel':''}" data-level="${x.id}" aria-pressed="${GAME.level===x.id}"><span class="g-round">${GAME.level===x.id?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-level-mark">${x.mark}</span></button>`).join('')}</div>
+  <div class="g-panel g-info">تو با مهره‌های سفید شروع می‌کنی. برای حرکت، مهره و سپس خانهٔ مقصد را لمس کن.</div>
   <div class="g-actions"><button class="g-secondary" data-game-back>بازگشت</button><button class="g-primary" id="chessStart"><svg class="ic"><use href="#i-play"/></svg> شروعِ بازی</button></div>
  </main>`;
- $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
- $$('[data-level]').forEach(x=>x.onclick=()=>{GAME.level=x.dataset.level;renderChessSetup()});
- $('#chessStart').onclick=startChess}
-function chessParseSquare(s){if(!s||s==='-')return -1;const f='abcdefgh'.indexOf(s[0]);const r=8-Number(s[1]);return f<0||r<0||r>7?-1:r*8+f}
-function chessSquareName(i){return 'abcdefgh'[i%8]+String(8-Math.floor(i/8))}
-function chessParseFen(fen){
- const parts=String(fen).split(/\s+/),rows=(parts[0]||'').split('/');if(rows.length!==8)throw Error('bad FEN');
- const b=[];for(const row of rows){for(const c of row){if(/[1-8]/.test(c)){for(let i=0;i<Number(c);i++)b.push(null)}else b.push(c)}}
- if(b.length!==64)throw Error('bad board');
- return {b,turn:parts[1]==='b'?'b':'w',castling:parts[2]&&parts[2]!=='-'?parts[2]:'',ep:chessParseSquare(parts[3]),half:Number(parts[4])||0,full:Number(parts[5])||1}}
-function chessInitial(){return chessParseFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1')}
-function chessColor(p){return !p?null:(p===p.toUpperCase()?'w':'b')}
-function chessInside(r,c){return r>=0&&r<8&&c>=0&&c<8}
-function chessIsAttacked(pos,sq,by){
- const b=pos.b,r=Math.floor(sq/8),c=sq%8;
- const pawnRow=r+(by==='w'?1:-1);for(const dc of [-1,1])if(chessInside(pawnRow,c+dc)){const p=b[pawnRow*8+c+dc];if(p===(by==='w'?'P':'p'))return true}
- for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])if(chessInside(r+dr,c+dc)){const p=b[(r+dr)*8+c+dc];if(p===(by==='w'?'N':'n'))return true}
- for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc){if(chessInside(r+dr,c+dc)){const p=b[(r+dr)*8+c+dc];if(p===(by==='w'?'K':'k'))return true}}
- const rays=[[-1,-1,'b'],[-1,1,'b'],[1,-1,'b'],[1,1,'b'],[-1,0,'r'],[1,0,'r'],[0,-1,'r'],[0,1,'r']];
- for(const [dr,dc,type] of rays){let rr=r+dr,cc=c+dc,d=1;while(chessInside(rr,cc)){const p=b[rr*8+cc];if(p){if(chessColor(p)===by){const t=p.toLowerCase();if(t==='q'||t===type||(d===1&&t==='k'))return true}break}rr+=dr;cc+=dc;d++}}
- return false}
-function chessInCheck(pos,color){const king=color==='w'?'K':'k',sq=pos.b.indexOf(king);return sq<0||chessIsAttacked(pos,sq,color==='w'?'b':'w')}
-function chessPushPawn(out,from,to,color,extra){const last=color==='w'?0:7;if(Math.floor(to/8)===last){for(const promo of ['q','r','b','n'])out.push({from,to,promo,...(extra||{})})}else out.push({from,to,...(extra||{})})}
-function chessPseudo(pos,color){
- const b=pos.b,out=[],dirsB=[[-1,-1],[-1,1],[1,-1],[1,1]],dirsR=[[-1,0],[1,0],[0,-1],[0,1]],dirsN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
- for(let from=0;from<64;from++){const p=b[from];if(!p||chessColor(p)!==color)continue;const type=p.toLowerCase(),r=from>>3,c=from&7;
-  if(type==='p'){const d=color==='w'?-1:1,one=(r+d)*8+c,start=color==='w'?6:1;if(chessInside(r+d,c)&&!b[one]){chessPushPawn(out,from,one,color);const two=(r+2*d)*8+c;if(r===start&&!b[two])out.push({from,to:two})}
-   for(const dc of [-1,1])if(chessInside(r+d,c+dc)){const to=(r+d)*8+c+dc,target=b[to];if(target&&chessColor(target)!==color)chessPushPawn(out,from,to,color);else if(to===pos.ep)out.push({from,to,ep:true})}}
-  else if(type==='n'){for(const [dr,dc] of dirsN)if(chessInside(r+dr,c+dc)){const to=(r+dr)*8+c+dc;if(!b[to]||chessColor(b[to])!==color)out.push({from,to})}}
-  else if(type==='k'){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc){if(chessInside(r+dr,c+dc)){const to=(r+dr)*8+c+dc;if(!b[to]||chessColor(b[to])!==color)out.push({from,to})}}
-   const base=color==='w'?60:4,enemy=color==='w'?'b':'w';if(from===base&&!chessInCheck(pos,color)){
-    const kRight=color==='w'?'K':'k',qRight=color==='w'?'Q':'q',rookK=color==='w'?'R':'r',rookQ=rookK,kingPath=color==='w'?[61,62]:[5,6],queenPath=color==='w'?[59,58,57]:[3,2,1];
-    if(pos.castling.includes(kRight)&&b[color==='w'?63:7]===rookK&&kingPath.every(i=>!b[i])&&!chessIsAttacked(pos,kingPath[0],enemy)&&!chessIsAttacked(pos,kingPath[1],enemy))out.push({from,to:base+2,castle:'K'});
-    if(pos.castling.includes(qRight)&&b[color==='w'?56:0]===rookQ&&queenPath.every(i=>!b[i])&&!chessIsAttacked(pos,queenPath[0],enemy)&&!chessIsAttacked(pos,queenPath[1],enemy))out.push({from,to:base-2,castle:'Q'})}}
-  else{const dirs=type==='b'?dirsB:(type==='r'?dirsR:dirsB.concat(dirsR));for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(chessInside(rr,cc)){const to=rr*8+cc;if(!b[to])out.push({from,to});else{if(chessColor(b[to])!==color)out.push({from,to});break}rr+=dr;cc+=dc}}}
- }
- return out}
-function chessApply(pos,m){
- const b=pos.b.slice(),p=b[m.from],color=chessColor(p),captured=m.ep?b[m.to+(color==='w'?8:-8)]:b[m.to];b[m.from]=null;
- if(m.ep)b[m.to+(color==='w'?8:-8)]=null;
- let moved=p;if(m.promo)moved=color==='w'?m.promo.toUpperCase():m.promo;b[m.to]=moved;
- if(m.castle){if(m.castle==='K'){const rookFrom=color==='w'?63:7,rookTo=m.to-1;b[rookTo]=b[rookFrom];b[rookFrom]=null}else{const rookFrom=color==='w'?56:0,rookTo=m.to+1;b[rookTo]=b[rookFrom];b[rookFrom]=null}}
- let rights=pos.castling;
- const clear=x=>{rights=rights.replace(x,'')};
- if(p==='K'){clear('K');clear('Q')}if(p==='k'){clear('k');clear('q')}
- if(m.from===63||m.to===63&&captured==='R')clear('K');if(m.from===56||m.to===56&&captured==='R')clear('Q');
- if(m.from===7||m.to===7&&captured==='r')clear('k');if(m.from===0||m.to===0&&captured==='r')clear('q');
- const ep=(p.toLowerCase()==='p'&&Math.abs(m.to-m.from)===16)?(m.to+m.from)/2:-1;
- return {b,turn:color==='w'?'b':'w',castling:rights,ep,half:(p.toLowerCase()==='p'||captured)?0:pos.half+1,full:pos.full+(color==='b'?1:0)}}
-function chessLegal(pos,color=pos.turn){return chessPseudo(pos,color).filter(m=>!chessInCheck(chessApply(pos,m),color))}
-function chessHash(pos){return pos.b.map(x=>x||'-').join('')+' '+pos.turn+' '+(pos.castling||'-')+' '+pos.ep}
-function chessInsufficient(pos){const x=[];pos.b.forEach((p,i)=>{if(p&&p.toLowerCase()!=='k')x.push([p.toLowerCase(),(i>>3)+(i&7)])});if(!x.length)return true;if(x.length===1&&['b','n'].includes(x[0][0]))return true;if(x.every(a=>a[0]==='b')&&new Set(x.map(a=>a[1]%2)).size===1)return true;return false}
-function chessOutcome(pos,reps){const moves=chessLegal(pos);if(!moves.length)return chessInCheck(pos,pos.turn)?(pos.turn==='w'?'loss':'win'):'draw';if(pos.half>=100||(reps&&reps[chessHash(pos)]>=3)||chessInsufficient(pos))return 'draw';return null}
-function chessValue(p){return ({p:100,n:320,b:330,r:500,q:900,k:20000})[p.toLowerCase()]||0}
-function chessEval(pos,side){let score=0;for(let i=0;i<64;i++){const p=pos.b[i];if(!p)continue;const v=chessValue(p);score+=chessColor(p)==='w'?v:-v}return side==='w'?score:-score}
-let CHESS_SEARCH_NODES=0;
-function chessSearch(pos,depth,alpha,beta){
- if(++CHESS_SEARCH_NODES>1800)return chessEval(pos,pos.turn);
- const moves=chessLegal(pos);if(!moves.length)return chessInCheck(pos,pos.turn)?-30000-depth:0;
- if(pos.half>=100||chessInsufficient(pos))return 0;
- if(depth<=0)return chessEval(pos,pos.turn);
- let best=-32000;for(const m of moves){const v=-chessSearch(chessApply(pos,m),depth-1,-beta,-alpha);if(v>best)best=v;if(v>alpha)alpha=v;if(alpha>=beta)break}return best}
-function chessAiPick(pos,level){
- const moves=chessLegal(pos);if(!moves.length)return null;if(level==='easy')return moves[Math.random()*moves.length|0];
- CHESS_SEARCH_NODES=0;let best=-Infinity,chosen=[];
- for(const m of gameShuf(moves)){const next=chessApply(pos,m);let score;
-  if(level==='hard')score=-chessSearch(next,2,-32000,-best);
-  else score=chessEval(next,'b');
-  if(score>best){best=score;chosen=[m]}else if(score===best)chosen.push(m)}
- return chosen[Math.random()*chosen.length|0]}
+ gameWireBack();h.querySelectorAll('[data-level]').forEach(x=>x.onclick=()=>{GAME.level=x.dataset.level;renderChessSetup()});$('#chessStart').onclick=startChess}
 function startChess(){
+ chessStopWorker();if(GAME.timers.chess!=null)clearTimeout(GAME.timers.chess);GAME.timers.chess=null;
  GAME.chess={pos:chessInitial(),legal:[],selected:null,last:null,pending:null,thinking:false,outcome:null,level:GAME.level,reps:{},epoch:Date.now()};
- GAME.chess.reps[chessHash(GAME.chess.pos)]=1;GAME.chess.legal=chessLegal(GAME.chess.pos);GAME.screen='chess';renderGame()}
+ GAME.chess.reps[chessHash(GAME.chess.pos)]=1;GAME.chess.legal=chessLegal(GAME.chess.pos);gameScreen('chess')}
 function chessFinish(result){
- const c=GAME.chess;if(!c||c.outcome)return;c.outcome=result;c.thinking=false;
+ const c=GAME.chess;if(!c||c.outcome)return;chessStopWorker();if(GAME.timers.chess!=null)clearTimeout(GAME.timers.chess);GAME.timers.chess=null;c.outcome=result;c.thinking=false;
  const s=GAME.stats||gameStatsLoad();s.chessPlayed++;
  if(result==='win'){s.chessWins++;s.points+=30}else if(result==='draw'){s.chessDraws++;s.points+=10}else s.chessLosses++;
  GAME.stats=s;gameStatsSave()}
 function chessPlayMove(m,side){
- const c=GAME.chess;if(!c||c.outcome||c.pos.turn!==side)return;
+ const c=GAME.chess;if(!GAME.open||GAME.screen!=='chess'||!c||c.outcome||c.pos.turn!==side||!m||!c.legal.some(x=>x.from===m.from&&x.to===m.to&&x.promo===m.promo))return;
  c.pos=chessApply(c.pos,m);c.last={from:m.from,to:m.to};c.selected=null;c.pending=null;c.legal=chessLegal(c.pos);const hash=chessHash(c.pos);c.reps[hash]=(c.reps[hash]||0)+1;
  const out=chessOutcome(c.pos,c.reps);if(out)chessFinish(out);renderGame();
- if(!c.outcome&&c.pos.turn==='b')setTimeout(chessAiTurn,160)}
+ if(!c.outcome&&c.pos.turn==='b'){if(GAME.timers.chess!=null)clearTimeout(GAME.timers.chess);GAME.timers.chess=setTimeout(chessAiTurn,160)}}
 function chessAiTurn(){
  const c=GAME.chess;if(!GAME.open||GAME.screen!=='chess'||!c||c.outcome||c.pos.turn!=='b')return;
- c.thinking=true;renderGame();const epoch=c.epoch;
- setTimeout(()=>{const active=GAME.chess;if(!GAME.open||GAME.screen!=='chess'||!active||active.epoch!==epoch||active.outcome)return;
-  const m=chessAiPick(active.pos,active.level);active.thinking=false;if(m)chessPlayMove(m,'b');else{const o=chessOutcome(active.pos,active.reps);chessFinish(o||'draw');renderGame()}},35)}
+ if(GAME.timers.chess!=null)clearTimeout(GAME.timers.chess);GAME.timers.chess=null;c.thinking=true;renderGame();
+ GAME.timers.chess=setTimeout(()=>{GAME.timers.chess=null;const active=GAME.chess;if(!GAME.open||GAME.screen!=='chess'||!active||active!==c||active.outcome||active.pos.turn!=='b')return;
+  chessWorkerPick(active.pos,active.level,m=>{if(!GAME.open||GAME.screen!=='chess'||GAME.chess!==active||active.outcome||active.pos.turn!=='b')return;active.thinking=false;if(m)chessPlayMove(m,'b');else{const o=chessOutcome(active.pos,active.reps);chessFinish(o||'draw');renderGame()}})},35)}
 function chessClickSquare(i){
  const c=GAME.chess;if(!c||c.outcome||c.thinking||c.pos.turn!=='w')return;
  const p=c.pos.b[i];
@@ -3502,71 +3424,117 @@ function renderChess(){
  const labels=[];
  for(let i=0;i<64;i++){
   const r=i>>3,col=i&7,piece=pos.b[i],target=legalFrom.find(m=>m.to===i),selected=i===c.selected,last=c.last&&(i===c.last.from||i===c.last.to),isCheck=i===checkSq;
-  const classes=['g-square',((r+col)%2===0?'dark':'light'),selected?'selected':'',last?'last':'',isCheck?'check':'',target?'legal':'',target&&piece?'capture':''].filter(Boolean).join(' ');
+  const classes=['g-square',((r+col)%2===0?'light':'dark'),selected?'selected':'',last?'last':'',isCheck?'check':'',target?'legal':'',target&&piece?'capture':''].filter(Boolean).join(' ');
   const coords=(r===7?'abcdefgh'[col]:'')+(col===0?String(8-r):'');
   const label=piece?GAME_PIECE_NAMES[piece]+'، خانهٔ '+chessSquareName(i):'خانهٔ '+chessSquareName(i);
-  labels.push(`<button class="${classes}" type="button" data-sq="${i}" aria-label="${label}" ${c.thinking||c.outcome?'disabled':''}>${piece?`<svg class="g-piece ${chessColor(piece)==='w'?'white':'black'}" viewBox="0 0 40 48" aria-hidden="true"><use href="#g-piece-${GAME_PIECES[piece]}"/></svg>`:''}${target&&!piece?'<i></i>':''}${coords?`<small class="g-coord">${coords}</small>`:''}</button>`)}
+  labels.push(`<button class="${classes}" type="button" data-sq="${i}" aria-label="${label}" ${c.thinking||c.outcome||pos.turn!=='w'?'disabled':''}>${piece?`<svg class="g-piece ${chessColor(piece)==='w'?'white':'black'}" viewBox="0 0 40 48" aria-hidden="true"><use href="#g-piece-${GAME_PIECES[piece]}"/></svg>`:''}${target&&!piece?'<i></i>':''}${coords?`<small class="g-coord">${coords}</small>`:''}</button>`)}
  const promo=c.pending?`<div class="g-promo"><span>مهرهٔ تازه را انتخاب کن:</span>${c.pending.opts.map(m=>`<button data-prom="${m.promo}" aria-label="${GAME_PIECE_NAMES[m.promo.toUpperCase()]||m.promo}"><svg class="g-piece white" viewBox="0 0 40 48" aria-hidden="true"><use href="#g-piece-${GAME_PIECES[m.promo.toUpperCase()]}"/></svg></button>`).join('')}</div>`:'';
  const level=GAME_LEVELS.find(x=>x.id===c.level)||GAME_LEVELS[1];
  h.innerHTML=`<main class="game-root g-screen">${gameHead('شطرنج',`حریفِ کامپیوتری · سطحِ ${level.name}`)}
-  <div class="g-chess-wrap"><div class="g-chess-status"><i class="g-turn-dot ${pos.turn==='b'?'black':''}"></i><span>${status}</span></div>${promo}<div class="g-board" role="grid" aria-label="صفحهٔ شطرنج">${labels.join('')}</div>
+  <div class="g-chess-wrap"><div class="g-chess-status" role="status"><i class="g-turn-dot ${pos.turn==='b'?'black':''}"></i><span>${status}</span></div>${promo}<div class="g-board" role="grid" aria-label="صفحهٔ شطرنج">${labels.join('')}</div>
   <div class="g-panel" style="width:100%;padding:9px 11px;display:flex;justify-content:space-between;gap:8px;color:#9ba5b4;font-size:10px"><span>${c.thinking?'در حال فکر…':(c.outcome?'نتیجهٔ بازی':'مهره و خانهٔ مقصد را لمس کن')}</span><span>${fa(c.pos.full)} · حرکت</span></div></div>
   <div class="g-actions">${c.outcome?`<button class="g-secondary" id="chessHome">بازگشت به گیم</button><button class="g-primary" id="chessAgain">بازیِ دوباره</button>`:`<button class="g-secondary" id="chessResign">پایانِ بازی</button><button class="g-secondary" data-game-back>خروج از صفحه</button>`}</div>
  </main>`;
  $$('.g-square[data-sq]').forEach(x=>x.onclick=()=>chessClickSquare(Number(x.dataset.sq)));
  $$('[data-prom]').forEach(x=>x.onclick=()=>{const m=c.pending&&c.pending.opts.find(y=>y.promo===x.dataset.prom);if(m)chessPlayMove(m,'w')});
  $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
- const resign=$('#chessResign');if(resign)resign.onclick=()=>{if(confirm('این بازی را تمام کنی؟ نتیجهٔ این دور باخت ثبت می‌شود.')){chessFinish('loss');renderGame()}};
- const home=$('#chessHome');if(home)home.onclick=()=>{GAME.screen='home';GAME.chess=null;renderGame()};
- const again=$('#chessAgain');if(again)again.onclick=()=>{GAME.screen='chess-setup';GAME.chess=null;renderGame()}}
+ const resign=$('#chessResign');if(resign)resign.onclick=()=>gameAsk('این دور به‌عنوان باخت ثبت می‌شود. مطمئنی؟',()=>{chessFinish('loss');renderGame()},'پایانِ بازی؟');
+ const home=$('#chessHome');if(home)home.onclick=()=>{GAME.chess=null;gameScreen('home')};
+ const again=$('#chessAgain');if(again)again.onclick=()=>{GAME.chess=null;gameScreen('chess-setup')}}
 function renderQuizSetup(){
- const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییزِ چهارگزینه‌ای','یک دسته‌بندی انتخاب کن · هر پاسخِ درست ۱۰ امتیاز')}
-  <div class="g-categories">${GAME_CATEGORIES.map((x,i)=>`<button class="g-category" data-cat="${x.id}"><span class="g-cat-ic" style="${i%3===1?'background:rgba(45,212,191,.11);color:#7ee7d7':i%3===2?'background:rgba(245,158,11,.10);color:#fcd34d':''}"><svg class="ic"><use href="#${x.icon}"/></svg></span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-count">${fa(x.q.length)} پرسش</span></button>`).join('')}</div>
-  <p class="g-note">هر دور شامل ${fa(6)} پرسش است؛ گزینه‌ها هر بار جابه‌جا می‌شوند.</p></main>`;
- $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
- $$('[data-cat]').forEach(x=>x.onclick=()=>startQuiz(x.dataset.cat))}
+ const h=$('#gameBody'),cats=[GAME_MIX,...GAME_CATEGORIES];h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییزِ چهارگزینه‌ای','یک دسته‌بندی انتخاب کن · هر پاسخِ درست ۱۰ امتیاز')}
+  <div class="g-sec"><svg class="ic"><use href="#i-clock"/></svg> تعداد پرسش‌ها در هر دور</div><div class="g-rounds">${QUIZ_SIZES.map(n=>`<button data-quiz-size="${n}" class="${GAME.quizSize===n?'sel':''}" aria-pressed="${GAME.quizSize===n}">${fa(n)} پرسش</button>`).join('')}</div>
+  <div class="g-categories">${cats.map(x=>`<button class="g-category" data-cat="${x.id}"><span class="g-cat-ic ${x.color||''}"><svg class="ic"><use href="#${x.icon}"/></svg></span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-count">${fa(x.q.length)} پرسش</span></button>`).join('')}</div>
+  <p class="g-note">گزینه‌ها هر بار جابه‌جا می‌شوند؛ پرسش‌های تکراری تا حد امکان عقب می‌افتند.</p></main>`;
+ gameWireBack();h.querySelectorAll('[data-quiz-size]').forEach(x=>x.onclick=()=>{GAME.quizSize=Number(x.dataset.quizSize);renderQuizSetup()});h.querySelectorAll('[data-cat]').forEach(x=>x.onclick=()=>startQuiz(x.dataset.cat))}
 function startQuiz(id){
- const cat=gameCat(id);GAME.quiz={cat:id,qs:gameShuf(cat.q).slice(0,6),i:0,score:0,current:null,answered:false,saved:false};
- quizPrepare();GAME.screen='quiz';renderGame()}
-function quizPrepare(){
- const q=GAME.quiz&&GAME.quiz.qs[GAME.quiz.i];if(!q)return;
- GAME.quiz.current={...q,opts:gameShuf(q.o.map((text,i)=>({text,correct:i===q.a})))};GAME.quiz.answered=false}
+ const cat=gameCat(id),s=GAME.stats||gameStatsLoad(),size=Math.min(GAME.quizSize,cat.q.length),qs=GAME_ENGINE.deck(cat.q,size,s.quizSeen[cat.id]);
+ GAME.quiz={cat:cat.id,qs,i:0,score:0,current:null,answered:false,selected:null,wasCorrect:false,saved:false,answers:[],review:false};quizPrepare();gameScreen('quiz')}
+function quizPrepare(){const z=GAME.quiz,q=z&&z.qs[z.i];if(!q)return;z.current={...q,opts:GAME_ENGINE.quizOptions(q)};z.answered=false;z.selected=null;z.wasCorrect=false}
+function quizMarkSeen(id,cat){const s=GAME.stats||gameStatsLoad(),keys=new Set(['mix',cat]);GAME_CATEGORIES.forEach(c=>{if(c.q.some(q=>q.id===id))keys.add(c.id)});keys.forEach(k=>{const old=Array.isArray(s.quizSeen[k])?s.quizSeen[k]:[];s.quizSeen[k]=old.filter(x=>x!==id).concat(id).slice(-300)});GAME.stats=s;gameStatsSave()}
 function renderQuiz(){
- const h=$('#gameBody'),z=GAME.quiz;if(!z){GAME.screen='quiz-setup';renderQuizSetup();return}
- const q=z.current,cat=gameCat(z.cat),pct=Math.round((z.i/z.qs.length)*100),letters=['الف','ب','ج','د'];
- h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییز · '+cat.name,'امتیازِ این دور: '+fa(z.score))}
-  <section class="g-panel g-quiz-card"><div class="g-progress"><span>پرسشِ ${fa(z.i+1)} از ${fa(z.qs.length)}</span><span>${fa(z.score)} امتیاز</span></div><div class="g-progress-track"><i style="width:${pct}%"></i></div>
-   <h2 class="g-question">${q.q}</h2><div class="g-options">${q.opts.map((o,i)=>`<button class="g-option ${z.answered&&o.correct?'correct':''} ${z.answered&&z.selected===i&&!o.correct?'wrong':''}" data-answer="${i}" ${z.answered?'disabled':''}><span class="g-letter">${letters[i]}</span><span>${o.text}</span></button>`).join('')}</div>
-   <div class="g-feedback ${z.answered?(z.wasCorrect?'good':'bad'):''}">${z.answered?(z.wasCorrect?'درست بود؛ ۱۰ امتیاز گرفتی.':`پاسخِ درست: ${q.opts.find(x=>x.correct).text}`):'یک گزینه را انتخاب کن.'}</div>
+ const h=$('#gameBody'),z=GAME.quiz;if(!z){gameScreen('quiz-setup');return}
+ const q=z.current,cat=gameCat(z.cat),pct=Math.round(((z.i+(z.answered?1:0))/z.qs.length)*100),letters=['الف','ب','ج','د'];
+ const correct=q.opts.find(x=>x.correct);h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییز · '+cat.name,'امتیازِ این دور: '+fa(z.score))}
+  <section class="g-panel g-quiz-card"><div class="g-progress"><span>پرسشِ ${fa(z.i+1)} از ${fa(z.qs.length)}</span><span>${fa(z.score)} امتیاز</span></div><div class="g-progress-track" role="progressbar" aria-label="پیشرفت کوییز" aria-valuemin="0" aria-valuemax="${z.qs.length}" aria-valuenow="${z.i+(z.answered?1:0)}"><i style="width:${pct}%"></i></div>
+   <h2 class="g-question">${esc(q.q)}</h2><div class="g-options">${q.opts.map((o,i)=>`<button class="g-option ${z.answered&&o.correct?'correct':''} ${z.answered&&z.selected===i&&!o.correct?'wrong':''}" data-answer="${i}" ${z.answered?'disabled':''}><span class="g-letter">${letters[i]}</span><span>${esc(o.text)}</span></button>`).join('')}</div>
+   <div class="g-feedback ${z.answered?(z.wasCorrect?'good':'bad'):''}" aria-live="polite">${z.answered?(z.wasCorrect?'درست بود؛ ۱۰ امتیاز گرفتی.':`پاسخِ درست: ${esc(correct.text)}`):'یک گزینه را انتخاب کن.'}${z.answered&&q.e?`<small>${esc(q.e)}</small>`:''}</div>
    ${z.answered?`<button class="g-primary" id="quizNext">${z.i===z.qs.length-1?'دیدنِ نتیجه':'پرسشِ بعدی'} <svg class="ic"><use href="#i-back"/></svg></button>`:''}
   </section><p class="g-note">امتیازِ این دور پس از پایان به کارنامه اضافه می‌شود.</p></main>`;
- $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
- $$('[data-answer]').forEach(x=>x.onclick=()=>quizAnswer(Number(x.dataset.answer)));
- const next=$('#quizNext');if(next)next.onclick=quizNext}
-function quizAnswer(i){const z=GAME.quiz;if(!z||z.answered)return;const o=z.current.opts[i];if(!o)return;z.answered=true;z.selected=i;z.wasCorrect=!!o.correct;if(o.correct)z.score+=10;renderQuiz()}
-function quizNext(){const z=GAME.quiz;if(!z||!z.answered)return;z.i++;if(z.i>=z.qs.length){finishQuiz();return}quizPrepare();renderQuiz()}
+ gameWireBack();h.querySelectorAll('[data-answer]').forEach(x=>x.onclick=()=>quizAnswer(Number(x.dataset.answer)));const next=$('#quizNext');if(next)next.onclick=quizNext}
+function quizAnswer(i){const z=GAME.quiz;if(GAME.screen!=='quiz'||!z||z.answered||!z.current)return;const o=z.current.opts[i];if(!o)return;z.answered=true;z.selected=i;z.wasCorrect=!!o.correct;if(o.correct)z.score+=10;z.answers.push({q:z.current.q,correct:z.current.o[z.current.a],selected:o.text,ok:o.correct});quizMarkSeen(z.current.id,z.cat);renderQuiz()}
+function quizNext(){const z=GAME.quiz;if(GAME.screen!=='quiz'||!z||!z.answered)return;z.i++;if(z.i>=z.qs.length){finishQuiz();return}quizPrepare();renderQuiz();const h=$('#gameBody');if(h)h.scrollTop=0}
 function finishQuiz(){
- const z=GAME.quiz;if(!z||z.saved)return;z.saved=true;const s=GAME.stats||gameStatsLoad();s.quizPlayed++;s.quizCorrect+=z.score/10;s.points+=z.score;s.quizBest=Math.max(s.quizBest,z.score);s.categoryBest[z.cat]=Math.max(Number(s.categoryBest[z.cat])||0,z.score);GAME.stats=s;gameStatsSave();GAME.screen='quiz-result';renderGame()}
+ const z=GAME.quiz;if(!z||z.saved||z.answers.length!==z.qs.length)return;z.saved=true;const s=GAME.stats||gameStatsLoad();s.quizPlayed++;s.quizCorrect+=z.answers.filter(a=>a.ok).length;s.points+=z.score;s.quizBest=Math.max(s.quizBest,z.score);s.categoryBest[z.cat]=Math.max(Number(s.categoryBest[z.cat])||0,z.score);GAME.stats=s;gameStatsSave();gameScreen('quiz-result')}
 function renderQuizResult(){
- const h=$('#gameBody'),z=GAME.quiz,cat=gameCat(z&&z.cat);h.innerHTML=`<main class="game-root g-screen">${gameHead('کارنامهٔ این دور','')}
-  <section class="g-panel g-result"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><h2>${z.score>=50?'عالی بود!':(z.score>=30?'خوب پیش رفتی':'یک دورِ دیگر تمرین کن')}</h2><p>دستهٔ ${cat.name} · ${fa(z.qs.length)} پرسش</p><div class="g-score-big">${fa(z.score)}</div><p>امتیازِ این دور از ${fa(z.qs.length*10)}</p></section>
-  <div class="g-actions"><button class="g-secondary" id="quizHome">بازگشت</button><button class="g-primary" id="quizAgain">یک دورِ دیگر</button></div></main>`;
- $('#quizHome').onclick=()=>{GAME.quiz=null;GAME.screen='home';renderGame()};$('#quizAgain').onclick=()=>startQuiz(z.cat)}
+ const h=$('#gameBody'),z=GAME.quiz;if(!z){gameScreen('quiz-setup');return}const cat=gameCat(z.cat),correct=z.answers.filter(a=>a.ok).length,ratio=z.qs.length?correct/z.qs.length:0;
+ h.innerHTML=`<main class="game-root g-screen">${gameHead('کارنامهٔ این دور','نتیجهٔ کوییز')}
+  <section class="g-panel g-result"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><h2>${ratio>=.8?'عالی بود!':(ratio>=.5?'خوب پیش رفتی':'یک دورِ دیگر تمرین کن')}</h2><p>دستهٔ ${cat.name} · ${fa(z.qs.length)} پرسش</p><div class="g-score-big">${fa(z.score)}</div><p>امتیاز از ${fa(z.qs.length*10)} · ${fa(correct)} درست و ${fa(z.qs.length-correct)} نادرست</p></section>
+  <div class="g-actions"><button class="g-secondary" id="quizHome">بازگشت</button><button class="g-primary" id="quizAgain">یک دورِ دیگر</button></div><div class="g-actions"><button class="g-secondary" id="quizReview" aria-expanded="${!!z.review}">${z.review?'بستنِ پاسخ‌ها':'مرورِ پرسش‌ها و پاسخ‌ها'}</button></div>
+  ${z.review?`<div class="g-panel g-info"><div class="g-sec" style="padding-top:0">پاسخ‌های این دور</div>${z.answers.map((a,i)=>`<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.08)"><b style="color:#e5e7eb">${fa(i+1)}. ${esc(a.q)}</b><div class="${a.ok?'g-word-solution':'g-feedback bad'}">پاسخِ درست: ${esc(a.correct)}</div>${a.ok?'':`<div>پاسخِ تو: ${esc(a.selected)}</div>`}</div>`).join('')}</div>`:''}</main>`;
+ gameWireBack();$('#quizHome').onclick=()=>{GAME.quiz=null;gameScreen('home')};$('#quizAgain').onclick=()=>startQuiz(z.cat);$('#quizReview').onclick=()=>{z.review=!z.review;renderQuizResult()}}
+function renderDoozSetup(){
+ const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('دوز','سه خانهٔ یک خط را با علامتت پر کن')}
+  <div class="g-sec"><svg class="ic"><use href="#i-dooz"/></svg> نوعِ بازی</div><div class="g-modes"><button data-dooz-mode="bot" class="${GAME.doozMode==='bot'?'sel':''}" aria-pressed="${GAME.doozMode==='bot'}">با ربات</button><button data-dooz-mode="duo" class="${GAME.doozMode==='duo'?'sel':''}" aria-pressed="${GAME.doozMode==='duo'}">دونفره روی یک دستگاه</button></div>
+  ${GAME.doozMode==='bot'?`<div class="g-levels">${DOOZ_LEVELS.map(x=>`<button class="g-level ${GAME.doozLevel===x.id?'sel':''}" data-dooz-level="${x.id}" aria-pressed="${GAME.doozLevel===x.id}"><span class="g-round">${GAME.doozLevel===x.id?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-level-mark">${x.mark}</span></button>`).join('')}</div>`:''}
+  <div class="g-panel g-info">${GAME.doozMode==='bot'?'تو با ضربدر شروع می‌کنی و ربات دایره است. برد ۲۰ امتیاز و مساوی ۸ امتیاز دارد.':'بازیکن اول ضربدر و بازیکن دوم دایره است. نوبت‌ها روی همین دستگاه عوض می‌شوند؛ این حالت تمرینی است و امتیاز ندارد.'}</div>
+  <div class="g-actions"><button class="g-secondary" data-game-back>بازگشت</button><button class="g-primary" id="doozStart"><svg class="ic"><use href="#i-play"/></svg> شروعِ دوز</button></div></main>`;
+ gameWireBack();h.querySelectorAll('[data-dooz-mode]').forEach(x=>x.onclick=()=>{GAME.doozMode=x.dataset.doozMode;renderDoozSetup()});h.querySelectorAll('[data-dooz-level]').forEach(x=>x.onclick=()=>{GAME.doozLevel=x.dataset.doozLevel;renderDoozSetup()});$('#doozStart').onclick=startDooz}
+function startDooz(){if(GAME.timers.dooz!=null)clearTimeout(GAME.timers.dooz);GAME.timers.dooz=null;GAME.dooz={board:Array(9).fill(null),turn:'X',mode:GAME.doozMode,level:GAME.doozLevel,thinking:false,outcome:null,last:null,moves:0,saved:false};gameScreen('dooz')}
+function doozPlace(i,mark){const d=GAME.dooz;if(GAME.screen!=='dooz'||!d||d.outcome||d.turn!==mark)return false;const next=GAME_ENGINE.doozMove(d.board,i,mark);if(!next)return false;d.board=next;d.last=i;d.moves++;d.turn=GAME_ENGINE.doozOpp(mark);d.thinking=false;const out=GAME_ENGINE.doozOutcome(d.board);if(out){doozFinish(out);renderDooz();return true}if(d.mode==='bot'&&d.turn==='O'){d.thinking=true;renderDooz();if(GAME.timers.dooz!=null)clearTimeout(GAME.timers.dooz);GAME.timers.dooz=setTimeout(()=>{GAME.timers.dooz=null;if(!GAME.open||GAME.screen!=='dooz'||GAME.dooz!==d||d.outcome||d.turn!=='O')return;const move=GAME_ENGINE.doozBest(d.board,'O',d.level);if(move>=0)doozPlace(move,'O');else{d.thinking=false;renderDooz()}},240)}else renderDooz();return true}
+function doozClick(i){const d=GAME.dooz;if(!d||d.outcome||d.thinking||d.mode==='bot'&&d.turn!=='X')return;doozPlace(i,d.turn)}
+function doozFinish(out){const d=GAME.dooz;if(!d||d.saved)return;d.outcome=out;d.saved=true;d.thinking=false;if(GAME.timers.dooz!=null)clearTimeout(GAME.timers.dooz);GAME.timers.dooz=null;const s=GAME.stats||gameStatsLoad();s.doozPlayed++;if(d.mode==='duo')s.doozDuo++;else if(out.draw){s.doozDraws++;s.points+=8}else if(out.winner==='X'){s.doozWins++;s.points+=20}else s.doozLosses++;GAME.stats=s;gameStatsSave()}
+function renderDooz(){
+ const h=$('#gameBody'),d=GAME.dooz;if(!d){gameScreen('dooz-setup');return}const out=d.outcome;let status=d.thinking?'ربات دارد حرکتش را انتخاب می‌کند…':(out?(out.draw?'بازی مساوی شد.':d.mode==='duo'?(out.winner==='X'?'بازیکن اول (ضربدر) برد!':'بازیکن دوم (دایره) برد!'):(out.winner==='X'?'آفرین! این دور را بردی.':'این دور به ربات رسید؛ دوباره امتحان کن.')):(d.mode==='duo'?(d.turn==='X'?'نوبتِ بازیکن اول · ضربدر':'نوبتِ بازیکن دوم · دایره'):'نوبتِ تو · ضربدر'));
+ const level=DOOZ_LEVELS.find(x=>x.id===d.level)||DOOZ_LEVELS[1];h.innerHTML=`<main class="game-root g-screen">${gameHead('دوز',d.mode==='bot'?`با ربات · سطحِ ${level.name}`:'دونفره روی یک دستگاه')}
+  <div class="g-dooz-wrap"><div class="g-status ${out?(out.draw?'':out.winner==='X'?'good':'bad'):''}" role="status"><svg class="ic"><use href="#i-dooz"/></svg><span>${status}</span></div>
+  <div class="g-dooz-board" role="grid" aria-label="صفحهٔ دوز">${d.board.map((v,i)=>`<button class="g-dooz-cell ${v==='O'?'o':''} ${out&&out.line.includes(i)?'win':''}" data-dooz="${i}" aria-label="خانهٔ ${fa(i+1)}، ${v==='X'?'ضربدر':v==='O'?'دایره':'خالی'}" ${v||d.thinking||out||d.mode==='bot'&&d.turn!=='X'?'disabled':''}>${v?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#${v==='X'?'i-x':'i-circle'}"/></svg>`:`<span>${fa(i+1)}</span>`}</button>`).join('')}</div>
+  <div class="g-dooz-legend"><span><b>ضربدر</b> · ${d.mode==='bot'?'تو':'بازیکن اول'}</span><span><b>دایره</b> · ${d.mode==='bot'?'ربات':'بازیکن دوم'}</span></div></div>
+  <div class="g-actions">${out?`<button class="g-secondary" id="doozHome">بازگشت به گیم</button><button class="g-primary" id="doozAgain">دورِ دیگر</button>`:`<button class="g-secondary" id="doozRestart">شروعِ دوباره</button><button class="g-secondary" data-game-back>خروج از صفحه</button>`}</div>
+  <p class="g-note">سه علامت مشابه در یک ردیف، ستون یا قطر برنده می‌شود.</p></main>`;
+ gameWireBack();h.querySelectorAll('[data-dooz]').forEach(x=>x.onclick=()=>doozClick(Number(x.dataset.dooz)));const home=$('#doozHome'),again=$('#doozAgain'),restart=$('#doozRestart');if(home)home.onclick=()=>{GAME.dooz=null;gameScreen('home')};if(again)again.onclick=startDooz;if(restart)restart.onclick=()=>{if(d.moves)gameAsk('این دور ثبت نمی‌شود و از ابتدا شروع می‌کنی.',startDooz,'شروعِ دوباره؟');else startDooz()}}
+function renderWordsSetup(){const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('چینش کلمات','کلمات یا حروف را به ترتیبِ درست بچین')}
+ <div class="g-levels">${WORD_MODES.map(x=>`<button class="g-level ${GAME.wordMode===x.id?'sel':''}" data-word-mode="${x.id}" aria-pressed="${GAME.wordMode===x.id}"><span class="g-round">${GAME.wordMode===x.id?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>${x.name}</b><em>${x.desc}</em></span><svg class="ic"><use href="#${x.icon}"/></svg></button>`).join('')}</div>
+ <div class="g-panel g-info">هر دور ۶ معما دارد. پاسخ درست در تلاش اول ۱۰ امتیاز و پس از اشتباه ۵ امتیاز دارد. اگر گیر کردی، می‌توانی پاسخ را ببینی.</div><div class="g-actions"><button class="g-secondary" data-game-back>بازگشت</button><button class="g-primary" id="wordsStart"><svg class="ic"><use href="#i-play"/></svg> شروعِ بازی</button></div></main>`;gameWireBack();h.querySelectorAll('[data-word-mode]').forEach(x=>x.onclick=()=>{GAME.wordMode=x.dataset.wordMode;renderWordsSetup()});$('#wordsStart').onclick=()=>startWords(GAME.wordMode)}
+function startWords(mode){const key=mode==='sentences'?'sentences':'letters',items=GAME_DATA[key],s=GAME.stats||gameStatsLoad();GAME.words={mode:key,qs:GAME_ENGINE.deck(items,6,s.wordSeen[key]),i:0,score:0,current:null,selected:[],answered:false,correct:false,revealed:false,attempts:0,feedback:'',saved:false,answers:[]};wordPrepare();gameScreen('words')}
+function wordPrepare(){const w=GAME.words,q=w&&w.qs[w.i];if(!q)return;w.current=q;w.pool=GAME_ENGINE.wordShuffle(q,w.mode);w.selected=[];w.answered=false;w.correct=false;w.revealed=false;w.attempts=0;w.feedback=''}
+function wordMarkSeen(id,mode){const s=GAME.stats||gameStatsLoad(),old=s.wordSeen[mode]||[];s.wordSeen[mode]=old.filter(x=>x!==id).concat(id).slice(-300);GAME.stats=s;gameStatsSave()}
+function wordPick(id){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered||w.selected.some(x=>x.id===id))return;const item=w.pool.find(x=>x.id===id);if(!item)return;w.selected.push(item);w.feedback='';renderWords()}
+function wordRemove(id){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered)return;const i=w.selected.findIndex(x=>x.id===id);if(i<0)return;w.selected.splice(i,1);w.feedback='';renderWords()}
+function wordUndo(){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered||!w.selected.length)return;w.selected.pop();w.feedback='';renderWords()}
+function wordClear(){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered)return;w.selected=[];w.feedback='';renderWords()}
+function wordRecord(){const w=GAME.words;w.answers.push({id:w.current.id,correct:w.correct,revealed:w.revealed,answer:GAME_ENGINE.wordDisplay(w.current,w.mode)});wordMarkSeen(w.current.id,w.mode)}
+function wordCheck(){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered||w.selected.length!==w.pool.length)return;if(GAME_ENGINE.wordMatches(w.current,w.mode,w.selected)){w.correct=true;w.answered=true;w.score+=w.attempts?5:10;w.feedback='آفرین! پاسخ درست است.';wordRecord()}else{w.attempts++;w.feedback='ترتیب درست نیست؛ می‌توانی دوباره تلاش کنی.'}renderWords()}
+function wordReveal(){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered)return;w.answered=true;w.revealed=true;w.correct=false;w.feedback='پاسخ درست را دیدی؛ این معما امتیاز ندارد.';wordRecord();renderWords()}
+function wordNext(){const w=GAME.words;if(GAME.screen!=='words'||!w||!w.answered)return;w.i++;if(w.i>=w.qs.length){finishWords();return}wordPrepare();renderWords();const h=$('#gameBody');if(h)h.scrollTop=0}
+function finishWords(){const w=GAME.words;if(!w||w.saved||w.answers.length!==w.qs.length)return;w.saved=true;const s=GAME.stats||gameStatsLoad();s.wordPlayed++;s.wordCorrect+=w.answers.filter(a=>a.correct).length;s.points+=w.score;s.wordBest=Math.max(s.wordBest,w.score);s.wordModeBest[w.mode]=Math.max(Number(s.wordModeBest[w.mode])||0,w.score);GAME.stats=s;gameStatsSave();gameScreen('words-result')}
+function renderWords(){const h=$('#gameBody'),w=GAME.words;if(!w){gameScreen('words-setup');return}const q=w.current,letter=w.mode==='letters',pct=Math.round(((w.i+(w.answered?1:0))/w.qs.length)*100),ready=w.selected.length===w.pool.length;h.innerHTML=`<main class="game-root g-screen">${gameHead('چینش کلمات',letter?'چینش حروف · '+q.cat:'چینش جمله · '+q.cat)}
+ <section class="g-panel g-word-card"><div class="g-progress"><span>معمای ${fa(w.i+1)} از ${fa(w.qs.length)}</span><span>${fa(w.score)} امتیاز</span></div><div class="g-progress-track" role="progressbar" aria-label="پیشرفت چینش کلمات" aria-valuemin="0" aria-valuemax="${w.qs.length}" aria-valuenow="${w.i+(w.answered?1:0)}"><i style="width:${pct}%"></i></div>
+ <h2 class="g-question">${letter?'کدام کلمه از این حروف ساخته می‌شود؟':'این کلمات را به ترتیبِ درست بچین.'}</h2><p class="g-word-hint">راهنما: ${esc(q.hint)}</p>
+ <div class="g-word-answer ${letter?'letters':''} ${w.selected.length?'':'empty'}" aria-label="پاسخ انتخاب‌شده">${w.selected.map(x=>`<button class="g-word selected ${letter?'letter':''}" data-word-remove="${x.id}" aria-label="حذف ${esc(x.text)}" ${w.answered?'disabled':''}>${esc(x.text)}</button>`).join('')}</div>
+ <div class="g-word-pool" aria-label="${letter?'حروف در دسترس':'کلمات در دسترس'}">${w.pool.map(x=>`<button class="g-word ${letter?'letter':''}" data-word-pick="${x.id}" ${w.answered||w.selected.some(y=>y.id===x.id)?'disabled':''}>${esc(x.text)}</button>`).join('')}</div>
+ <div class="g-word-tools"><button class="g-secondary" id="wordUndo" ${w.answered||!w.selected.length?'disabled':''}>برگشتِ یک کلمه</button><button class="g-secondary" id="wordClear" ${w.answered||!w.selected.length?'disabled':''}>پاک‌کردن</button></div>
+ <div class="g-feedback ${w.answered?(w.correct?'good':'bad'):(w.feedback?'bad':'')}" aria-live="polite">${w.feedback||'برای تغییر ترتیب، روی کلمهٔ انتخاب‌شده بزن.'}${w.revealed?`<span class="g-word-solution"> پاسخ: ${esc(GAME_ENGINE.wordDisplay(q,w.mode))}</span>`:''}</div>
+ ${w.answered?`<button class="g-primary" id="wordNext">${w.i===w.qs.length-1?'دیدنِ نتیجه':'معمای بعدی'} <svg class="ic"><use href="#i-back"/></svg></button>`:`<div class="g-actions"><button class="g-secondary" id="wordReveal">نمایشِ پاسخ</button><button class="g-primary" id="wordCheck" ${ready?'':'disabled'}>بررسیِ پاسخ</button></div>`}</section><p class="g-note">برای برگشت، روی کلمه یا حرفِ انتخاب‌شده بزن.</p></main>`;
+ gameWireBack();h.querySelectorAll('[data-word-pick]').forEach(x=>x.onclick=()=>wordPick(Number(x.dataset.wordPick)));h.querySelectorAll('[data-word-remove]').forEach(x=>x.onclick=()=>wordRemove(Number(x.dataset.wordRemove)));const undo=$('#wordUndo'),clear=$('#wordClear'),check=$('#wordCheck'),reveal=$('#wordReveal'),next=$('#wordNext');if(undo)undo.onclick=wordUndo;if(clear)clear.onclick=wordClear;if(check)check.onclick=wordCheck;if(reveal)reveal.onclick=wordReveal;if(next)next.onclick=wordNext}
+function renderWordsResult(){const h=$('#gameBody'),w=GAME.words;if(!w){gameScreen('words-setup');return}const good=w.answers.filter(a=>a.correct).length;h.innerHTML=`<main class="game-root g-screen">${gameHead('کارنامهٔ چینش کلمات',w.mode==='letters'?'چینش حروف':'چینش جمله')}
+ <section class="g-panel g-result"><div class="g-result-icon"><svg class="ic"><use href="#i-words"/></svg></div><h2>${good>=5?'عالی بود!':good>=3?'خوب پیش رفتی':'یک دورِ دیگر تمرین کن'}</h2><p>${fa(good)} درست از ${fa(w.qs.length)} معما</p><div class="g-score-big">${fa(w.score)}</div><p>امتیاز از ${fa(w.qs.length*10)}</p></section><div class="g-actions"><button class="g-secondary" id="wordsHome">بازگشت</button><button class="g-primary" id="wordsAgain">یک دورِ دیگر</button></div></main>`;gameWireBack();$('#wordsHome').onclick=()=>{GAME.words=null;gameScreen('home')};$('#wordsAgain').onclick=()=>startWords(w.mode)}
 function renderGameScores(){
  const h=$('#gameBody'),s=GAME.stats||gameStatsLoad();h.innerHTML=`<main class="game-root g-screen">${gameHead('امتیازها','کارنامهٔ بازی‌های تو روی همین دستگاه')}
-  <section class="g-panel g-result" style="padding:16px"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><p>امتیازِ کل</p><div class="g-score-big">${fa(s.points)}</div><p>کوییز: هر پاسخِ درست ۱۰ امتیاز · شطرنج: برد ۳۰، مساوی ۱۰</p></section>
+  <section class="g-panel g-result" style="padding:16px"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><p>امتیازِ کل</p><div class="g-score-big">${fa(s.points)}</div><p>کوییز: هر پاسخ درست ۱۰ · شطرنج: برد ۳۰، مساوی ۱۰<br>دوز: برد ۲۰، مساوی ۸ · چینش کلمات: ۱۰ یا ۵ برای هر پاسخ درست</p></section>
   <div class="g-sec"><svg class="ic"><use href="#i-poll"/></svg> خلاصهٔ بازی‌ها</div>
-  <div class="g-score-grid"><div class="g-panel g-score-tile"><b>${fa(s.quizPlayed)}</b><em>دورِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.quizBest)}</b><em>بهترین امتیازِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessPlayed)}</b><em>بازیِ شطرنج</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessWins)} · ${fa(s.chessDraws)} · ${fa(s.chessLosses)}</b><em>برد · مساوی · باخت</em></div></div>
-  <div class="g-sec"><svg class="ic"><use href="#i-spark"/></svg> بهترین نتیجه‌ها</div>
-  <div class="g-panel">${GAME_CATEGORIES.map(x=>`<div class="g-cat-score"><span>${x.name}</span><b>${fa(Number(s.categoryBest[x.id])||0)} امتیاز</b></div>`).join('')}</div>
-  <p class="g-note">کارنامه فقط روی همین دستگاه ذخیره می‌شود.</p></main>`;
- $$('[data-game-back]').forEach(x=>x.onclick=gameBack)}
+  <div class="g-score-grid"><div class="g-panel g-score-tile"><b>${fa(s.quizPlayed)}</b><em>دورِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.quizBest)}</b><em>بهترین امتیازِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessPlayed)}</b><em>بازیِ شطرنج</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessWins)} · ${fa(s.chessDraws)} · ${fa(s.chessLosses)}</b><em>شطرنج: برد · مساوی · باخت</em></div><div class="g-panel g-score-tile"><b>${fa(s.doozPlayed)}</b><em>بازیِ دوز</em></div><div class="g-panel g-score-tile"><b>${fa(s.doozWins)} · ${fa(s.doozDraws)} · ${fa(s.doozLosses)}</b><em>دوز با ربات: برد · مساوی · باخت</em></div><div class="g-panel g-score-tile"><b>${fa(s.doozDuo)}</b><em>دوزِ دونفرهٔ تمرینی</em></div><div class="g-panel g-score-tile"><b>${fa(s.wordPlayed)}</b><em>دورِ چینش کلمات</em></div><div class="g-panel g-score-tile"><b>${fa(s.wordBest)}</b><em>بهترین امتیازِ چینش کلمات</em></div><div class="g-panel g-score-tile"><b>${fa(s.wordCorrect)}</b><em>پاسخ درستِ چینش کلمات</em></div></div>
+  <div class="g-sec"><svg class="ic"><use href="#i-spark"/></svg> بهترین نتیجهٔ کوییز</div><div class="g-panel">${[GAME_MIX,...GAME_CATEGORIES].map(x=>`<div class="g-cat-score"><span>${x.name}</span><b>${fa(Number(s.categoryBest[x.id])||0)} امتیاز</b></div>`).join('')}</div>
+  <p class="g-note">کارنامه فقط روی همین دستگاه ذخیره می‌شود.</p></main>`;gameWireBack()}
 function gameBack(){
- if(!GAME.open)return;
- if(GAME.screen==='chess'&&GAME.chess&&!GAME.chess.outcome){if(!confirm('از بازی خارج شوی؟ این دور در امتیازها ثبت نمی‌شود.'))return;GAME.chess.epoch++}
- if(GAME.screen==='quiz'&&GAME.quiz&&!GAME.quiz.saved&&!confirm('از کوییز خارج شوی؟ امتیازِ این دور ثبت نمی‌شود.'))return;
- if(GAME.screen!=='home'){GAME.screen='home';GAME.quiz=null;GAME.chess=null;renderGame();return}
- GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;const p=$('#vGame');if(p)p.hidden=true;const b=$('#tabbar');if(b)b.hidden=false;S.view='page';setTab('msgs')}
+ if(!GAME.open)return;if(GAME.confirm){gameCloseConfirm();return}
+ const leave=()=>{gameClearTimers();GAME.quiz=null;GAME.chess=null;GAME.dooz=null;GAME.words=null;gameScreen('home')};
+ if(GAME.screen==='home'){gameReset();const p=$('#vGame');if(p)p.hidden=true;const b=$('#tabbar');if(b)b.hidden=false;S.view='page';setTab('msgs');return}
+ if(GAME.screen==='chess'&&GAME.chess&&!GAME.chess.outcome&&GAME.chess.last){gameAsk('از شطرنج خارج شوی؟ این دور در امتیازها ثبت نمی‌شود.',leave);return}
+ if(GAME.screen==='quiz'&&GAME.quiz&&!GAME.quiz.saved&&GAME.quiz.answers.length){gameAsk('از کوییز خارج شوی؟ امتیازِ این دور ثبت نمی‌شود.',leave);return}
+ if(GAME.screen==='dooz'&&GAME.dooz&&!GAME.dooz.outcome&&GAME.dooz.moves){gameAsk('از دوز خارج شوی؟ این دور در امتیازها ثبت نمی‌شود.',leave);return}
+ if(GAME.screen==='words'&&GAME.words&&!GAME.words.saved&&(GAME.words.answers.length||GAME.words.selected.length)){gameAsk('از چینش کلمات خارج شوی؟ امتیازِ این دور ثبت نمی‌شود.',leave);return}
+ leave()}
 
 /* ---------- راه‌اندازی ---------- */
 function boot(){
@@ -3581,8 +3549,10 @@ function boot(){
    if(sp.startsWith('mx_'))inv=lower(sp.slice(3))}
  }catch(e){}
 
- const directTwitter=new URLSearchParams(location.search).get('view')==='twitter'||!!new URLSearchParams(location.search).get('post');
- if(!S.name&&!directTwitter){
+ const viewParam=new URLSearchParams(location.search).get('view');
+ const directTwitter=viewParam==='twitter'||!!new URLSearchParams(location.search).get('post');
+ const directGames=viewParam==='games'||viewParam==='game';
+ if(!S.name&&!directTwitter&&!directGames){
   const onb=$('#onb');onb.hidden=false;
   try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
    if(u&&u.first_name)$('#onbName').value=[u.first_name,u.last_name].filter(Boolean).join(' ')}catch(e){}
@@ -3592,7 +3562,7 @@ function boot(){
    lsSet(K.name,S.name);saveAva();buzz();
    onb.hidden=true;
    bootTabs();
-   if(inv){openChat(inv)}else{showList();setTimeout(syncUnread,300)}};
+   if(inv){openChat(inv)}else if(directGames){showList();openGame()}else{showList();setTimeout(syncUnread,300)}};
   $('#onbGo').onclick=()=>{
    const v=String($('#onbName').value||'').trim();
    if(v.length<2){toast('نامت را وارد کن (دست‌کم ۲ حرف)');return}
@@ -3607,6 +3577,7 @@ function boot(){
  }else{
   bootTabs();
   if(directTwitter){setTab('x')}
+  else if(directGames){showList();openGame()}
   else if(inv){showList();openChat(inv)}
   else{showList();setTimeout(syncUnread,300)}
  }
@@ -3615,6 +3586,7 @@ function boot(){
 }
 
 function bindAll(){
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&typeof GAME!=='undefined'&&GAME.open){e.preventDefault();if(GAME.confirm)gameCloseConfirm();else gameBack()}});
  $('#hBack').onclick=goBack;
  $('#hMenu').onclick=()=>{buzz();openChatMenu()};
  $('#hTheme').onclick=()=>{buzz();toggleTheme()};
