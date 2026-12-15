@@ -135,9 +135,58 @@ class TestChatSafety(unittest.TestCase):
 class TestMobileMenuAndProfile(unittest.TestCase):
     """منوی موبایلی، پروفایل و صفحه‌های تازه."""
 
-    def test_tabbar_has_four_tabs_in_order(self):
+    def test_tabbar_has_five_tabs_in_order(self):
         tabs = re.findall(r'data-tab="([a-z]+)"', CHAT_HTML)
-        self.assertEqual(tabs, ["msgs", "set", "me", "x"])
+        self.assertEqual(tabs, ["msgs", "set", "me", "services", "x"])
+        self.assertIn("const TABS=['msgs','set','me','services','x']", CHAT_JS)
+        self.assertIn('aria-label="منوی اصلی"', CHAT_HTML)
+        self.assertIn('aria-controls="vServices"', CHAT_HTML)
+        self.assertIn("setAttribute('aria-current','page')", CHAT_JS)
+
+    def test_services_is_an_accessible_under_construction_page(self):
+        self.assertIn('id="vServices"', CHAT_HTML)
+        self.assertIn('id="servicesBack" data-back="1"', CHAT_HTML)
+        self.assertIn('id="servicesTitle"', CHAT_HTML)
+        self.assertIn('id="i-services"', CHAT_HTML)
+        self.assertRegex(CHAT_HTML, r'class="services-status"[^>]*>.*?<span>در حال ساخت</span>')
+        self.assertIn("services:'vServices'", CHAT_JS)
+        self.assertIn("const directServices=viewParam==='services'", CHAT_JS)
+        self.assertIn("setTab('services')", CHAT_JS)
+        self.assertIn("['vSupport','vShop','vGame','vSet','vMe','vServices','vX'", CHAT_JS)
+
+    def test_floating_dock_and_motion_styles_are_loaded(self):
+        self.assertIn('./assets/ios-ui.css', CHAT_HTML)
+        css = (ROOT / 'docs/assets/ios-ui.css').read_text(encoding='utf-8')
+        for bit in ('#tabbar{position:fixed', 'env(safe-area-inset-bottom)',
+                    'prefers-reduced-motion:reduce', 'pointer-events:none',
+                    'body.twitter-mode #tabbar', 'transition:transform'):
+            self.assertIn(bit, css)
+        self.assertIn('MutationObserver(syncTabbar)', CHAT_JS)
+
+    def test_welcome_is_automatic_nonblocking_and_auto_dismisses(self):
+        self.assertIn('id="welcomeIsland" hidden aria-hidden="true"', CHAT_HTML)
+        self.assertIn('id="welcomeLive" role="status" aria-live="polite"', CHAT_HTML)
+        self.assertIn('<b>خوش آمدید</b>', CHAT_HTML)
+        self.assertIn('function showWelcome()', CHAT_JS)
+        self.assertIn('setTimeout(showWelcome,140)', CHAT_JS)
+        self.assertIn('requestAnimationFrame', CHAT_JS)
+        self.assertIn("classList.add('is-open')", CHAT_JS)
+        self.assertIn("classList.add('is-closing')", CHAT_JS)
+        self.assertIn('island.hidden=true', CHAT_JS)
+        self.assertIn('},2700)', CHAT_JS)
+        self.assertIn('},440)', CHAT_JS)
+
+    def test_account_controls_and_profile_picker_remain_editable(self):
+        for bit in ('id="meName"', 'id="meSave"', 'id="meCopyId"', 'id="meEditAva"',
+                    'id="meNotify"', 'id="meDisplayName"', 'id="meChatCount"',
+                    'id="meUnreadCount"', 'aria-label="نام نمایشی"'):
+            self.assertIn(bit, CHAT_JS)
+        self.assertIn('function paintPick(host)', CHAT_JS)
+        self.assertIn("b.setAttribute('aria-pressed',String(selected))", CHAT_JS)
+        self.assertIn('function paintMeNotify()', CHAT_JS)
+        self.assertIn('await toggleNotifications()', CHAT_JS)
+        self.assertIn("e.target.value=''", CHAT_JS)
+        self.assertIn("document.execCommand('copy')", CHAT_JS)
 
     def test_support_and_shop_are_pinned_on_top_of_list(self):
         """پشتیبانی و شاپ آسترا دو موردِ ثابتِ ابتدای لیست‌اند."""

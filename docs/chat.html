@@ -1119,11 +1119,13 @@ input,textarea{font:inherit}
 </style>
 <link rel="stylesheet" href="./twitter.css">
 <link rel="stylesheet" href="./assets/games.css">
+<link rel="stylesheet" href="./assets/ios-ui.css">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.1-2.9-.4L4.5 20.5l1.3-3.4A6.9 6.9 0 013.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></symbol>
+<symbol id="i-services" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.1"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13"/><path d="M5.5 12h13"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.5L10.5 14"/><path d="M21 3.5l-6.8 17-3.7-6.5-6.5-3.7z"/></symbol>
@@ -1190,10 +1192,17 @@ input,textarea{font:inherit}
 </defs></svg>
 
 <div class="load" id="load"><div class="sp"></div></div>
+<div class="welcome-island" id="welcomeIsland" hidden aria-hidden="true">
+ <div class="welcome-island__pill">
+  <div class="welcome-island__content"><span class="welcome-island__icon"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="welcome-island__copy"><b>خوش آمدید</b><small>آسترا در کنار توست</small></span></div>
+  <span class="welcome-island__camera" aria-hidden="true"></span>
+ </div>
+</div>
+<div class="sr-only" id="welcomeLive" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- راه‌اندازی: نام و پروفایل -->
 <div class="onb" id="onb" hidden>
- <div class="big"><svg><use href="#i-chat"/></svg></div>
+ <div class="big"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
  <h1>پیام‌رسان آسترا</h1>
  <p>گفتگوی مستقیم، لحظه‌ای و امن.<br>اول نامت را بگو، بعد عکسِ پروفایلت را بگذار.</p>
  <div id="onbStep1" style="display:flex;flex-direction:column;gap:13px">
@@ -1221,7 +1230,7 @@ input,textarea{font:inherit}
  <!-- سرصفحه -->
  <header class="hdr">
   <button class="ico away" id="hBack" hidden><svg class="ic"><use href="#i-back"/></svg></button>
-  <div class="logo" id="hLogo"><svg><use href="#i-chat"/></svg></div>
+  <div class="logo" id="hLogo"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
   <div class="hdr-t">
    <b id="hTitle">پیام‌رسان آسترا</b>
    <em><span class="dot" id="hDot"></span><span id="hSub">در حال آماده‌سازی…</span></em>
@@ -1271,8 +1280,26 @@ input,textarea{font:inherit}
 
   <!-- حساب کاربری -->
   <div class="page" id="vMe" hidden>
-   <div class="phead"><button class="ico away" data-back="1"><svg class="ic"><use href="#i-back"/></svg></button><b>حساب کاربری</b></div>
+   <div class="phead"><button class="ico away" data-back="1" type="button" aria-label="بازگشت از حساب کاربری"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><b>حساب کاربری</b></div>
    <div class="body pad" id="meBody"></div>
+  </div>
+
+  <!-- خدمات -->
+  <div class="page" id="vServices" hidden>
+   <div class="phead"><button class="ico away" data-back="1" type="button" aria-label="بازگشت از خدمات"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><b>خدمات</b></div>
+   <div class="body pad" id="servicesBody">
+    <section class="services-content" aria-labelledby="servicesTitle">
+     <div class="services-card">
+      <div class="services-mark" aria-hidden="true"><svg class="ic"><use href="#i-services"/></svg></div>
+      <div class="services-overline">آسترا برای تو</div>
+      <h2 id="servicesTitle">خدمات آسترا</h2>
+      <p>خدمات تازه به‌زودی اینجا در دسترس خواهند بود.</p>
+      <div class="services-status"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>در حال ساخت</span></div>
+     </div>
+     <p class="services-note">این بخش برای همهٔ کاربران در حال آماده‌سازی است.</p>
+     <button class="services-home" id="servicesBack" data-back="1" type="button"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> بازگشت به پیام‌ها</button>
+    </section>
+   </div>
   </div>
 
   <!-- کیکا شاپ (آگهی‌ها) -->
@@ -1322,11 +1349,12 @@ input,textarea{font:inherit}
  </div>
 
  <!-- تب‌بارِ پایین -->
- <nav class="tabbar" id="tabbar" hidden>
-  <button class="tab on" data-tab="msgs"><svg class="ic"><use href="#i-chat"/></svg>پیام‌ها<span class="tg" id="tbMsgs" hidden></span></button>
-  <button class="tab" data-tab="set"><svg class="ic"><use href="#i-gear"/></svg>تنظیمات</button>
-  <button class="tab" data-tab="me"><svg class="ic"><use href="#i-user"/></svg>حساب کاربری</button>
-  <button class="tab" data-tab="x"><svg class="ic"><use href="#i-xlogo"/></svg>توییتر</button>
+ <nav class="tabbar" id="tabbar" aria-label="منوی اصلی" hidden>
+  <button class="tab on" data-tab="msgs" type="button" aria-label="پیام‌ها" aria-controls="vList" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="tab-label">پیام‌ها</span><span class="tg" id="tbMsgs" hidden></span></button>
+  <button class="tab" data-tab="set" type="button" aria-controls="vSet"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="tab-label">تنظیمات</span></button>
+  <button class="tab" data-tab="me" type="button" aria-controls="vMe"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span class="tab-label">حساب کاربری</span></button>
+  <button class="tab" data-tab="services" type="button" aria-controls="vServices"><svg class="ic" aria-hidden="true"><use href="#i-services"/></svg><span class="tab-label">خدمات</span></button>
+  <button class="tab" data-tab="x" type="button" aria-controls="vX"><svg class="ic" aria-hidden="true"><use href="#i-xlogo"/></svg><span class="tab-label">توییتر</span></button>
  </nav>
 
  <!-- نوشتن -->
@@ -1535,7 +1563,28 @@ function ago(ts){
 function toast(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');
  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)}
 function buzz(){try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred('light')}catch(e){}}
-async function copy(t){try{await navigator.clipboard.writeText(t);toast('کپی شد')}catch(e){toast(t)}}
+async function copy(t){
+ const text=String(t==null?'':t);if(!text){toast('چیزی برای کپی نیست');return}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);toast('کپی شد');return}}catch(e){}
+ const previous=document.activeElement,field=document.createElement('textarea');let ok=false;
+ field.value=text;field.setAttribute('readonly','');field.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none;font-size:16px';
+ document.body.appendChild(field);field.select();field.setSelectionRange(0,text.length);
+ try{ok=typeof document.execCommand==='function'&&document.execCommand('copy')}catch(e){}
+ field.remove();if(previous&&typeof previous.focus==='function')try{previous.focus({preventScroll:true})}catch(e){}
+ toast(ok?'کپی شد':text)}
+
+let welcomeStarted=0,welcomeFrame=0,welcomeClose=0,welcomeHide=0;
+function showWelcome(){
+ const island=$('#welcomeIsland');if(!island||!island.hidden||welcomeStarted&&Date.now()-welcomeStarted<3100)return;
+ welcomeStarted=Date.now();clearTimeout(welcomeClose);clearTimeout(welcomeHide);if(welcomeFrame)cancelAnimationFrame(welcomeFrame);
+ island.hidden=false;island.classList.remove('is-open','is-closing');island.setAttribute('aria-hidden','false');
+ const live=$('#welcomeLive');if(live)live.textContent='خوش آمدید';
+ welcomeFrame=requestAnimationFrame(()=>{welcomeFrame=requestAnimationFrame(()=>{
+  if(!island.hidden)island.classList.add('is-open')})});
+ welcomeClose=setTimeout(()=>{
+  if(island.hidden)return;island.classList.add('is-closing');
+  welcomeHide=setTimeout(()=>{island.hidden=true;island.classList.remove('is-open','is-closing');island.setAttribute('aria-hidden','true');if(live)live.textContent=''},440)
+ },2700)}
 const variant=s=>{let h=0;for(let i=0;i<String(s).length;i++)h=(h*31+String(s).charCodeAt(i))|0;
  return 'v'+(Math.abs(h)%5+1)};
 
@@ -1586,7 +1635,7 @@ function load(){
  S.net=lsGet(K.net)||'pn';
  try{const a=lsJ(K.ava,null);if(a&&typeof a==='object'){S.ava={c:Number(a.c)||0,img:String(a.img||'')}}else{S.ava={c:Math.floor(Math.random()*6),img:''}}}catch(e){S.ava={c:0,img:''}}
  try{const pr=lsJ(K.peers,null);if(pr&&typeof pr==='object')S.peers=pr}catch(e){S.peers={}}
- S.notif=lsGet(K.notif)==='1';
+ const notifPref=lsGet(K.notif);S.notif=notifPref===null?!!(window.Notification&&Notification.permission==='granted'):notifPref==='1';
  S.chatBg=lsGet(K.chatBg)||'plain';
  /* در تلگرام: هویت پایدار از حسابِ تلگرام */
  try{
@@ -1597,13 +1646,13 @@ function load(){
  }catch(e){}
  if(!S.id){S.id=tail()+tail();lsSet(K.id,S.id)}
 }
-const saveChats=()=>lsSet(K.chats,JSON.stringify(S.chats.slice(0,60)));
+const saveChats=()=>{lsSet(K.chats,JSON.stringify(S.chats.slice(0,60)));paintBadge()};
 const msgKey=c=>'ax_m_'+c;
 const saveMsgs=()=>{if(!S.cur)return;try{lsSet(msgKey(S.cur.c),JSON.stringify(S.msgs.slice(-120)))}catch(e){}};
 const loadMsgs=c=>{const a=lsJ(msgKey(c),[]);return Array.isArray(a)?a.filter(m=>m&&m.i):[]};
 const unreadKey=c=>'ax_u_'+c;
 const getUnread=c=>Number(lsGet(unreadKey(c))||0);
-const setUnread=(c,n)=>lsSet(unreadKey(c),String(Math.max(0,n)));
+const setUnread=(c,n)=>{lsSet(unreadKey(c),String(Math.max(0,n)));paintBadge()};
 
 /* ---------- پاکت ---------- */
 function norm(env){
@@ -1706,7 +1755,7 @@ function showTyping(){
 function notify(chat,e){
  buzz();
  if(S.view==='chat'&&S.cur&&S.cur.c===chat.c)return;
- if(window.Notification&&Notification.permission==='granted'&&document.hidden){
+ if(S.notif&&window.Notification&&Notification.permission==='granted'&&document.hidden){
   try{const n=new Notification(chat.n||'پیام تازه',{body:(e.n?e.n+': ':'')+(e.t||'عکس'),tag:'ax_'+chat.c});
    n.onclick=()=>{window.focus();openChat(chat.c);n.close()}}catch(x){}}
  toast('پیام تازه در «'+short(chat.n||'گفتگو',18)+'»');
@@ -1801,7 +1850,7 @@ async function openChat(code){
  if(window.AstraTwitter)window.AstraTwitter.close();
  tgBack();
  S.tab='msgs';S.lastChat=lower(code);
- ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ ['vSupport','vShop','vGame','vSet','vMe','vServices','vX','vKika','vAd','vSupChat','vProf','vAdmin'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const hd0=document.querySelector('.hdr');if(hd0)hd0.hidden=false;
  if(typeof GAME!=='undefined'&&GAME.open)gameReset()
  code=lower(code);const ch=addChat(code);
@@ -2049,7 +2098,7 @@ function openAdmin(){
  ADM.open=true;ADM.items=[];ADM.sig='';ADM.replyTo=null;
  const chat=$('#vSupChat');if(chat)chat.hidden=true;
  const sup=$('#vSupport');if(sup)sup.hidden=true;
- ['vList','vChat','vShop','vGame','vSet','vMe','vX','vProf'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ ['vList','vChat','vShop','vGame','vSet','vMe','vServices','vX','vProf'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const tb=$('#tabbar');if(tb)tb.hidden=true;
  S.view='page';
  const el=$('#vAdmin');if(el)el.hidden=false;
@@ -2282,11 +2331,10 @@ function showList(){
   const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
  if(S.cur){const c=S.chats.find(x=>x.c===S.cur.c);if(c){c.rd=Math.max(c.rd||0,Date.now());saveChats()}}
  S.view='list';S.mode='list';S.cur=null;S.reply=null;clearReply();S.tab='msgs';
- ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ ['vSupport','vShop','vGame','vSet','vMe','vServices','vX','vKika','vAd','vSupChat','vProf','vAdmin'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
  const hd=document.querySelector('.hdr');if(hd)hd.hidden=false;
  setHdrBack('list');
- const tb1=$('#tabbar');if(tb1&&S.name)tb1.hidden=false;
- const tb=$('#tabbar');if(tb)Array.from(tb.querySelectorAll('.tab')).forEach(b=>b.classList.toggle('on',b.dataset.tab==='msgs'));
+ const tb1=$('#tabbar');if(tb1&&S.name)tb1.hidden=false;paintTabs('msgs');syncTabbar();
  $('#vList').hidden=false;$('#vChat').hidden=true;$('#comp').hidden=true;
  $('#hBack').hidden=true;$('#hMenu').hidden=true;
  $('#hTitle').textContent='پیام‌رسان آسترا';
@@ -2297,7 +2345,7 @@ function showList(){
 
 function tgBack(){
  try{if(!tg||!tg.BackButton)return;
-  if(S.view==='chat'||typeof GAME!=='undefined'&&GAME.open||S.tab==='x'&&window.AstraTwitter&&window.AstraTwitter.canBack())tg.BackButton.show();else tg.BackButton.hide()}catch(e){}}
+  if(S.view==='chat'||typeof GAME!=='undefined'&&GAME.open||S.view==='page'&&S.tab!=='msgs'&&S.tab!=='x'||S.tab==='x'&&window.AstraTwitter&&window.AstraTwitter.canBack())tg.BackButton.show();else tg.BackButton.hide()}catch(e){}}
 
 function goBack(){
  buzz();
@@ -2325,11 +2373,13 @@ function toggleTheme(){
  const now=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
  document.documentElement.setAttribute('data-theme',now);lsSet(K.theme,now);paintTheme();buzz()}
 
-function askNotify(){
- try{
-  if(!window.Notification){toast('این مرورگر اعلان ندارد');return}
-  Notification.requestPermission().then(p=>toast(p==='granted'?'اعلان‌ها فعال شد':'اعلان‌ها رد شد'))}
+async function toggleNotifications(){
+ if(S.notif){S.notif=false;lsSet(K.notif,'0');toast('اعلان‌ها خاموش شد');return}
+ if(!window.Notification){toast('این مرورگر اعلان ندارد');return}
+ try{const p=await Notification.requestPermission();S.notif=p==='granted';lsSet(K.notif,S.notif?'1':'0');
+  toast(S.notif?'اعلان‌ها فعال شد':'اعلان‌ها رد شد')}
  catch(e){toast('اعلان در دسترس نیست')}}
+async function askNotify(){await toggleNotifications();paintMeNotify()}
 
 /* ═════════════ اضافه‌ها: پروفایل، منوی موبایلی، صفحه‌ها ═════════════ */
 function avaClass(i){return 'av'+((Number(i)||0)%6)}
@@ -2340,19 +2390,27 @@ function paintAva(){
  $$('.pf-ava').forEach(el=>{
   el.className='pf-ava '+avaClass(S.ava.c);
   el.innerHTML=(S.ava.img?'<img src="'+esc(S.ava.img)+'" alt="">':ch)
-   +'<span class="cam"><svg class="ic"><use href="#i-cam"/></svg></span>';});
+   +'<span class="cam" aria-hidden="true"><svg class="ic"><use href="#i-cam"/></svg></span>';});
+ $$('.pf-pick').forEach(paintPick);
 }
 
+function paintPick(host){
+ if(!host)return;
+ host.querySelectorAll('[data-av]').forEach(b=>{
+  const selected=S.ava.c===Number(b.dataset.av)&&!S.ava.img;
+  b.classList.toggle('sel',selected);b.setAttribute('aria-pressed',String(selected));
+  if(selected&&!b.querySelector('.ic'))b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>';
+  else if(!selected)b.innerHTML='';
+ });
+}
 function buildPick(hostSel){
  const host=$(hostSel);if(!host)return;
  const names=['آبی','بنفش','فیروزه‌ای','مرجانی','کهربایی','لاجوردی'];
  host.innerHTML=[0,1,2,3,4,5].map(i=>
-  '<button type="button" class="'+avaClass(i)+(S.ava.c===i&&!S.ava.img?' sel':'')+'" data-av="'+i+'" title="رنگِ '+names[i]+'" aria-label="رنگِ '+names[i]+'">'
-   +(S.ava.c===i&&!S.ava.img?'<svg class="ic"><use href="#i-check"/></svg>':'')+'</button>'
+  '<button type="button" class="'+avaClass(i)+'" data-av="'+i+'" title="رنگِ '+names[i]+'" aria-label="رنگِ '+names[i]+'" aria-pressed="false"></button>'
  ).join('');
  host.querySelectorAll('button').forEach(b=>{
-  b.onclick=()=>{S.ava={c:Number(b.dataset.av),img:''};saveAva();buzz();paintAva();
-   host.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}});
+  b.onclick=()=>{S.ava={c:Number(b.dataset.av),img:''};saveAva();buzz();paintAva()}});
  paintAva();
 }
 
@@ -2373,7 +2431,7 @@ function shrinkAva(file){
   fr.onerror=()=>res(null);fr.readAsDataURL(file)})}
 
 async function onAvaFile(e){
- const f=e.target.files&&e.target.files[0];if(!f)return;
+ const f=e.target.files&&e.target.files[0];if(!f)return;e.target.value='';
  const d=await shrinkAva(f);
  if(!d){toast('عکس خوانده نشد');return}
  S.ava={c:S.ava.c||0,img:d};saveAva();paintAva();buzz();toast('عکسِ پروفایل عوض شد');
@@ -2401,9 +2459,15 @@ function pubAva(code){
  pub(chan(code),{k:'av',f:S.id,n:S.name||'مهمان',av:S.ava.c,img:S.ava.img||'',ts:now}).catch(()=>{})}
 
 /* ── منوی موبایلی (تب‌بار) ── */
-const TABS=['msgs','set','me','x'];
+const TABS=['msgs','set','me','services','x'];
 let builtSet=false,builtMe=false;
 
+function paintTabs(t){
+ const bar=$('#tabbar');if(!bar)return;
+ Array.from(bar.querySelectorAll('.tab')).forEach(b=>{const active=b.dataset.tab===t;b.classList.toggle('on',active);
+  if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+}
+function syncTabbar(){const app=$('#app'),bar=$('#tabbar');if(app&&bar)app.classList.toggle('has-tabs',!bar.hidden)}
 function showHdr(on){const h=document.querySelector('.hdr');if(h)h.hidden=!on}
 function setHdrBack(mode){           /* 'chat' | 'page' | 'list' */
  const b=$('#hBack');if(!b)return;
@@ -2417,10 +2481,7 @@ function setTab(t,quiet){
   KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
   const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
  if(t!=='support'&&t!=='shop'&&TABS.indexOf(t)<0)t='msgs';
- if(t!=='msgs'&&t!=='set'&&t!=='me'&&t!=='x'&&t!=='support'&&t!=='shop')t='msgs';
- S.tab=t;
- const bar=$('#tabbar');
- if(bar){Array.from(bar.querySelectorAll('.tab')).forEach(b=>b.classList.toggle('on',b.dataset.tab===t))}
+ S.tab=t;paintTabs(t);
  if(t==='msgs'){
   showHdr(true);
   if(S.cur&&S.view==='chat'){S.view='chat';setHdrBack('chat');return}
@@ -2430,16 +2491,15 @@ function setTab(t,quiet){
  S.view='page';S.mode='list';S.cur=null;
  showHdr(false);
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;$('#replyBar').hidden=true;
- ['vSupport','vShop','vGame','vSet','vMe','vX','vKika','vAd'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
- const map={support:'vSupport',shop:'vShop',set:'vSet',me:'vMe',x:'vX'};
+ ['vSupport','vShop','vGame','vSet','vMe','vServices','vX','vKika','vAd','vSupChat','vProf','vAdmin'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+ const map={support:'vSupport',shop:'vShop',set:'vSet',me:'vMe',services:'vServices',x:'vX'};
  const page=$('#'+(map[t]||'vSupport'));if(page)page.hidden=false;
  setHdrBack('page');showHdr(false);
  if(t==='set')buildSet();
  if(t==='me')buildMe();
  if(t==='x'){if(window.AstraTwitter)window.AstraTwitter.open();buzz()}
  else if(window.AstraTwitter)window.AstraTwitter.close();
- const bar3=$('#tabbar');if(bar3)Array.from(bar3.querySelectorAll('.tab')).forEach(b=>b.classList.toggle('on',b.dataset.tab===t))
- const bar2=$('#tabbar');if(bar2)bar2.hidden=false;
+ const bar2=$('#tabbar');if(bar2)bar2.hidden=false;syncTabbar();
  tgBack();
  if(S.view==='page'&&S.mode==='list'&&!S.lastOk)startLoop();
  if(!S.lastOk)startLoop()}
@@ -2455,14 +2515,15 @@ function soonPage(host,icon,title,txt){
   +'</div>'}
 
 function openSoon(kind){
+ if(window.AstraTwitter)window.AstraTwitter.close();
  if(typeof GAME!=='undefined'&&GAME.open)gameReset();
  const map={support:'vSupport',shop:'vShop'};
  const id=map[kind]||'vSupport';
  S.view='page';
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;
- ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(x=>{const el=$('#'+x);if(el)el.hidden=true});
+ ['vSupport','vShop','vGame','vSet','vMe','vServices','vX','vKika','vAd','vSupChat','vProf','vAdmin'].forEach(x=>{const el=$('#'+x);if(el)el.hidden=true});
  const el=$('#'+id);if(el)el.hidden=false;
- const bar=$('#tabbar');if(bar)bar.hidden=false;
+ const bar=$('#tabbar');if(bar)bar.hidden=false;syncTabbar();
  showHdr(false);
  const p=el&&el.querySelector('.phead b');if(p)p.textContent=kind==='shop'?'شاپ آسترا':'پشتیبانی';
  tgBack()}
@@ -2621,7 +2682,7 @@ function openProfile(kind){
   ?'پشتیبانیِ رسمیِ پیام‌رسان آسترا.<br>گزارشِ مشکل، تخلف و پاسخ به پرسش‌ها — تا ۲۴ ساعت.'
   :'فروشگاهِ رسمیِ آسترا.<br>محصولات و خدماتِ ویژه — به‌زودی.';
  S.prof={kind:kind};
- $('#vSupport').hidden=true;$('#vShop').hidden=true;$('#vProf').hidden=false;
+ $('#vSupport').hidden=true;$('#vShop').hidden=true;$('#vServices').hidden=true;$('#vProf').hidden=false;
  $('#vProf').innerHTML=''
  +'<div class="phead"><button class="ico away" data-back="1" id="profBack"><svg class="ic"><use href="#i-back"/></svg></button><b>پروفایل</b></div>'
  +'<div class="body pad">'
@@ -2717,7 +2778,7 @@ function kikaNorm(e){
 async function openKika(){
  if(typeof GAME!=='undefined'&&GAME.open)gameReset();
  const el=$('#vKika');if(!el)return;
- ['vList','vChat','vShop','vSupport','vSet','vMe','vX','vProf','vSupChat','vAdmin'].forEach(id=>{
+ ['vList','vChat','vShop','vSupport','vSet','vMe','vServices','vX','vProf','vSupChat','vAdmin'].forEach(id=>{
   const x=$('#'+id);if(x)x.hidden=true});
  $('#comp').hidden=true;const rb=$('#replyBar');if(rb)rb.hidden=true;
  el.hidden=false;S.view='page';S.mode='list';
@@ -2788,7 +2849,7 @@ async function openAd(id){
  const a=KADS.find(x=>x.i===id);if(!a)return;
  AD_CUR=a;
  S.lastChat=null;
- ['vList','vChat','vShop','vSupport','vSet','vMe','vX','vProf','vSupChat','vAdmin','vKika'].forEach(x=>{
+ ['vList','vChat','vShop','vSupport','vSet','vMe','vServices','vX','vProf','vSupChat','vAdmin','vKika'].forEach(x=>{
   const el=$('#'+x);if(el)el.hidden=true});
  const el=$('#vAd');if(!el)return;
  el.hidden=false;S.view='page';S.mode='list';
@@ -2879,7 +2940,7 @@ function openKikaAdmin(){
  if(typeof GAME!=='undefined'&&GAME.open)gameReset();
  ADM.open=false;ADM.items=[];ADM.replyTo=null;
  KADM.open=true;KADM.editing=null;KADM.imgs=[];KADM.step='list';
- ['vList','vChat','vShop','vSupport','vGame','vSet','vMe','vX','vProf','vSupChat','vAdmin','vKika','vAd'].forEach(id=>{
+ ['vList','vChat','vShop','vSupport','vGame','vSet','vMe','vServices','vX','vProf','vSupChat','vAdmin','vKika','vAd'].forEach(id=>{
   const el=$('#'+id);if(el)el.hidden=true});
  const tb=$('#tabbar');if(tb)tb.hidden=true;
  S.view='page';
@@ -3189,9 +3250,9 @@ function buildSet(){
   +'<button class="lrow2" id="setTheme"><span class="lic"><svg class="ic"><use href="#'+(dark?'i-moon':'i-sun')+'"/></svg></span>'
    +'<span class="ltx"><b>تمِ '+(dark?'تاریک':'روشن')+'</b><em>ظاهرِ برنامه</em></span>'
    +'<span class="sw'+(dark?' on':'')+'"></span></button>'
-  +'<button class="lrow2" id="setNotif"><span class="lic"><svg class="ic"><use href="#i-bell"/></svg></span>'
+  +'<button class="lrow2" id="setNotif" aria-pressed="'+S.notif+'"><span class="lic"><svg class="ic"><use href="#i-bell"/></svg></span>'
    +'<span class="ltx"><b>اعلانِ پیام‌های تازه</b><em>'+(S.notif?'روشن است':'خاموش است')+'</em></span>'
-   +'<span class="sw'+(S.notif?' on':'')+'"></span></button>'
+   +'<span class="sw'+(S.notif?' on':'')+'" aria-hidden="true"></span></button>'
  +'</div>'
  +'<div class="sec-t"><svg class="ic"><use href="#i-image"/></svg> پس‌زمینهٔ گفتگو</div>'
  +'<div class="card" style="padding:11px">'
@@ -3216,12 +3277,7 @@ function buildSet(){
  +'</div>';
  buildChatBgChoices();
  const st=$('#setTheme');if(st)st.onclick=()=>{toggleTheme();buildSet()};
- const sn=$('#setNotif');if(sn)sn.onclick=async()=>{
-  if(!window.Notification){toast('این مرورگر اعلان ندارد');return}
-  try{const p=await Notification.requestPermission();
-   S.notif=p==='granted';lsSet(K.notif,S.notif?'1':'0');
-   toast(S.notif?'اعلان‌ها فعال شد':'اعلان‌ها رد شد');buildSet()}
-  catch(e){toast('اعلان در دسترس نیست')}};
+ const sn=$('#setNotif');if(sn)sn.onclick=async()=>{await toggleNotifications();buildSet()};
  const sm=$('#setMe');if(sm)sm.onclick=()=>setTab('me');
  const gm=$('#setGoMe');if(gm)gm.onclick=()=>{buzz();setTab('me')};
  const sw=$('#setWipe');if(sw)sw.onclick=()=>{
@@ -3229,70 +3285,77 @@ function buildSet(){
   try{Object.keys(localStorage).filter(k=>k.indexOf('ax_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
   location.reload()}
 }
+function paintMeNotify(){
+ const nt=$('#meNotify');if(!nt)return;
+ nt.setAttribute('aria-pressed',String(S.notif));
+ const sw=nt.querySelector('.sw'),sub=nt.querySelector('.ltx em'),ic=nt.querySelector('.lic');
+ if(sw)sw.classList.toggle('on',S.notif);if(ic)ic.classList.toggle('green',S.notif);
+ if(sub)sub.textContent=S.notif?'اعلان‌ها در این دستگاه فعال‌اند':'برای فعال‌سازی، اجازهٔ مرورگر را بده';
+}
 function buildMe(){
  const h=$('#meBody');if(!h)return;
  const n=(S.chats||[]).length;
  h.innerHTML=''
- +'<div class="acct-hero">'
-  +'<button class="pf-ava '+avaClass(S.ava.c)+'" id="meAva" aria-label="تغییرِ عکسِ پروفایل"></button>'
-  +'<span class="acct-edit"><svg class="ic"><use href="#i-cam"/></svg> تغییرِ عکس</span>'
-  +'<div class="pf-name">'+esc(S.name||'مهمان')+'</div>'
+ +'<section class="acct-hero" aria-label="پروفایل شخصی">'
+  +'<div class="acct-kicker"><span><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> حساب آسترا</span><span class="acct-status"><i aria-hidden="true"></i> شخصی</span></div>'
+  +'<div class="acct-identity">'
+   +'<button type="button" class="pf-ava '+avaClass(S.ava.c)+'" id="meAva" aria-label="تغییرِ عکسِ پروفایل" title="تغییرِ عکسِ پروفایل"></button>'
+   +'<div class="acct-identity-copy"><div class="pf-name" id="meDisplayName">'+esc(S.name||'مهمان')+'</div>'
+    +'<button type="button" class="acct-edit" id="meEditAva"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg> تغییرِ عکس</button></div>'
+  +'</div>'
   +'<div class="acct-id"><span>شناسهٔ آسترا</span><code>'+esc(S.id||'')+'</code>'
-   +'<button id="meCopyId" aria-label="کپی شناسه"><svg class="ic"><use href="#i-copy"/></svg></button></div>'
- +'</div>'
+   +'<button type="button" id="meCopyId" aria-label="کپی شناسه" title="کپی شناسه"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>'
+ +'</section>'
  +'<div class="acct-stats">'
-  +'<div class="acct-stat"><span class="lic" style="background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--a1)"><svg class="ic"><use href="#i-chat"/></svg></span>'
-   +'<span><b>'+fa(n)+'</b><em>گفتگوهای این دستگاه</em></span></div>'
-  +'<div class="acct-stat"><span class="lic" style="background:rgba(129,140,248,.14);color:#818cf8"><svg class="ic"><use href="#i-bell"/></svg></span>'
-   +'<span><b>'+fa(totalUnread())+'</b><em>پیامِ نخوانده</em></span></div>'
+  +'<div class="acct-stat"><span class="lic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>'
+   +'<span><b id="meChatCount">'+fa(n)+'</b><em>گفتگوهای این دستگاه</em></span></div>'
+  +'<div class="acct-stat unread"><span class="lic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span>'
+   +'<span><b id="meUnreadCount">'+fa(totalUnread())+'</b><em>پیامِ نخوانده</em></span></div>'
  +'</div>'
- +'<div class="sec-t"><svg class="ic"><use href="#i-pen"/></svg> نامِ نمایشی</div>'
- +'<div class="card" style="padding:12px">'
-  +'<div class="field"><input id="meName" maxlength="24" placeholder="نامی که دیگران می‌بینند" value="'+esc(S.name||'')+'"><svg class="ic"><use href="#i-user"/></svg></div>'
-  +'<div class="acts"><button class="acc acct-save" id="meSave"><svg class="ic"><use href="#i-check"/></svg> ذخیرهٔ تغییرات</button></div>'
+ +'<div class="sec-t"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> نامِ نمایشی</div>'
+ +'<div class="card acct-form">'
+  +'<div class="field"><input id="meName" maxlength="24" placeholder="نامی که دیگران می‌بینند" aria-label="نام نمایشی" autocomplete="nickname" value="'+esc(S.name||'')+'"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div>'
+  +'<div class="acts"><button type="button" class="acc acct-save" id="meSave"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> ذخیرهٔ تغییرات</button></div>'
  +'</div>'
- +'<div class="sec-t"><svg class="ic"><use href="#i-palette"/></svg> عکس و رنگِ پروفایل</div>'
- +'<div class="card" style="padding:12px">'
-  +'<div class="pf-pick" id="mePick"></div>'
+ +'<div class="sec-t"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg> عکس و رنگِ پروفایل</div>'
+ +'<div class="card acct-colors">'
+  +'<div class="pf-pick" id="mePick" role="group" aria-label="رنگِ پروفایل"></div>'
   +'<p class="acct-pick-note">یک رنگ انتخاب کن یا روی تصویرِ بالا بزن تا عکسِ دلخواهت را بگذاری.</p>'
  +'</div>'
- +'<div class="sec-t"><svg class="ic"><use href="#i-bell"/></svg> اعلان‌ها</div>'
- +'<button class="lrow2 card" id="meNotify" style="padding:13px">'
-  +'<span class="lic '+(S.notif?'green':'')+'"><svg class="ic"><use href="#i-bell"/></svg></span>'
-  +'<span class="ltx"><b>پیام‌های تازه</b><em>'+(S.notif?'اعلان‌ها در این دستگاه فعال‌اند':'برای فعال‌سازی، اجازهٔ مرورگر را بده')+'</em></span>'
-  +'<svg class="lch ic"><use href="#i-chev"/></svg></button>'
- +'<div class="acct-notice"><svg class="ic"><use href="#i-info"/></svg><span>نام، تصویر و تنظیماتِ این صفحه روی همین دستگاه ذخیره می‌شوند. شناسهٔ آسترا برای گفتگوها استفاده می‌شود.</span></div>';
- buildPick('#mePick');
- paintAva();
- const av=$('#meAva');if(av)av.onclick=()=>{const f=$('#avaFile');if(f)f.click()};
- const sv=$('#meSave');if(sv)sv.onclick=()=>{
-  const v=String($('#meName').value||'').trim();
+ +'<div class="sec-t"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg> اعلان‌ها</div>'
+ +'<button type="button" class="lrow2 card" id="meNotify" aria-pressed="false">'
+  +'<span class="lic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span>'
+  +'<span class="ltx"><b>پیام‌های تازه</b><em></em></span><span class="sw" aria-hidden="true"></span></button>'
+ +'<div class="acct-notice"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>نام، تصویر و تنظیماتِ این صفحه روی همین دستگاه ذخیره می‌شوند. شناسهٔ آسترا برای گفتگوها استفاده می‌شود.</span></div>';
+ buildPick('#mePick');paintAva();paintMeNotify();
+ const av=$('#meAva'),edit=$('#meEditAva');const choose=()=>{const f=$('#avaFile');if(f)f.click()};if(av)av.onclick=choose;if(edit)edit.onclick=choose;
+ const sv=$('#meSave'),input=$('#meName');if(sv)sv.onclick=()=>{
+  const v=String(input.value||'').trim();
   if(v.length<2){toast('نام کوتاه است');return}
-  S.name=v.slice(0,24);lsSet(K.name,S.name);buzz();toast('نام ذخیره شد');buildMe();
+  S.name=v.slice(0,24);lsSet(K.name,S.name);buzz();toast('نام ذخیره شد');
+  const name=$('#meDisplayName');if(name)name.textContent=S.name;paintAva();
   if(S.cur)pubAva(S.cur.c)};
+ if(input)input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sv.click()}};
  const cp=$('#meCopyId');if(cp)cp.onclick=()=>copy(S.id||'');
- const nt=$('#meNotify');if(nt)nt.onclick=async()=>{
-  if(!window.Notification){toast('این مرورگر اعلان ندارد');return}
-  try{const p=await Notification.requestPermission();S.notif=p==='granted';lsSet(K.notif,S.notif?'1':'0');
-   toast(S.notif?'اعلان‌ها فعال شد':'اعلان‌ها رد شد');buildMe()}
-  catch(e){toast('اعلان در دسترس نیست')}}}
+ const nt=$('#meNotify');if(nt)nt.onclick=async()=>{await toggleNotifications();paintMeNotify()}}
 
 
 /* اتصالِ تب‌بار و صفحه‌های ثابت */
 let tabsWired=false;
 function bootTabs(){
- const bar=$('#tabbar');if(bar)bar.hidden=false;
+ const bar=$('#tabbar');if(bar)bar.hidden=false;syncTabbar();paintTabs(S.tab);
  buildSoonPages();
  if(tabsWired)return;tabsWired=true;
- if(bar)Array.from(bar.querySelectorAll('.tab')).forEach(b=>{b.onclick=()=>{buzz();setTab(b.dataset.tab)}});
+ if(bar){Array.from(bar.querySelectorAll('.tab')).forEach(b=>{b.onclick=()=>{buzz();setTab(b.dataset.tab)}});
+  if(window.MutationObserver)new MutationObserver(syncTabbar).observe(bar,{attributes:true,attributeFilter:['hidden']})}
  const af=$('#avaFile');if(af)af.onchange=onAvaFile;
  $$('[data-back]').forEach(b=>{if(!b.dataset.wired){b.dataset.wired='1';b.onclick=()=>goBack()}});
  paintAva();paintBadge()
 }
 function paintBadge(){
- const b=$('#tbMsgs');if(!b)return;
- const u=totalUnread();
- if(u){b.textContent=fa(u);b.hidden=false}else{b.hidden=true}}
+ const u=totalUnread(),b=$('#tbMsgs'),chats=$('#meChatCount'),unread=$('#meUnreadCount');
+ if(b){if(u){b.textContent=fa(u);b.hidden=false}else{b.hidden=true}}
+ if(chats)chats.textContent=fa((S.chats||[]).length);if(unread)unread.textContent=fa(u)}
 
 /* ═══════════════ گیم آسترا: شطرنج، کوییز، دوز و چینش کلمات ═══════════════ */
 const GAME_STATS_KEY='ax_game_stats';
@@ -3336,14 +3399,15 @@ function gameAsk(message,action,title='خروج از بازی؟'){const el=$('#g
 function gameWireBack(){const host=$('#gameBody');if(host)host.querySelectorAll('[data-game-back]').forEach(x=>x.onclick=gameBack)}
 function gameScreen(screen){GAME.screen=screen;renderGame();const h=$('#gameBody');if(h)h.scrollTop=0}
 function openGame(){
+ if(window.AstraTwitter)window.AstraTwitter.close();
  gameReset();GAME.open=true;GAME.screen='home';GAME.stats=gameStatsLoad();
  S.view='page';S.mode='list';S.cur=null;S.tab='msgs';
  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;$('#replyBar').hidden=true;
- ['vSupport','vShop','vSet','vMe','vX','vKika','vAd','vGame','vSupChat','vProf','vAdmin'].forEach(id=>{const e=$('#'+id);if(e)e.hidden=true});
+ ['vSupport','vShop','vSet','vMe','vServices','vX','vKika','vAd','vGame','vSupChat','vProf','vAdmin'].forEach(id=>{const e=$('#'+id);if(e)e.hidden=true});
  const page=$('#vGame');if(page)page.hidden=false;
  const head=document.querySelector('.hdr');if(head)head.hidden=true;
  const bar=$('#tabbar');if(bar){bar.hidden=false;bar.classList.add('game-on')}
- const gameTabbar=$$('#tabbar .tab');gameTabbar.forEach(x=>x.classList.toggle('on',x.dataset.tab==='msgs'));
+ paintTabs('msgs');syncTabbar();
  buildGame();tgBack()}
 function buildGame(){GAME.stats=GAME.stats||gameStatsLoad();renderGame()}
 function renderGame(){
@@ -3552,7 +3616,8 @@ function boot(){
  const viewParam=new URLSearchParams(location.search).get('view');
  const directTwitter=viewParam==='twitter'||!!new URLSearchParams(location.search).get('post');
  const directGames=viewParam==='games'||viewParam==='game';
- if(!S.name&&!directTwitter&&!directGames){
+ const directServices=viewParam==='services';
+ if(!S.name&&!directTwitter&&!directGames&&!directServices){
   const onb=$('#onb');onb.hidden=false;
   try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
    if(u&&u.first_name)$('#onbName').value=[u.first_name,u.last_name].filter(Boolean).join(' ')}catch(e){}
@@ -3562,7 +3627,8 @@ function boot(){
    lsSet(K.name,S.name);saveAva();buzz();
    onb.hidden=true;
    bootTabs();
-   if(inv){openChat(inv)}else if(directGames){showList();openGame()}else{showList();setTimeout(syncUnread,300)}};
+   if(inv){openChat(inv)}else if(directGames){showList();openGame()}else{showList();setTimeout(syncUnread,300)}
+   showWelcome()};
   $('#onbGo').onclick=()=>{
    const v=String($('#onbName').value||'').trim();
    if(v.length<2){toast('نامت را وارد کن (دست‌کم ۲ حرف)');return}
@@ -3578,11 +3644,13 @@ function boot(){
   bootTabs();
   if(directTwitter){setTab('x')}
   else if(directGames){showList();openGame()}
+  else if(directServices){setTab('services')}
   else if(inv){showList();openChat(inv)}
   else{showList();setTimeout(syncUnread,300)}
  }
  bindAll();
  const ld=$('#load');if(ld){ld.classList.add('gone');setTimeout(()=>ld.remove(),450)}
+ setTimeout(showWelcome,140);
 }
 
 function bindAll(){
