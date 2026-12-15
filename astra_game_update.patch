@@ -1,0 +1,426 @@
+From 79fb81af11458dcdd58c50aa794a2121027009e1 Mon Sep 17 00:00:00 2001
+From: Astra Bot <astra@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:38:14 +0000
+Subject: [PATCH] =?UTF-8?q?=F0=9F=8E=AE=20=D8=A7=D9=81=D8=B2=D9=88=D8=AF?=
+ =?UTF-8?q?=D9=86=20=D8=AF=D9=88=D8=B2=D8=8C=20=DA=86=DB=8C=D9=86=D8=B4=20?=
+ =?UTF-8?q?=DA=A9=D9=84=D9=85=D8=A7=D8=AA=20=D9=88=20=DA=A9=D9=88=DB=8C?=
+ =?UTF-8?q?=DB=8C=D8=B2=20=DA=AF=D8=B3=D8=AA=D8=B1=D8=AF=D9=87?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/chat.html | 249 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 226 insertions(+), 23 deletions(-)
+
+diff --git a/docs/chat.html b/docs/chat.html
+index 4194ae5..ed87951 100644
+--- a/docs/chat.html
++++ b/docs/chat.html
+@@ -963,6 +963,22 @@ input,textarea{font:inherit}
+ .g-card em{font-size:10.5px;line-height:1.75;color:#9ba5b4;font-style:normal}
+ .g-card .g-tag{margin-top:auto;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:99px;font-size:9.3px;font-weight:780;color:#c6c8ff;background:rgba(129,140,248,.11);border:1px solid rgba(129,140,248,.17)}
+ .g-card.shop .g-tag{color:#f6d48c;background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.15)}
++.g-card.tic .g-card-ic{background:rgba(56,189,248,.12);color:#7dd3fc}
++.g-card.words .g-card-ic{background:rgba(244,114,182,.12);color:#f9a8d4}
++.g-tic-board{width:min(88vw,360px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px auto 13px;padding:10px;border:1px solid rgba(255,255,255,.09);border-radius:22px;background:rgba(255,255,255,.025)}
++.g-tic-cell{min-width:0;border:1px solid rgba(255,255,255,.09);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));color:#e8eef7;font-size:clamp(34px,12vw,68px);font-weight:900;display:grid;place-items:center;transition:.15s}
++.g-tic-cell:not(:disabled):active{transform:scale(.95);background:rgba(129,140,248,.14)}.g-tic-cell:disabled{cursor:default;opacity:1}
++.g-tic-cell.x{color:#7dd3fc;text-shadow:0 0 25px rgba(56,189,248,.3)}.g-tic-cell.o{color:#c4b5fd;text-shadow:0 0 25px rgba(129,140,248,.3)}.g-tic-cell.selected{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.12)}
++.g-tic-status{text-align:center;padding:10px 12px;color:#bdc7d5;font-size:12px;font-weight:750}
++.g-word-clue{padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.035);color:#c4cbd6;font-size:12px;line-height:1.9}
++.g-word-answer{min-height:58px;padding:10px;margin:11px 0;border:1px dashed rgba(125,211,252,.35);border-radius:16px;background:rgba(56,189,248,.04);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:#f1f4f8;font-size:20px;font-weight:850;letter-spacing:1px}
++.g-word-tiles{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0 13px}
++.g-word-tile{width:43px;height:46px;border-radius:13px;border:1px solid rgba(255,255,255,.11);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));color:#f3f6fa;font-size:18px;font-weight:800}
++.g-word-tile:active{transform:scale(.93)}.g-word-tile.used{opacity:.28;transform:scale(.94)}
++.g-word-feedback{min-height:30px;text-align:center;color:#9ba5b4;font-size:11px;line-height:1.8}.g-word-feedback.good{color:#86efac}.g-word-feedback.bad{color:#fda4af}
++.g-word-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
++.g-word-cat{padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.035);color:#e9edf4;text-align:right}
++.g-word-cat b,.g-word-cat em{display:block}.g-word-cat b{font-size:12px}.g-word-cat em{font-style:normal;color:#939eae;font-size:10px;margin-top:3px}
+ .g-score-row{display:flex;align-items:center;gap:11px;padding:13px;width:100%;text-align:right;color:#f1f4f8;cursor:pointer}
+ .g-score-row .g-score-ic{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fcd34d;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.16)}
+ .g-score-row .g-score-ic .ic{width:19px;height:19px}
+@@ -1791,7 +1807,7 @@ async function openChat(code){
+  S.tab='msgs';S.lastChat=lower(code);
+  ['vSupport','vShop','vGame','vSet','vMe','vX'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true});
+  const hd0=document.querySelector('.hdr');if(hd0)hd0.hidden=false;
+- if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
++ if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;GAME.tic=null;GAME.word=null}
+  code=lower(code);const ch=addChat(code);
+  if(!ch){toast('کدِ گفتگو معتبر نیست');return}
+  S.cur={c:ch.c,n:ch.n};S.view='chat';S.mode='chat';S.ackTs=0;S.ackT=0;S.ackAt=0;S.reply=null;
+@@ -2031,7 +2047,7 @@ const ADMIN_CODE='2233S';
+ let ADM={open:false,items:[],sig:'',replyTo:null};
+ 
+ function openAdmin(){
+- if(GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
++ if(GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;GAME.tic=null;GAME.word=null}
+  const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
+  KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
+  ADM.open=true;ADM.items=[];ADM.sig='';ADM.replyTo=null;
+@@ -2263,7 +2279,7 @@ function openChatMenu(){
+ 
+ /* ---------- ناوبری ---------- */
+ function showList(){
+- if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
++ if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;GAME.tic=null;GAME.word=null}
+  const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
+  if(ADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
+   const a=$('#vAdmin');if(a){a.hidden=true;a.innerHTML=''}}
+@@ -2397,7 +2413,7 @@ function setHdrBack(mode){           /* 'chat' | 'page' | 'list' */
+  b.style.transform=(mode==='page')?'scaleX(-1)':''}
+ 
+ function setTab(t,quiet){
+- if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null}
++ if(typeof GAME!=='undefined'&&GAME.open){GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;GAME.tic=null;GAME.word=null}
+  const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
+  if(ADM.open||KADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
+   KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
+@@ -3278,20 +3294,24 @@ function paintBadge(){
+ 
+ /* ═══════════════ گیم آسترا: شطرنج، کوییز و امتیازها ═══════════════ */
+ const GAME_STATS_KEY='ax_game_stats';
+-const GAME={open:false,screen:'home',level:'medium',quiz:null,chess:null,stats:null};
++const GAME={open:false,screen:'home',level:'medium',ticMode:'computer',ticLevel:'smart',wordCategory:'everyday',quiz:null,chess:null,tic:null,word:null,stats:null};
+ const GAME_LEVELS=[
+  {id:'easy',name:'آسان',desc:'حرکت‌های ساده؛ مناسبِ شروع و تمرین',mark:'آرام'},
+  {id:'medium',name:'متوسط',desc:'حریفِ حسابگرتر با انتخاب‌های متعادل',mark:'متعادل'},
+  {id:'hard',name:'چالشی',desc:'چند حرکتِ جلوتر را هم بررسی می‌کند',mark:'چالشی'}
+ ];
+ const GAME_CATEGORIES=[
+- {id:'general',name:'دانشِ عمومی',desc:'سؤال‌های کوتاه از دانستنی‌های روزمره',icon:'i-spark',q:[
++ {id:'general',name:'دانشِ عمومی',desc:'دانستنی‌های روزمره و جهان',icon:'i-spark',q:[
+   {q:'بزرگ‌ترین اقیانوسِ زمین کدام است؟',o:['اقیانوسِ آرام','اقیانوسِ اطلس','اقیانوسِ هند','اقیانوسِ منجمدِ شمالی'],a:0},
+   {q:'کدام سیاره به حلقه‌هایش معروف است؟',o:['مریخ','زحل','زهره','عطارد'],a:1},
+   {q:'نزدیک‌ترین ستاره به زمین چیست؟',o:['شباهنگ','خورشید','قطبی','نسر واقع'],a:1},
+   {q:'پایتختِ فرانسه کدام شهر است؟',o:['لیون','مارسی','پاریس','نیس'],a:2},
+   {q:'یک هفته چند روز دارد؟',o:['پنج','شش','هفت','هشت'],a:2},
+-  {q:'بیشترین سهمِ هوای زمین را کدام گاز دارد؟',o:['اکسیژن','نیتروژن','دی‌اکسید کربن','هیدروژن'],a:1}
++  {q:'بیشترین سهمِ هوای زمین را کدام گاز دارد؟',o:['اکسیژن','نیتروژن','دی‌اکسید کربن','هیدروژن'],a:1},
++  {q:'قمرِ طبیعیِ زمین چیست؟',o:['مریخ','ماه','زهره','خورشید'],a:1},
++  {q:'یک شبانه‌روز چند ساعت است؟',o:['۱۲','۱۸','۲۴','۳۶'],a:2},
++  {q:'بزرگ‌ترین جانورِ خشکی‌زیِ زنده کدام است؟',o:['فیلِ آفریقایی','زرافه','کرگدن','اسب آبی'],a:0},
++  {q:'آبِ خالص در فشارِ معمولی نزدیکِ چند درجه یخ می‌زند؟',o:['۱۰ درجه','صفر درجه','۱۰۰ درجه','منفیِ ۱۰ درجه'],a:1}
+  ]},
+  {id:'science',name:'علم و طبیعت',desc:'بدن، فضا و پدیده‌های طبیعی',icon:'i-palette',q:[
+   {q:'فرمولِ شیمیاییِ آب چیست؟',o:['CO₂','O₂','H₂O','NaCl'],a:2},
+@@ -3299,7 +3319,11 @@ const GAME_CATEGORIES=[
+   {q:'کدام سیاره به «سیارهٔ سرخ» مشهور است؟',o:['مشتری','مریخ','نپتون','زهره'],a:1},
+   {q:'گیاهان در فتوسنتز بیشتر کدام گاز را جذب می‌کنند؟',o:['اکسیژن','نیتروژن','دی‌اکسید کربن','هلیوم'],a:2},
+   {q:'واحدِ اندازه‌گیریِ جریانِ الکتریکی چیست؟',o:['ولت','آمپر','اهم','وات'],a:1},
+-  {q:'در منظومهٔ شمسی چند سیاره شناخته‌شده داریم؟',o:['هفت','هشت','نه','ده'],a:1}
++  {q:'در منظومهٔ شمسی چند سیارهٔ شناخته‌شده داریم؟',o:['هفت','هشت','نه','ده'],a:1},
++  {q:'سرعتِ نور در خلأ تقریباً چقدر است؟',o:['۳۰ هزار','۱۵۰ هزار','۳۰۰ هزار','یک میلیون کیلومتر بر ثانیه'],a:2},
++  {q:'اسکلتِ بیشترِ انسان‌های بالغ حدوداً چند استخوان دارد؟',o:['۱۰۶','۲۰۶','۳۰۶','۴۰۶'],a:1},
++  {q:'آب در سطحِ دریا تقریباً در چند درجه می‌جوشد؟',o:['۱۰۰ درجهٔ سلسیوس','۸۰ درجه','۵۰ درجه','۱۲۰ درجه'],a:0},
++  {q:'واحدِ نیرو در دستگاهِ SI چیست؟',o:['ژول','وات','پاسکال','نیوتن'],a:3}
+  ]},
+  {id:'geography',name:'جغرافیا',desc:'کشورها، شهرها و طبیعتِ زمین',icon:'i-globe',q:[
+   {q:'توکیو پایتختِ کدام کشور است؟',o:['چین','ژاپن','کرهٔ جنوبی','تایلند'],a:1},
+@@ -3307,7 +3331,11 @@ const GAME_CATEGORIES=[
+   {q:'صحرای بزرگِ آفریقا در کدام قاره قرار دارد؟',o:['آسیا','آفریقا','آمریکای جنوبی','استرالیا'],a:1},
+   {q:'پایتختِ کانادا کدام شهر است؟',o:['تورنتو','ونکوور','اتاوا','مونترآل'],a:2},
+   {q:'خطِ استوا زمین را به کدام دو نیم‌کره تقسیم می‌کند؟',o:['شرقی و غربی','شمالی و جنوبی','خشک و مرطوب','گرم و سرد'],a:1},
+-  {q:'رود آمازون بیشتر در کدام قاره جریان دارد؟',o:['آفریقا','آسیا','آمریکای جنوبی','اروپا'],a:2}
++  {q:'رود آمازون بیشتر در کدام قاره جریان دارد؟',o:['آفریقا','آسیا','آمریکای جنوبی','اروپا'],a:2},
++  {q:'بزرگ‌ترین قارهٔ جهان از نظرِ مساحت کدام است؟',o:['آسیا','اروپا','آفریقا','آمریکای جنوبی'],a:0},
++  {q:'رُم پایتختِ کدام کشور است؟',o:['یونان','اسپانیا','ایتالیا','پرتغال'],a:2},
++  {q:'رود نیل بیشتر در کدام قاره جریان دارد؟',o:['آسیا','آفریقا','اروپا','آمریکای شمالی'],a:1},
++  {q:'ایسلند در کدام قاره قرار دارد؟',o:['اروپا','آسیا','آفریقا','آمریکای جنوبی'],a:0}
+  ]},
+  {id:'sport',name:'ورزش',desc:'قانون‌ها و دانستنی‌های ورزشی',icon:'i-up',q:[
+   {q:'هر تیم فوتبال در شروعِ بازی چند بازیکن در زمین دارد؟',o:['۹','۱۰','۱۱','۱۲'],a:2},
+@@ -3315,7 +3343,11 @@ const GAME_CATEGORIES=[
+   {q:'مسابقهٔ ویمبلدون مربوط به کدام ورزش است؟',o:['گلف','تنیس','راگبی','کریکت'],a:1},
+   {q:'نمادِ حلقه‌های المپیک چند حلقه دارد؟',o:['چهار','پنج','شش','هفت'],a:1},
+   {q:'مسافتِ رسمیِ ماراتن چقدر است؟',o:['۲۱٫۱ کیلومتر','۳۵ کیلومتر','۴۲٫۱۹۵ کیلومتر','۵۰ کیلومتر'],a:2},
+-  {q:'هر تیم والیبال چند بازیکن در زمین دارد؟',o:['پنج','شش','هفت','هشت'],a:1}
++  {q:'هر تیم والیبال چند بازیکن در زمین دارد؟',o:['پنج','شش','هفت','هشت'],a:1},
++  {q:'زمانِ اصلیِ یک مسابقهٔ فوتبال چند دقیقه است؟',o:['۶۰','۸۰','۹۰','۱۲۰'],a:2},
++  {q:'جامِ جهانیِ فوتبالِ مردان معمولاً هر چند سال یک‌بار برگزار می‌شود؟',o:['دو','چهار','سه','پنج'],a:1},
++  {q:'توپکِ پردارِ بدمینتون چه نام دارد؟',o:['توپِ تنیس','دیسک','توپِ والیبال','شاتل‌کاک'],a:3},
++  {q:'در گلف، یک ضربه کمتر از پارِ سوراخ چه نام دارد؟',o:['بردی','بوگی','ایگل','آل‌این'],a:0}
+  ]},
+  {id:'culture',name:'فرهنگ و ادبیات',desc:'کتاب، هنر و رسم‌های آشنا',icon:'i-file',q:[
+   {q:'سرایندهٔ شاهنامه کیست؟',o:['سعدی','فردوسی','حافظ','مولانا'],a:1},
+@@ -3323,7 +3355,11 @@ const GAME_CATEGORIES=[
+   {q:'تابلوی «مونالیزا» اثرِ کدام هنرمند است؟',o:['ون‌گوگ','میکل‌آنژ','لئوناردو داوینچی','پیکاسو'],a:2},
+   {q:'نمایشنامهٔ «هملت» را چه کسی نوشته است؟',o:['چارلز دیکنز','ویلیام شکسپیر','جین آستن','اسکار وایلد'],a:1},
+   {q:'نوروز با آغازِ کدام فصل همراه است؟',o:['تابستان','پاییز','زمستان','بهار'],a:3},
+-  {q:'آرامگاهِ سعدی نیز در کدام شهر قرار دارد؟',o:['شیراز','اصفهان','کرمان','قزوین'],a:0}
++  {q:'آرامگاهِ سعدی نیز در کدام شهر قرار دارد؟',o:['شیراز','اصفهان','کرمان','قزوین'],a:0},
++  {q:'کتابِ «گلستان» اثرِ کدام شاعر و نویسنده است؟',o:['حافظ','سعدی','فردوسی','خیام'],a:1},
++  {q:'تختِ جمشید در کدام استانِ امروزیِ ایران قرار دارد؟',o:['فارس','خوزستان','گیلان','آذربایجان شرقی'],a:0},
++  {q:'تابلوی «مونالیزا» در کدام موزه نگه‌داری می‌شود؟',o:['لوور','اوفیتزی','پرادو','متروپولیتن'],a:0},
++  {q:'«مثنوی معنوی» سرودهٔ کیست؟',o:['حافظ','سعدی','نظامی','مولانا'],a:3}
+  ]},
+  {id:'tech',name:'فناوری',desc:'رایانه، اینترنت و ابزارهای دیجیتال',icon:'i-gear',q:[
+   {q:'HTML بیشتر برای چه کاری استفاده می‌شود؟',o:['ساختاردهیِ صفحهٔ وب','ویرایشِ عکس','فشرده‌سازیِ فایل','مدیریتِ برق'],a:0},
+@@ -3331,13 +3367,72 @@ const GAME_CATEGORIES=[
+   {q:'CPU در رایانه چه نقشی دارد؟',o:['پردازشِ دستورها','نمایشِ تصویر','ذخیرهٔ دائمیِ فایل','پخشِ صدا'],a:0},
+   {q:'بلوتوث برای چه نوع ارتباطی به‌کار می‌رود؟',o:['ارتباطِ بی‌سیمِ نزدیک‌برد','پخشِ تلویزیونی','چاپِ کاغذی','ذخیرهٔ ابری'],a:0},
+   {q:'چه کسی از چهره‌های اصلیِ ابداعِ وبِ جهان‌گستر (WWW) بود؟',o:['تیم برنرز-لی','آلن تورینگ','استیو وزنیاک','گریس هاپر'],a:0},
+-  {q:'میان‌برِ رایجِ کپی در ویندوز کدام است؟',o:['Ctrl + V','Ctrl + X','Ctrl + C','Ctrl + Z'],a:2}
++  {q:'میان‌برِ رایجِ کپی در ویندوز کدام است؟',o:['Ctrl + V','Ctrl + X','Ctrl + C','Ctrl + Z'],a:2},
++  {q:'RAM در رایانه معمولاً چه نوع حافظه‌ای است؟',o:['حافظهٔ فقط‌خواندنی','حافظهٔ موقت','حافظهٔ نوری','حافظهٔ چاپگر'],a:1},
++  {q:'HTTP بیشتر برای چه کاری استفاده می‌شود؟',o:['انتقالِ داده میان مرورگر و وب‌سرور','ویرایشِ ویدیو','رمزگذاریِ دیسک','کنترلِ چاپگر'],a:0},
++  {q:'سامانهٔ دودویی از کدام دو رقم استفاده می‌کند؟',o:['۱ و ۲','۲ و ۳','۰ و ۱','۰ و ۹'],a:2},
++  {q:'USB معمولاً برای چه کاری به‌کار می‌رود؟',o:['فشرده‌سازیِ عکس','اتصالِ ابزارهای جانبی','اندازه‌گیریِ دما','پخشِ رادیو'],a:1}
++ ]},
++ {id:'history',name:'تاریخ ایران و جهان',desc:'چهره‌ها و رویدادهای تاریخی',icon:'i-time',q:[
++  {q:'کوروش بزرگ بنیان‌گذارِ کدام شاهنشاهی بود؟',o:['ساسانیان','هخامنشیان','اشکانیان','صفویان'],a:1},
++  {q:'ساختِ تختِ جمشید در روزگارِ کدام پادشاه آغاز شد؟',o:['داریوشِ یکم','کوروشِ دوم','خشایارشا','اردشیرِ سوم'],a:0},
++  {q:'آرامگاهِ کوروش بزرگ در کدام محوطهٔ تاریخی است؟',o:['پاسارگاد','شوش','تختِ جمشید','بیستون'],a:0},
++  {q:'پایتختِ مشهورِ صفویان در روزگارِ شاه‌عباس کدام شهر بود؟',o:['تبریز','قزوین','اصفهان','مشهد'],a:2},
++  {q:'انقلابِ مشروطهٔ ایران در کدام دورهٔ پادشاهی رخ داد؟',o:['قاجار','صفوی','زندیه','ساسانی'],a:0},
++  {q:'دیوارِ بزرگِ چین در کدام کشور قرار دارد؟',o:['ژاپن','چین','هند','مغولستان'],a:1},
++  {q:'اهرامِ جیزه از آثارِ باستانیِ کدام کشورند؟',o:['یونان','مصر','ایران','ترکیه'],a:1},
++  {q:'ژولیوس سزار از چهره‌های مشهورِ کدام تمدن بود؟',o:['رومِ باستان','مصرِ باستان','یونانِ باستان','هخامنشیان'],a:0},
++  {q:'شهرِ باستانیِ شوش در کدام استانِ امروزیِ ایران قرار دارد؟',o:['فارس','کرمان','خوزستان','مازندران'],a:2},
++  {q:'ابن‌سینا بیشتر به‌عنوانِ دانشمندِ کدام حوزه‌ها شناخته می‌شود؟',o:['پزشکی و فلسفه','نقاشی و موسیقی','دریانوردی و معماری','ورزش و نجوم'],a:0}
++ ]},
++ {id:'math',name:'ریاضی و منطق',desc:'محاسبه‌های کوتاه و الگوها',icon:'i-calc',q:[
++  {q:'حاصلِ ۷ ضرب‌در ۸ چند است؟',o:['۵۶','۴۸','۶۴','۵۴'],a:0},
++  {q:'حاصلِ ۱۵ به‌علاوهٔ ۲۷ چند می‌شود؟',o:['۳۲','۴۰','۴۲','۴۴'],a:2},
++  {q:'مجذورِ ۹ کدام است؟',o:['۱۸','۷۲','۸۱','۹۹'],a:2},
++  {q:'مجموعِ زاویه‌های داخلیِ یک مثلث چند درجه است؟',o:['۹۰','۱۸۰','۲۷۰','۳۶۰'],a:1},
++  {q:'نصفِ ۸۰ چند می‌شود؟',o:['۲۰','۳۰','۳۵','۴۰'],a:3},
++  {q:'کدام عدد اول است؟',o:['۲۱','۲۷','۱۷','۳۳'],a:2},
++  {q:'محیطِ مربعی با ضلعِ ۴ سانتی‌متر چند است؟',o:['۱۶','۱۲','۸','۲۰'],a:0},
++  {q:'یک‌چهارم به‌صورتِ درصد چند است؟',o:['۱۰٪','۲۵٪','۴۰٪','۷۵٪'],a:1},
++  {q:'در الگوی ۲، ۴، ۸، عددِ بعدی چیست؟',o:['۱۰','۱۲','۱۴','۱۶'],a:3},
++  {q:'یک کیلومتر چند متر است؟',o:['۱۰۰','۵۰۰','۱۰۰۰','۱۰٬۰۰۰'],a:2}
++ ]},
++ {id:'arts',name:'سینما و موسیقی',desc:'فیلم، سازها و آهنگ‌سازان',icon:'i-music',q:[
++  {q:'کارگردانِ فیلمِ «تایتانیک» کیست؟',o:['جیمز کامرون','استیون اسپیلبرگ','کریستوفر نولان','ریدلی اسکات'],a:0},
++  {q:'پیانوی استاندارد معمولاً چند کلید دارد؟',o:['۶۱','۸۸','۷۲','۱۰۰'],a:1},
++  {q:'بتهوون بیشتر به‌عنوانِ چه شناخته می‌شود؟',o:['نقاش','شاعر','آهنگ‌ساز','بازیگر'],a:2},
++  {q:'گیتارِ شش‌سیمِ رایج چند سیم دارد؟',o:['چهار','پنج','هفت','شش'],a:3},
++  {q:'اجرای موسیقی به‌وسیلهٔ دو نفر را چه می‌نامند؟',o:['دوئت','سولو','کر','ارکستر'],a:0},
++  {q:'جایزهٔ اسکار بیشتر به کدام صنعت مربوط است؟',o:['کشاورزی','سینما','هوانوردی','معماری'],a:1},
++  {q:'ویولن با کدام روشِ معمول نواخته می‌شود؟',o:['با آرشه','با چکش','با دمیدن','با چرخاندنِ دسته'],a:0},
++  {q:'«سونات مهتاب» از آثارِ کدام آهنگ‌ساز است؟',o:['موتسارت','شوپن','بتهوون','باخ'],a:2},
++  {q:'شدتِ صدا معمولاً با کدام واحد سنجیده می‌شود؟',o:['دسی‌بل','متر','لیتر','کلوین'],a:0},
++  {q:'فیلمِ انیمیشن معمولاً با چه چیزی ساخته می‌شود؟',o:['فقط عکسِ خبری','تصویرهای متحرکِ طراحی‌شده یا رایانه‌ای','نقشهٔ جغرافیا','اجرای زندهٔ تئاتر'],a:1}
++ ]},
++ {id:'language',name:'زبان و واژه‌ها',desc:'معنی، املا و دستورِ ساده',icon:'i-file',q:[
++  {q:'متضادِ «گرم» کدام است؟',o:['داغ','سرد','روشن','نرم'],a:1},
++  {q:'هم‌معنیِ «سریع» کدام واژه است؟',o:['آرام','سنگین','تند','خاموش'],a:2},
++  {q:'جمعِ رایجِ «کتاب» کدام است؟',o:['کتاب‌ها','کتابان','کتابین','کتابون'],a:0},
++  {q:'در پایانِ جملهٔ پرسشی معمولاً کدام نشانه می‌آید؟',o:['نقطه','ویرگول','دونقطه','علامتِ سؤال'],a:3},
++  {q:'در جملهٔ «دانش‌آموز کتاب را خواند»، فعل کدام واژه است؟',o:['دانش‌آموز','خواند','کتاب','را'],a:1},
++  {q:'کدام واژه نامِ یک رنگ است؟',o:['آبی','دویدن','کتاب','زیبا'],a:0},
++  {q:'واژهٔ انگلیسیِ «apple» در فارسی چه می‌شود؟',o:['گلابی','پرتقال','سیب','هلو'],a:2},
++  {q:'کدام گزینه نامِ یک شهر در ایران است؟',o:['شیراز','زرافه','پنجره','زمستان'],a:0},
++  {q:'نخستین حرفِ الفبای فارسی کدام است؟',o:['ب','پ','ت','الف'],a:3},
++  {q:'ضمیرِ اول‌شخصِ مفرد کدام است؟',o:['او','من','ما','آن‌ها'],a:1}
+  ]}
+ ];
++const GAME_WORD_CATEGORIES=[
++ {id:'everyday',name:'زندگی روزمره',words:[['کتاب','چیزی که صفحه و نوشته دارد'],['پنجره','گشودگیِ شیشه‌ایِ دیوار'],['مدرسه','جای یادگیری و کلاس'],['دوستی','رابطهٔ صمیمی میان آدم‌ها'],['باران','قطره‌هایی که از ابر می‌بارند'],['چراغ','وسیله‌ای برای روشنایی'],['کلید','وسیلهٔ بازکردنِ قفل'],['آینه','سطحی که تصویر را نشان می‌دهد']]},
++ {id:'nature',name:'طبیعت',words:[['دریا','پهنهٔ بزرگِ آب شور'],['کوه','بلندیِ طبیعیِ زمین'],['ستاره','جرمی نورانی در آسمانِ شب'],['بهار','فصلِ شکوفه‌ها'],['جنگل','جایی پر از درخت'],['خورشید','ستارهٔ نزدیکِ زمین'],['ابر','توده‌ای در آسمان که باران می‌آورد'],['گل','بخشِ رنگینِ بسیاری از گیاهان']]},
++ {id:'food',name:'خوراکی‌ها',words:[['انار','میوه‌ای سرخ با دانه‌های فراوان'],['سیب','میوه‌ای ترد و شیرین'],['نان','خوراکیِ آردیِ روزانه'],['پسته','مغزِ سبزِ یک خشکبار'],['زعفران','ادویهٔ خوش‌رنگ و معطر'],['ماست','خوراکیِ لبنیِ ترش‌مزه'],['خرما','میوهٔ شیرینِ نخل'],['آش','خوراکِ گرم و آبکی']]},
++ {id:'places',name:'شهر و جاها',words:[['تهران','پایتختِ ایران'],['شیراز','شهرِ حافظ و سعدی'],['تبریز','شهری در شمال‌غربِ ایران'],['اصفهان','شهری با میدانِ نقش‌جهان'],['ایران','کشوری در غربِ آسیا'],['پارک','فضای سبزِ عمومی'],['بازار','محلِ خریدوفروش'],['جزیره','خشکی‌ای که آب دورش را گرفته']]},
++ {id:'digital',name:'دنیای دیجیتال',words:[['رایانه','دستگاهی برای پردازشِ داده'],['اینترنت','شبکهٔ جهانیِ ارتباطی'],['موبایل','تلفنِ همراه'],['کیبورد','صفحهٔ کلیدِ رایانه'],['ماوس','ابزارِ اشاره‌گرِ رایانه'],['وبسایت','مجموعه‌ای از صفحه‌های اینترنتی'],['برنامه','نرم‌افزار یا طرحِ انجامِ کار'],['داده','اطلاعاتِ خام برای پردازش']]}
++];
+ const GAME_PIECES={K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn',k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
+ const GAME_PIECE_NAMES={K:'شاهِ سفید',Q:'وزیرِ سفید',R:'رخِ سفید',B:'فیلِ سفید',N:'اسبِ سفید',P:'سربازِ سفید',k:'شاهِ سیاه',q:'وزیرِ سیاه',r:'رخِ سیاه',b:'فیلِ سیاه',n:'اسبِ سیاه',p:'سربازِ سیاه'};
+ function gameStatsLoad(){
+- const d={points:0,quizPlayed:0,quizBest:0,quizCorrect:0,chessPlayed:0,chessWins:0,chessDraws:0,chessLosses:0,categoryBest:{}};
++ const d={points:0,quizPlayed:0,quizBest:0,quizCorrect:0,chessPlayed:0,chessWins:0,chessDraws:0,chessLosses:0,ticPlayed:0,ticWins:0,ticDraws:0,ticLosses:0,wordPlayed:0,wordBest:0,categoryBest:{}};
+  try{const x=JSON.parse(localStorage.getItem(GAME_STATS_KEY)||'null');if(!x||typeof x!=='object')return d;
+   Object.keys(d).forEach(k=>{if(k==='categoryBest')return;d[k]=Math.max(0,Number(x[k])||0)});
+   d.categoryBest=x.categoryBest&&typeof x.categoryBest==='object'?x.categoryBest:{};return d}catch(e){return d}}
+@@ -3345,7 +3440,7 @@ function gameStatsSave(){try{localStorage.setItem(GAME_STATS_KEY,JSON.stringify(
+ function gameShuf(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x}
+ function gameCat(id){return GAME_CATEGORIES.find(x=>x.id===id)||GAME_CATEGORIES[0]}
+ function openGame(){
+- GAME.open=true;GAME.screen='home';GAME.stats=gameStatsLoad();GAME.chess=null;GAME.quiz=null;
++ GAME.open=true;GAME.screen='home';GAME.stats=gameStatsLoad();GAME.chess=null;GAME.quiz=null;GAME.tic=null;GAME.word=null;
+  S.view='page';S.mode='list';S.cur=null;
+  $('#vList').hidden=true;$('#vChat').hidden=true;$('#comp').hidden=true;$('#replyBar').hidden=true;
+  ['vSupport','vShop','vSet','vMe','vX','vKika','vAd','vGame','vSupChat','vProf','vAdmin'].forEach(id=>{const e=$('#'+id);if(e)e.hidden=true});
+@@ -3357,7 +3452,7 @@ function openGame(){
+ function buildGame(){GAME.stats=GAME.stats||gameStatsLoad();renderGame()}
+ function renderGame(){
+  const host=$('#gameBody');if(!host)return;
+- const playing=GAME.screen==='chess'||GAME.screen==='quiz';
++ const playing=['chess','quiz','tic','words'].includes(GAME.screen);
+  const bar=$('#tabbar');if(bar)bar.hidden=playing;
+  if(GAME.screen==='home')renderGameHome();
+  else if(GAME.screen==='chess-setup')renderChessSetup();
+@@ -3365,6 +3460,11 @@ function renderGame(){
+  else if(GAME.screen==='quiz-setup')renderQuizSetup();
+  else if(GAME.screen==='quiz')renderQuiz();
+  else if(GAME.screen==='quiz-result')renderQuizResult();
++ else if(GAME.screen==='tic-setup')renderTicSetup();
++ else if(GAME.screen==='tic')renderTic();
++ else if(GAME.screen==='word-setup')renderWordSetup();
++ else if(GAME.screen==='words')renderWordGame();
++ else if(GAME.screen==='word-result')renderWordResult();
+  else if(GAME.screen==='scores')renderGameScores();
+ }
+ function renderGameHome(){
+@@ -3372,19 +3472,23 @@ function renderGameHome(){
+  h.innerHTML=`<main class="game-root">
+   <section class="g-hero"><div class="g-brand"><span class="g-brand-ic"><svg class="ic"><use href="#i-spark"/></svg></span><div><h1 class="g-title">گیم آسترا</h1><p class="g-sub">چند دقیقه فکر، رقابت و سرگرمی</p></div></div>
+    <div class="g-hero-foot"><span class="g-chip">بازی‌های کوتاه</span><span class="g-chip">امتیازِ شخصی</span><span class="g-chip">بدونِ دانلود</span></div></section>
+-  <section class="g-stats"><div class="g-panel g-stat"><b>${fa(s.points)}</b><em>امتیازِ کل</em></div><div class="g-panel g-stat"><b>${fa(s.quizPlayed+s.chessPlayed)}</b><em>بازی‌شده</em></div><div class="g-panel g-stat"><b>${fa(s.chessWins)}</b><em>بردِ شطرنج</em></div></section>
++  <section class="g-stats"><div class="g-panel g-stat"><b>${fa(s.points)}</b><em>امتیازِ کل</em></div><div class="g-panel g-stat"><b>${fa(s.quizPlayed+s.chessPlayed+s.ticPlayed+s.wordPlayed)}</b><em>بازی‌شده</em></div><div class="g-panel g-stat"><b>${fa(s.chessWins+s.ticWins)}</b><em>بردِ بازی‌ها</em></div></section>
+   <div class="g-sec"><svg class="ic"><use href="#i-spark"/></svg> بازی‌ها</div>
+   <div class="g-cards">
+    <button class="g-card chess" id="gameChess"><span class="g-card-ic"><svg class="ic"><use href="#i-crown"/></svg></span><b>شطرنج</b><em>یک بازیِ دونفره با حریفِ کامپیوتری؛ سطحش را خودت انتخاب کن.</em><span class="g-tag">۳ سطحِ بازی</span></button>
+-   <button class="g-card quiz" id="gameQuiz"><span class="g-card-ic"><svg class="ic"><use href="#i-poll"/></svg></span><b>کوییزِ چهارگزینه‌ای</b><em>از موضوع‌های مختلف انتخاب کن، جواب بده و امتیاز جمع کن.</em><span class="g-tag">۶ دسته‌بندی</span></button>
++   <button class="g-card quiz" id="gameQuiz"><span class="g-card-ic"><svg class="ic"><use href="#i-poll"/></svg></span><b>کوییزِ چهارگزینه‌ای</b><em>از موضوع‌های مختلف انتخاب کن، جواب بده و امتیاز جمع کن.</em><span class="g-tag">۱۰ دسته · ۱۰۰ پرسش</span></button>
++   <button class="g-card tic" id="gameTic"><span class="g-card-ic" style="font-size:19px;font-weight:900">×○</span><b>دوز</b><em>با رایانه بازی کن یا دو نفره روی همین دستگاه رقابت کنید.</em><span class="g-tag">دو شیوهٔ بازی</span></button>
++   <button class="g-card words" id="gameWords"><span class="g-card-ic"><svg class="ic"><use href="#i-file"/></svg></span><b>چینشِ کلمات</b><em>حروفِ به‌هم‌ریخته را مرتب کن و پاسخِ راهنما را پیدا کن.</em><span class="g-tag">۵ دستهٔ واژه</span></button>
+    <button class="g-card shop" id="gameStore"><span class="g-card-ic"><svg class="ic"><use href="#i-bag"/></svg></span><b>فروشگاهِ بازی</b><em>بازی‌ها و آیتم‌های تازه در راه‌اند.</em><span class="g-tag">به‌زودی</span></button>
+    <button class="g-card" id="gameScores"><span class="g-card-ic" style="background:rgba(245,158,11,.12);color:#fcd34d"><svg class="ic"><use href="#i-verified"/></svg></span><b>امتیازها</b><em>امتیازِ کوییز و نتیجه‌های شطرنجت را ببین.</em><span class="g-tag">${fa(s.points)} امتیاز</span></button>
+   </div>
+   <div class="g-sec"><svg class="ic"><use href="#i-info"/></svg> همه‌چیز آمادهٔ بازی است</div>
+-  <div class="g-panel" style="padding:12px 13px;color:#9ba5b4;font-size:10.7px;line-height:1.9">امتیازها روی همین دستگاه نگه‌داری می‌شوند. بازیِ شطرنج تک‌نفره است و حریف بر اساس سطحی که انتخاب می‌کنی حرکت می‌کند.</div>
++  <div class="g-panel" style="padding:12px 13px;color:#9ba5b4;font-size:10.7px;line-height:1.9">امتیازها روی همین دستگاه نگه‌داری می‌شوند. شطرنج و دوز حریفِ رایانه‌ای دارند؛ چینشِ کلمات و کوییز هر بار پرسش‌های تازه انتخاب می‌کنند.</div>
+  </main>`;
+  $('#gameChess').onclick=()=>{GAME.screen='chess-setup';renderGame()};
+  $('#gameQuiz').onclick=()=>{GAME.screen='quiz-setup';renderGame()};
++ $('#gameTic').onclick=()=>{GAME.screen='tic-setup';renderGame()};
++ $('#gameWords').onclick=()=>{GAME.screen='word-setup';renderGame()};
+  $('#gameScores').onclick=()=>{GAME.screen='scores';renderGame()};
+  $('#gameStore').onclick=()=>{toast('فروشگاهِ بازی فعلاً به‌زودی اضافه می‌شود')};
+ }
+@@ -3517,7 +3621,7 @@ function renderChess(){
+ function renderQuizSetup(){
+  const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییزِ چهارگزینه‌ای','یک دسته‌بندی انتخاب کن · هر پاسخِ درست ۱۰ امتیاز')}
+   <div class="g-categories">${GAME_CATEGORIES.map((x,i)=>`<button class="g-category" data-cat="${x.id}"><span class="g-cat-ic" style="${i%3===1?'background:rgba(45,212,191,.11);color:#7ee7d7':i%3===2?'background:rgba(245,158,11,.10);color:#fcd34d':''}"><svg class="ic"><use href="#${x.icon}"/></svg></span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-count">${fa(x.q.length)} پرسش</span></button>`).join('')}</div>
+-  <p class="g-note">هر دور شامل ${fa(6)} پرسش است؛ گزینه‌ها هر بار جابه‌جا می‌شوند.</p></main>`;
++  <p class="g-note">۱۰ دسته با ۱۰۰ پرسشِ چهارگزینه‌ای؛ در هر دور ۶ پرسشِ تصادفی می‌آید و گزینه‌ها جابه‌جا می‌شوند.</p></main>`;
+  $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
+  $$('[data-cat]').forEach(x=>x.onclick=()=>startQuiz(x.dataset.cat))}
+ function startQuiz(id){
+@@ -3547,11 +3651,108 @@ function renderQuizResult(){
+   <section class="g-panel g-result"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><h2>${z.score>=50?'عالی بود!':(z.score>=30?'خوب پیش رفتی':'یک دورِ دیگر تمرین کن')}</h2><p>دستهٔ ${cat.name} · ${fa(z.qs.length)} پرسش</p><div class="g-score-big">${fa(z.score)}</div><p>امتیازِ این دور از ${fa(z.qs.length*10)}</p></section>
+   <div class="g-actions"><button class="g-secondary" id="quizHome">بازگشت</button><button class="g-primary" id="quizAgain">یک دورِ دیگر</button></div></main>`;
+  $('#quizHome').onclick=()=>{GAME.quiz=null;GAME.screen='home';renderGame()};$('#quizAgain').onclick=()=>startQuiz(z.cat)}
++function renderTicSetup(){
++ const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('دوز','حالتِ بازی را انتخاب کن')}
++  <div class="g-sec">روشِ بازی</div><div class="g-levels">
++   <button class="g-level ${GAME.ticMode==='computer'?'sel':''}" data-tic-mode="computer"><span class="g-round">${GAME.ticMode==='computer'?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>با رایانه</b><em>تو × هستی؛ رایانه با ○ پاسخ می‌دهد.</em></span><span class="g-level-mark">تک‌نفره</span></button>
++   <button class="g-level ${GAME.ticMode==='local'?'sel':''}" data-tic-mode="local"><span class="g-round">${GAME.ticMode==='local'?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>دو نفره</b><em>دو بازیکن روی یک دستگاه نوبتی بازی می‌کنند.</em></span><span class="g-level-mark">دونفره</span></button>
++  </div>
++  ${GAME.ticMode==='computer'?`<div class="g-sec">سطحِ رایانه</div><div class="g-levels"><button class="g-level ${GAME.ticLevel==='easy'?'sel':''}" data-tic-level="easy"><span class="g-round">${GAME.ticLevel==='easy'?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>آسان</b><em>حرکتِ رایانه تصادفی است.</em></span></button><button class="g-level ${GAME.ticLevel==='smart'?'sel':''}" data-tic-level="smart"><span class="g-round">${GAME.ticLevel==='smart'?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>هوشمند</b><em>حرکت‌ها را بررسی می‌کند؛ معمولاً نمی‌بازد.</em></span></button></div>`:''}
++  <div class="g-actions"><button class="g-secondary" data-game-back>بازگشت</button><button class="g-primary" id="ticStart">شروعِ دوز</button></div></main>`;
++ $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
++ $$('[data-tic-mode]').forEach(x=>x.onclick=()=>{GAME.ticMode=x.dataset.ticMode;renderTicSetup()});
++ $$('[data-tic-level]').forEach(x=>x.onclick=()=>{GAME.ticLevel=x.dataset.ticLevel;renderTicSetup()});
++ $('#ticStart').onclick=startTic
++}
++function ticWinner(board){
++ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
++ for(const line of lines){const [a,b,c]=line;if(board[a]&&board[a]===board[b]&&board[a]===board[c])return {winner:board[a],line}}
++ return board.every(Boolean)?{winner:'draw',line:[]} : null
++}
++function ticMinimax(board,turn,depth){
++ const result=ticWinner(board);if(result)return result.winner==='O'?10-depth:result.winner==='X'?depth-10:0;
++ const values=[];for(let i=0;i<9;i++)if(!board[i]){board[i]=turn;values.push(ticMinimax(board,turn==='O'?'X':'O',depth+1));board[i]=''}
++ return turn==='O'?Math.max(...values):Math.min(...values)
++}
++function ticAiPick(board,level){
++ const moves=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(!moves.length)return -1;
++ if(level==='easy')return moves[Math.random()*moves.length|0];
++ let best=-Infinity,opts=[];for(const i of moves){board[i]='O';const score=ticMinimax(board,'X',0);board[i]='';if(score>best){best=score;opts=[i]}else if(score===best)opts.push(i)}
++ return opts[Math.random()*opts.length|0]
++}
++function ticFinish(){
++ const t=GAME.tic;if(!t||t.outcome)return;const r=ticWinner(t.board);if(!r)return;t.outcome=r.winner;t.winLine=r.line;t.thinking=false;
++ const s=GAME.stats||gameStatsLoad();s.ticPlayed++;
++ if(r.winner==='X'){s.ticWins++;s.points+=20}else if(r.winner==='O')s.ticLosses++;else{s.ticDraws++;s.points+=5}
++ GAME.stats=s;gameStatsSave()
++}
++function startTic(){GAME.tic={board:Array(9).fill(''),turn:'X',mode:GAME.ticMode,level:GAME.ticLevel,outcome:null,winLine:[],thinking:false};GAME.screen='tic';renderGame()}
++function ticPlay(i){
++ const t=GAME.tic;if(!t||t.outcome||t.thinking||t.board[i]||(t.mode==='computer'&&t.turn!=='X'))return;
++ const mark=t.mode==='local'?t.turn:'X';t.board[i]=mark;const result=ticWinner(t.board);if(result){ticFinish();renderGame();return}
++ if(t.mode==='local'){t.turn=mark==='X'?'O':'X';renderGame();return}
++ t.turn='O';t.thinking=true;renderGame();const epoch=t.epoch;
++ setTimeout(()=>{if(!GAME.open||GAME.screen!=='tic'||GAME.tic!==t||t.outcome||t.epoch!==epoch)return;
++  const move=ticAiPick(t.board,t.level);if(move>=0)t.board[move]='O';const r=ticWinner(t.board);if(r)ticFinish();else{t.turn='X';t.thinking=false}renderGame()},180)
++}
++function renderTic(){
++ const h=$('#gameBody'),t=GAME.tic;if(!t){GAME.screen='tic-setup';renderTicSetup();return}
++ const status=t.outcome?({X:'آفرین! تو برنده شدی · ۲۰ امتیاز',O:'این دور را رایانه برد؛ دوباره تلاش کن.',draw:'مساوی شد · ۵ امتیاز'}[t.outcome]):(t.thinking?'رایانه دارد انتخاب می‌کند…':(t.mode==='local'?`نوبتِ ${t.turn==='X'?'بازیکنِ یک (×)':'بازیکنِ دو (○)'}`:(t.turn==='X'?'نوبتِ تو (×)':'نوبتِ رایانه (○)')));
++ h.innerHTML=`<main class="game-root g-screen">${gameHead('دوز',t.mode==='local'?'دو نفره · یک دستگاه':`با رایانه · ${t.level==='easy'?'آسان':'هوشمند'}`)}
++  <div class="g-panel" style="padding:9px 12px"><div class="g-tic-status" id="ticStatus">${status}</div><div class="g-tic-board" role="grid" aria-label="صفحهٔ دوز">${t.board.map((v,i)=>`<button type="button" role="gridcell" class="g-tic-cell ${v==='X'?'x':''} ${v==='O'?'o':''} ${t.winLine.includes(i)?'selected':''}" data-tic-cell="${i}" aria-label="خانهٔ ${i+1}${v?'، '+v:''}" ${v||t.outcome||t.thinking?'disabled':''}>${v==='X'?'×':v==='O'?'○':''}</button>`).join('')}</div><p class="g-note">${t.mode==='local'?'× همیشه بازیکنِ یک است و بازی با او آغاز می‌شود.':'برای برد، سه نشان را در یک ردیف، ستون یا قطر بچین.'}</p></div>
++  <div class="g-actions">${t.outcome?'<button class="g-secondary" id="ticHome">بازگشت به بازی‌ها</button><button class="g-primary" id="ticAgain">بازیِ دوباره</button>':'<button class="g-secondary" data-game-back>خروج از بازی</button><button class="g-primary" id="ticReset">شروعِ دوباره</button>'}</div></main>`;
++ $$('[data-tic-cell]').forEach(b=>b.onclick=()=>ticPlay(Number(b.dataset.ticCell)));
++ $$('[data-game-back]').forEach(b=>b.onclick=gameBack);
++ const reset=$('#ticReset');if(reset)reset.onclick=startTic;
++ const again=$('#ticAgain');if(again)again.onclick=startTic;
++ const home=$('#ticHome');if(home)home.onclick=()=>{GAME.tic=null;GAME.screen='home';renderGame()}
++}
++
++function wordCat(id){return GAME_WORD_CATEGORIES.find(x=>x.id===id)||GAME_WORD_CATEGORIES[0]}
++function renderWordSetup(){
++ const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('چینشِ کلمات','حروف را مرتب کن تا پاسخِ راهنما را پیدا کنی')}
++  <div class="g-categories">${GAME_WORD_CATEGORIES.map(x=>`<button class="g-word-cat" data-word-cat="${x.id}"><b>${x.name}</b><em>${fa(x.words.length)} واژه · انتخاب برای شروع</em></button>`).join('')}</div><p class="g-note">هر دور ۶ واژهٔ تازه از دستهٔ انتخابی دارد. هر پاسخِ درست ۱۰ امتیاز می‌گیرد.</p></main>`;
++ $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
++ $$('[data-word-cat]').forEach(x=>x.onclick=()=>startWordGame(x.dataset.wordCat))
++}
++function wordPrepare(){
++ const w=GAME.word,entry=w&&w.words[w.i];if(!entry)return;
++ const chars=Array.from(entry[0]);let shuffled=gameShuf(chars.map((ch,index)=>({ch,index}))),tries=0;
++ while(chars.length>1&&shuffled.map(x=>x.ch).join('')===entry[0]&&tries++<chars.length)shuffled=shuffled.slice(1).concat(shuffled[0]);
++ w.current={answer:entry[0],clue:entry[1],tiles:shuffled,selected:[],answered:false,correct:false,hint:false,feedback:''}
++}
++function startWordGame(id){const cat=wordCat(id);GAME.word={cat:id,words:gameShuf(cat.words).slice(0,6),i:0,score:0,saved:false};wordPrepare();GAME.screen='words';renderGame()}
++function wordChoose(i){const w=GAME.word&&GAME.word.current;if(!w||w.answered)return;const at=w.selected.indexOf(i);if(at>=0)w.selected.splice(at,1);else if(w.selected.length<Array.from(w.answer).length)w.selected.push(i);w.feedback='';renderWordGame()}
++function wordCheck(){const w=GAME.word&&GAME.word.current;if(!w||w.answered)return;const attempt=w.selected.map(i=>w.tiles[i].ch).join('');if(attempt===w.answer){w.answered=true;w.correct=true;w.feedback='آفرین! درست چیدی · ۱۰ امتیاز';GAME.word.score+=10}else{w.feedback='هنوز درست نیست؛ حروف را جابه‌جا کن و دوباره امتحان کن.'}renderWordGame()}
++function wordHint(){const w=GAME.word&&GAME.word.current;if(!w||w.answered)return;w.hint=true;w.feedback='راهنمایی: واژه با «'+Array.from(w.answer)[0]+'» شروع می‌شود.';renderWordGame()}
++function wordNext(){const w=GAME.word;if(!w)return;w.i++;if(w.i>=w.words.length){finishWordGame();return}wordPrepare();renderWordGame()}
++function finishWordGame(){const w=GAME.word;if(!w||w.saved)return;w.saved=true;const s=GAME.stats||gameStatsLoad();s.wordPlayed++;s.points+=w.score;s.wordBest=Math.max(s.wordBest,w.score);GAME.stats=s;gameStatsSave();GAME.screen='word-result';renderGame()}
++function renderWordGame(){
++ const h=$('#gameBody'),g=GAME.word;if(!g){GAME.screen='word-setup';renderWordSetup();return}const w=g.current,cat=wordCat(g.cat),letters=Array.from(w.answer);
++ h.innerHTML=`<main class="game-root g-screen">${gameHead('چینشِ کلمات · '+cat.name,'واژهٔ '+fa(g.i+1)+' از '+fa(g.words.length)+' · امتیازِ این دور: '+fa(g.score))}
++  <div class="g-panel g-quiz-card"><div class="g-word-clue"><b>راهنما:</b> ${w.clue}</div><div class="g-word-answer" id="wordAnswer" aria-live="polite">${w.selected.length?w.selected.map(i=>esc(w.tiles[i].ch)).join(''):'حروفِ پاسخ را به‌ترتیب لمس کن'}</div>
++   <div class="g-word-tiles" aria-label="حروفِ درهم‌ریخته">${w.tiles.map((t,i)=>`<button class="g-word-tile ${w.selected.includes(i)?'used':''}" data-word-tile="${i}" aria-pressed="${w.selected.includes(i)}" ${w.answered?'disabled':''}>${esc(t.ch)}</button>`).join('')}</div>
++   <div class="g-word-feedback ${w.correct?'good':(w.feedback&&!w.hint?'bad':'')}" id="wordFeedback">${w.feedback||'برای برداشتنِ حرف، دوباره همان خانه را بزن.'}</div>
++   <div class="g-word-controls">${w.answered?`<button class="g-secondary" id="wordNext">${g.i===g.words.length-1?'دیدنِ نتیجه':'واژهٔ بعدی'} <svg class="ic"><use href="#i-back"/></svg></button>`:`<button class="g-primary" id="wordCheck" ${w.selected.length!==letters.length?'disabled':''}>بررسیِ پاسخ</button><button class="g-secondary" id="wordUndo">حذفِ حرفِ آخر</button><button class="g-secondary" id="wordHint">راهنمایی</button><button class="g-secondary" id="wordSkip">ردکردنِ واژه</button>`}</div>
++  </div></main>`;
++ $$('[data-game-back]').forEach(x=>x.onclick=gameBack);
++ $$('[data-word-tile]').forEach(x=>x.onclick=()=>wordChoose(Number(x.dataset.wordTile)));
++ const check=$('#wordCheck');if(check)check.onclick=wordCheck;
++ const undo=$('#wordUndo');if(undo)undo.onclick=()=>{if(w.selected.length){w.selected.pop();w.feedback='';renderWordGame()}};
++ const hint=$('#wordHint');if(hint)hint.onclick=wordHint;
++ const skip=$('#wordSkip');if(skip)skip.onclick=()=>{w.answered=true;w.correct=false;w.feedback='پاسخ: '+w.answer;renderWordGame()};
++ const next=$('#wordNext');if(next)next.onclick=wordNext
++}
++function renderWordResult(){const h=$('#gameBody'),g=GAME.word,cat=wordCat(g&&g.cat);h.innerHTML=`<main class="game-root g-screen">${gameHead('نتیجهٔ چینشِ کلمات','')}
++ <section class="g-panel g-result"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><h2>${g.score>=50?'واژه‌چینِ ماهری!':g.score>=30?'خوب پیش رفتی':'یک دورِ دیگر تمرین کن'}</h2><p>دستهٔ ${cat.name} · ${fa(g.words.length)} واژه</p><div class="g-score-big">${fa(g.score)}</div><p>امتیاز از ${fa(g.words.length*10)}</p></section><div class="g-actions"><button class="g-secondary" id="wordHome">بازگشت</button><button class="g-primary" id="wordAgain">دورِ تازه</button></div></main>`;
++ $('#wordHome').onclick=()=>{GAME.word=null;GAME.screen='home';renderGame()};$('#wordAgain').onclick=()=>startWordGame(g.cat)
++}
++
+ function renderGameScores(){
+  const h=$('#gameBody'),s=GAME.stats||gameStatsLoad();h.innerHTML=`<main class="game-root g-screen">${gameHead('امتیازها','کارنامهٔ بازی‌های تو روی همین دستگاه')}
+-  <section class="g-panel g-result" style="padding:16px"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><p>امتیازِ کل</p><div class="g-score-big">${fa(s.points)}</div><p>کوییز: هر پاسخِ درست ۱۰ امتیاز · شطرنج: برد ۳۰، مساوی ۱۰</p></section>
++  <section class="g-panel g-result" style="padding:16px"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><p>امتیازِ کل</p><div class="g-score-big">${fa(s.points)}</div><p>کوییز و واژه‌چینی: هر پاسخِ درست ۱۰ امتیاز · شطرنج: برد ۳۰ · دوز: برد ۲۰، مساوی ۵</p></section>
+   <div class="g-sec"><svg class="ic"><use href="#i-poll"/></svg> خلاصهٔ بازی‌ها</div>
+-  <div class="g-score-grid"><div class="g-panel g-score-tile"><b>${fa(s.quizPlayed)}</b><em>دورِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.quizBest)}</b><em>بهترین امتیازِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessPlayed)}</b><em>بازیِ شطرنج</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessWins)} · ${fa(s.chessDraws)} · ${fa(s.chessLosses)}</b><em>برد · مساوی · باخت</em></div></div>
++  <div class="g-score-grid"><div class="g-panel g-score-tile"><b>${fa(s.quizPlayed)}</b><em>دورِ کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.quizBest)}</b><em>بهترین کوییز</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessPlayed)}</b><em>بازیِ شطرنج</em></div><div class="g-panel g-score-tile"><b>${fa(s.ticPlayed)}</b><em>بازیِ دوز</em></div><div class="g-panel g-score-tile"><b>${fa(s.wordPlayed)}</b><em>دورِ چینشِ کلمات</em></div><div class="g-panel g-score-tile"><b>${fa(s.ticWins)} · ${fa(s.ticDraws)} · ${fa(s.ticLosses)}</b><em>برد · مساوی · باختِ دوز</em></div><div class="g-panel g-score-tile"><b>${fa(s.wordBest)}</b><em>بهترین چینشِ کلمات</em></div><div class="g-panel g-score-tile"><b>${fa(s.chessWins)} · ${fa(s.chessDraws)} · ${fa(s.chessLosses)}</b><em>برد · مساوی · باختِ شطرنج</em></div></div>
+   <div class="g-sec"><svg class="ic"><use href="#i-spark"/></svg> بهترین نتیجه‌ها</div>
+   <div class="g-panel">${GAME_CATEGORIES.map(x=>`<div class="g-cat-score"><span>${x.name}</span><b>${fa(Number(s.categoryBest[x.id])||0)} امتیاز</b></div>`).join('')}</div>
+   <p class="g-note">کارنامه فقط روی همین دستگاه ذخیره می‌شود.</p></main>`;
+@@ -3560,8 +3761,10 @@ function gameBack(){
+  if(!GAME.open)return;
+  if(GAME.screen==='chess'&&GAME.chess&&!GAME.chess.outcome){if(!confirm('از بازی خارج شوی؟ این دور در امتیازها ثبت نمی‌شود.'))return;GAME.chess.epoch++}
+  if(GAME.screen==='quiz'&&GAME.quiz&&!GAME.quiz.saved&&!confirm('از کوییز خارج شوی؟ امتیازِ این دور ثبت نمی‌شود.'))return;
+- if(GAME.screen!=='home'){GAME.screen='home';GAME.quiz=null;GAME.chess=null;renderGame();return}
+- GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;const p=$('#vGame');if(p)p.hidden=true;const b=$('#tabbar');if(b)b.hidden=false;S.view='page';setTab('msgs')}
++ if(GAME.screen==='tic'&&GAME.tic&&!GAME.tic.outcome&&!confirm('از بازیِ دوز خارج شوی؟ نتیجهٔ ناتمام ثبت نمی‌شود.'))return;
++ if(GAME.screen==='words'&&GAME.word&&!GAME.word.saved&&!confirm('از چینشِ کلمات خارج شوی؟ امتیازِ این دور ثبت نمی‌شود.'))return;
++ if(GAME.screen!=='home'){GAME.screen='home';GAME.quiz=null;GAME.chess=null;GAME.tic=null;GAME.word=null;renderGame();return}
++ GAME.open=false;GAME.screen='home';GAME.chess=null;GAME.quiz=null;GAME.tic=null;GAME.word=null;const p=$('#vGame');if(p)p.hidden=true;const b=$('#tabbar');if(b)b.hidden=false;S.view='page';setTab('msgs')}
+ 
+ /* ---------- راه‌اندازی ---------- */
+ function boot(){
+-- 
+2.47.3
+
