@@ -474,7 +474,7 @@
         '</p></div><span class="svc-tool-icon ' +
         name +
         '" aria-hidden="true">' +
-        icon(name === 'calculator' ? 'calculator' : 'note') +
+        icon(name === 'calculator' ? 'calculator' : name === 'username' ? 'user' : name === 'distance' ? 'route' : 'note') +
         '</span></div>'
       );
     }
@@ -948,11 +948,216 @@
           back();
         };
     }
+    const tools = opt.tools || (typeof window !== 'undefined' && window.AstraServiceTools) || (typeof module === 'object' && module.exports ? require('./service-tools.js') : null);
+    const placeBase = opt.placeBase || (tool.getAttribute && tool.getAttribute('data-place-base')) || './assets/iran-places/';
+    const fetcher = opt.fetch || (typeof fetch === 'function' ? fetch.bind(typeof window !== 'undefined' ? window : globalThis) : null);
+    const win = doc.defaultView || (typeof window !== 'undefined' ? window : null);
+    let usernameOptions = Object.assign({}, tools && tools.DEFAULT_USERNAME), usernameResults = [], usernameTimer = null;
+    let distanceMeta = null, globalIndex = null, indexPromise = null, placeTimer = null, picker = null, pickerFocus = null, pickerVersion = 0;
+    let origin = null, destination = null, routeRequest = 0, routeBusy = false, distanceValue = null, distanceRoad = null, distanceRoadError = '', distanceMode = 'straight';
+    const provinceCache = new Map();
+    const kindNames = ['استان','شهر','روستا / آبادی'];
+    const placeName = (p) => p ? p.name : '';
+    const provinceName = (p) => distanceMeta && distanceMeta.provinces[p] ? distanceMeta.provinces[p].name : '';
+    const placeContext = (p) => {
+      if (!p) return '';
+      const parts = [provinceName(p.province), p.context].filter(Boolean);
+      if (p.kind === 0) return 'مرکز استان: ' + (distanceMeta && distanceMeta.provinces[p.province] ? distanceMeta.provinces[p.province].capital : '');
+      return parts.join(' / ');
+    };
+    function usernameMarkup() {
+      const o=tools.usernameOptions(usernameOptions), platform=tools.PLATFORMS[o.platform];
+      const option = (value,label,selected) => '<option value="'+esc(value)+'"'+(selected?' selected':'')+'>'+esc(label)+'</option>';
+      return head('سازندهٔ نام کاربری','نامی کوتاه، ماندگار و مناسبِ سبک تو.','username')+
+        '<section class="svc-panel username-panel" aria-label="تنظیمات نام کاربری"><div class="svc-panel-intro"><span class="svc-panel-badge">'+icon('spark')+' پیشنهاد هوشمند</span><p>از نام یا کلمهٔ دلخواهت شروع کن؛ فارسی و انگلیسی هر دو پشتیبانی می‌شوند.</p></div><label class="svc-field"><span>نام یا کلمهٔ دلخواه <em>اختیاری</em></span><input id="usernameKeyword" maxlength="64" placeholder="مثلاً آسترا، Sara یا gaming" value="'+esc(o.keyword)+'" autocomplete="off" spellcheck="false"></label><div class="svc-grid"><label class="svc-field"><span>سبک</span><select id="usernameStyle">'+option('clean','تمیز و حرفه‌ای',o.style==='clean')+option('creative','خلاق و خاص',o.style==='creative')+option('gaming','گیمینگ',o.style==='gaming')+option('minimal','مینیمال',o.style==='minimal')+'</select></label><label class="svc-field"><span>پلتفرم</span><select id="usernamePlatform">'+option('general','عمومی',o.platform==='general')+option('instagram','اینستاگرام',o.platform==='instagram')+option('telegram','تلگرام',o.platform==='telegram')+option('x','ایکس (توییتر)',o.platform==='x')+'</select></label></div><div class="svc-grid"><label class="svc-field"><span>حداکثر طول <b id="usernameLengthLabel">'+fa(o.length)+'</b></span><input id="usernameLength" type="range" min="'+platform.min+'" max="'+platform.max+'" value="'+o.length+'" aria-label="حداکثر طول نام کاربری"></label><label class="svc-field"><span>جداکننده</span><select id="usernameSeparator">'+option('_','خط زیر (_)',o.separator==='_')+option('.','نقطه (.)',o.separator==='.')+option('-','خط تیره (-)',o.separator==='-')+option('','بدون جداکننده',o.separator==='')+'</select></label></div><label class="svc-toggle"><input id="usernameNumbers" type="checkbox"'+(o.numbers?' checked':'')+'><span>افزودن عدد</span><small>برای تنوع بیشتر</small></label><button type="button" id="usernameGenerate" class="svc-primary svc-wide">'+icon('spark')+' ساخت نام کاربری</button><p class="svc-helper">'+icon('info')+' موجودبودن نام در پلتفرم بررسی نمی‌شود.</p></section><section class="svc-panel username-results" aria-label="پیشنهادهای نام کاربری"><div class="svc-section-title"><h3>'+icon('user')+' پیشنهادها</h3><button type="button" id="usernameRefresh" class="svc-text-button">'+icon('reload')+' پیشنهادهای تازه</button></div><div id="usernameResults" aria-live="polite"></div></section>';
+    }
+    function usernameSync() {
+      if (view!=='username') return;
+      const get=(id)=>tool.querySelector('#'+id), p=get('usernamePlatform'), s=get('usernameSeparator'), r=get('usernameLength'); if (!p||!s||!r) return;
+      const rules=tools.PLATFORMS[p.value];
+      r.min=rules.min; r.max=rules.max; if (Number(r.value)>rules.max) r.value=rules.max; if (Number(r.value)<rules.min) r.value=rules.min;
+      Array.from(s.options).forEach(x=>x.disabled=!rules.separators.includes(x.value));
+      if (!rules.separators.includes(s.value)) s.value='_';
+      usernameOptions=tools.usernameOptions({keyword:get('usernameKeyword').value,style:get('usernameStyle').value,platform:p.value,length:r.value,separator:s.value,numbers:get('usernameNumbers').checked});
+      get('usernameLengthLabel').textContent=fa(usernameOptions.length);
+    }
+    function usernameRender() {
+      if (view!=='username') return;
+      const host=tool.querySelector('#usernameResults'); if (!host) return;
+      if (!usernameResults.length) { host.innerHTML='<p class="svc-empty-inline">برای دیدن پیشنهادها، دکمهٔ ساخت نام کاربری را بزن.</p>'; return; }
+      host.innerHTML=usernameResults.map((value,i)=>'<div class="svc-username"><span class="svc-username-number">'+fa(i+1)+'</span><b dir="ltr">'+esc(value)+'</b><button type="button" data-username-copy="'+i+'" aria-label="کپی '+esc(value)+'" title="کپی نام کاربری">'+icon('copy')+'</button></div>').join('');
+      host.querySelectorAll('[data-username-copy]').forEach(b=>b.onclick=()=>{const v=usernameResults[Number(b.dataset.usernameCopy)];if(v){copy(v);toast('نام کاربری کپی شد');buzz();}});
+    }
+    function usernameGenerate() {
+      usernameSync(); usernameResults=tools.usernameCandidates(usernameOptions); usernameRender(); buzz();
+    }
+    function wireUsername() {
+      const keyword=tool.querySelector('#usernameKeyword');
+      keyword.addEventListener('input',()=>{usernameSync(); if(usernameTimer)clearTimeout(usernameTimer); usernameTimer=setTimeout(()=>{if(usernameResults.length)usernameGenerate();},260);});
+      keyword.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();usernameGenerate();}});
+      ['usernameStyle','usernamePlatform','usernameLength','usernameSeparator','usernameNumbers'].forEach(id=>{const el=tool.querySelector('#'+id);el.addEventListener(id==='usernameLength'?'input':'change',()=>{usernameSync();if(usernameResults.length)usernameGenerate();});});
+      tool.querySelector('#usernameGenerate').onclick=usernameGenerate;
+      tool.querySelector('#usernameRefresh').onclick=usernameGenerate;
+      usernameSync(); usernameRender();
+    }
+    function placeEndpointMarkup(which,p) {
+      const isOrigin=which==='origin', label=isOrigin?'مبدأ':'مقصد';
+      return '<div class="svc-endpoint '+which+'"><span class="svc-endpoint-dot" aria-hidden="true"></span><div><span class="svc-endpoint-label">'+label+'</span><button type="button" id="distance'+(isOrigin?'Origin':'Destination')+'" data-place-picker="'+which+'" aria-haspopup="dialog"><b>'+(p?esc(p.name):'انتخاب '+label)+'</b><small>'+(p?esc(placeContext(p)):'شهر، روستا یا استان')+'</small></button></div><span class="svc-endpoint-action" aria-hidden="true">'+icon('chev-d')+'</span></div>';
+    }
+    function distanceMarkup() {
+      return head('فاصله در ایران','از شهر و روستا تا هر ۳۱ استان ایران.','distance')+
+        '<section class="svc-panel distance-panel" aria-label="محاسبهٔ فاصله"><div class="svc-panel-intro"><span class="svc-panel-badge">'+icon('pin')+' مسیر ایران</span><p>مبدأ و مقصد را انتخاب کن؛ فاصلهٔ مستقیم بدون نیاز به نقشه محاسبه می‌شود.</p></div><div class="svc-endpoints">'+placeEndpointMarkup('origin',origin)+'<button type="button" id="distanceSwap" class="svc-swap" aria-label="جابه‌جایی مبدأ و مقصد" title="جابه‌جایی مبدأ و مقصد">'+icon('swap')+'</button>'+placeEndpointMarkup('destination',destination)+'</div><div class="svc-mode" role="group" aria-label="نوع فاصله"><button type="button" data-distance-mode="straight" aria-pressed="true">'+icon('globe')+' مستقیم / هوایی</button><button type="button" data-distance-mode="road" aria-pressed="false">'+icon('route')+' جاده‌ای</button></div><div id="distanceStatus" class="svc-distance-status" role="status" aria-live="polite">'+(distanceMeta?'':'در حال آماده‌سازی فهرست…')+'</div><button type="button" id="distanceCalculate" class="svc-primary svc-wide">'+icon('route')+' محاسبهٔ فاصله</button><div id="distanceResult" aria-live="polite"></div><p class="svc-helper">'+icon('info')+' استان‌ها با نقطهٔ مرکز استان نمایش داده می‌شوند؛ روستاهای بدون مختصات قابل محاسبه نیستند.</p></section><section class="svc-panel distance-about"><div class="svc-section-title"><h3>'+icon('info')+' دربارهٔ داده‌ها</h3><button type="button" id="distanceSources" class="svc-text-button" aria-expanded="false">منابع و روش</button></div><p>فاصلهٔ مستقیم با فرمول کروی محاسبه می‌شود؛ فاصله یا زمان جاده‌ای فقط در صورت پاسخ معتبر سرویس مسیریابی نشان داده می‌شود.</p><p id="distanceStats" class="svc-distance-stats"></p><div id="distanceSourceDetails" hidden><p>استان‌ها و مراکز: ایران‌سیتیز؛ نام‌های اداری: مرکز آمار ایران (فهرست ۱۳۹۶)؛ مختصات: GeoNames (CC BY 4.0)؛ مسیر جاده‌ای اختیاری: OSRM و داده‌های OpenStreetMap.</p><a href="'+esc(placeBase+'ATTRIBUTION.txt')+'" target="_blank" rel="noopener noreferrer">مشاهدهٔ جزئیات و مجوزها</a></div></section>';
+    }
+    function placeLoadMeta() {
+      if (distanceMeta) return Promise.resolve(distanceMeta);
+      if (placeLoadMeta.pending) return placeLoadMeta.pending;
+      if (!fetcher) return Promise.reject(new Error('fetch'));
+      placeLoadMeta.pending=fetcher(placeBase+'index.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('http-'+r.status);return r.json();}).then(m=>{distanceMeta=m;return m;}).catch(e=>{placeLoadMeta.pending=null;throw e;});
+      return placeLoadMeta.pending;
+    }
+    function placeLoadIndex() {
+      if (globalIndex) return Promise.resolve(globalIndex);
+      if (indexPromise) return indexPromise;
+      if (!tools || !fetcher) return Promise.reject(new Error('tools'));
+      indexPromise=Promise.all([placeLoadMeta(),tools.loadGzip(placeBase+'search.json.gz',fetcher,win)]).then(([meta, data])=>{
+        const rows=Array.isArray(data.rows)?data.rows:[], contexts=Array.isArray(data.contexts)?data.contexts:[], list=[];
+        return new Promise((resolve,reject)=>{
+          let offset=0;
+          function chunk(){
+            try{
+              const end=Math.min(rows.length,offset+5000);
+              for(let i=offset;i<end;i++){const p=tools.placeRow(rows[i],contexts,true);if(p){p.keys=[p.name,p.english].concat(p.aliases||[]).map(tools.placeKey).filter(Boolean);list.push(p);}}
+              offset=end;
+              if(offset<rows.length){setTimeout(chunk,0);return;}
+              globalIndex=list; resolve(list);
+            }catch(e){reject(e);}
+          }
+          chunk();
+        });
+      }).catch(e=>{indexPromise=null;throw e;});
+      return indexPromise;
+    }
+    function placeLoadProvince(pi) {
+      if (provinceCache.has(pi)) return provinceCache.get(pi);
+      const promise=tools.loadGzip(placeBase+'p'+String(pi).padStart(2,'0')+'.json.gz',fetcher,win).then(data=>{
+        const rows=new Map((Array.isArray(data.rows)?data.rows:[]).map(row=>[String(row[0]),row]));return {rows,contexts:data.contexts};
+      }).catch(e=>{provinceCache.delete(pi);throw e;});
+      provinceCache.set(pi,promise); return promise;
+    }
+    function hydratePlace(p) {
+      if (!p) return Promise.resolve(null);
+      if (p.kind===0 && distanceMeta) { const v=distanceMeta.provinces[p.province]; if(v) return Promise.resolve(Object.assign({},p,{lat:v.lat,lng:v.lng,hasCoordinates:true})); }
+      if (distanceMeta && distanceMeta.quick) {const q=distanceMeta.quick.find(x=>x.id===p.id);if(q) return Promise.resolve(Object.assign({},p,{lat:q.lat,lng:q.lng,hasCoordinates:true}));}
+      if (p.hasCoordinates===false) return Promise.resolve(p);
+      if (Number.isFinite(p.lat)&&Number.isFinite(p.lng)) return Promise.resolve(p);
+      return placeLoadProvince(p.province).then(data=>tools.placeRow(data.rows.get(p.id),data.contexts,false)||p);
+    }
+    function distanceStatus(text,kind) {
+      if(view!=='distance')return; const el=tool.querySelector('#distanceStatus');if(el){el.textContent=text||'';el.className='svc-distance-status'+(kind?' '+kind:'');}
+    }
+    function distanceReset() {
+      routeRequest++;routeBusy=false;distanceValue=null;distanceRoad=null;distanceRoadError='';distanceStatus('','');const host=tool.querySelector('#distanceResult');if(host)host.innerHTML='';
+      if(view==='distance'){const b=tool.querySelector('#distanceCalculate');if(b){b.disabled=false;b.innerHTML=icon('route')+' محاسبهٔ فاصله';}}
+    }
+    function distanceRefresh() {
+      if(view!=='distance')return;
+      const a=tool.querySelector('#distanceOrigin'),b=tool.querySelector('#distanceDestination');
+      if(a&&origin){a.innerHTML='<b>'+esc(origin.name)+'</b><small>'+esc(placeContext(origin))+'</small>';}
+      if(b&&destination){b.innerHTML='<b>'+esc(destination.name)+'</b><small>'+esc(placeContext(destination))+'</small>';}
+      if(a&&!origin)a.innerHTML='<b>انتخاب مبدأ</b><small>شهر، روستا یا استان</small>';
+      if(b&&!destination)b.innerHTML='<b>انتخاب مقصد</b><small>شهر، روستا یا استان</small>';
+      tool.querySelectorAll('[data-distance-mode]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.distanceMode===distanceMode)));
+    }
+    function distanceRender(value, road, roadError) {
+      if(view!=='distance')return; const host=tool.querySelector('#distanceResult');if(!host)return;
+      const straight=tools.distanceFormat(value), roadValue=road?tools.distanceFormat(road.distance):null;
+      const text=(n)=>fa(n.value.toLocaleString('en-US'))+' '+n.unit;
+      const same=origin&&destination&&origin.id===destination.id;
+      host.innerHTML='<div class="svc-distance-result"><div class="svc-distance-result-label">'+icon(road?'route':'globe')+' '+(road?'مسافت جاده‌ای':'فاصلهٔ مستقیم / هوایی')+'</div><strong>'+esc(text(road?roadValue:straight))+'</strong><span>'+(road&&road.duration!=null?'زمان تقریبی: '+esc(tools.durationFormat(road.duration)):'')+'</span>'+(road?'<small>فاصلهٔ مستقیم: '+esc(text(straight))+'</small>':'')+'<div class="svc-distance-route"><span>'+esc(placeName(origin))+'</span>'+icon('back')+'<span>'+esc(placeName(destination))+'</span></div>'+(same?'<small>مبدأ و مقصد یکسان‌اند.</small>':'')+'<div class="svc-distance-actions"><button type="button" id="distanceCopy">'+icon('copy')+' کپی نتیجه</button><a href="'+esc(tools.mapUrl(origin,destination))+'" target="_blank" rel="noopener noreferrer">'+icon('globe')+' نقشه</a></div></div>'+(roadError?'<p class="svc-road-error">'+esc(roadError)+'</p>':'');
+      const cp=tool.querySelector('#distanceCopy');if(cp)cp.onclick=()=>{const title=road?'مسافت جاده‌ای':'فاصلهٔ مستقیم / هوایی';copy(placeName(origin)+' → '+placeName(destination)+' — '+title+': '+text(road?roadValue:straight)+(road&&road.duration!=null?'؛ زمان تقریبی: '+tools.durationFormat(road.duration):''));toast('نتیجه کپی شد');buzz();};
+    }
+    async function distanceCalculate() {
+      if(routeBusy)return;
+      if (!origin||!destination) { distanceStatus('ابتدا مبدأ و مقصد را انتخاب کن.','error'); if(!origin)openPicker('origin');else openPicker('destination'); return; }
+      const version=++routeRequest; routeBusy=true; distanceValue=null;distanceRoad=null;distanceRoadError='';const button=tool.querySelector('#distanceCalculate');if(button){button.disabled=true;button.innerHTML=icon('clock')+' در حال محاسبه…';}
+      distanceStatus('در حال آماده‌سازی مختصات…','loading');
+      try {
+        const [a,b]=await Promise.all([hydratePlace(origin),hydratePlace(destination)]);
+        if(version!==routeRequest||view!=='distance')return;
+        if(!tools.validCoordinates(a&&a.lat,a&&a.lng,true)||!tools.validCoordinates(b&&b.lat,b&&b.lng,true)){distanceStatus('مختصات تأییدشده برای یکی از مکان‌ها موجود نیست؛ یک گزینهٔ دارای مختصات انتخاب کن.','error');return;}
+        origin=a;destination=b;const straight=tools.haversine(a,b);distanceValue=straight;distanceRefresh();distanceRender(straight);distanceStatus('فاصلهٔ مستقیم محاسبه شد.','success');
+        if(distanceMode==='road'){
+          if(origin.id===destination.id){distanceRoad={distance:0,duration:0};distanceRender(straight,distanceRoad);distanceStatus('مبدأ و مقصد یکسان‌اند.','success');return;}
+          distanceStatus('در حال درخواست مسیر جاده‌ای…','loading');
+          const controller=typeof AbortController!=='undefined'?new AbortController():null;const timeout=setTimeout(()=>{if(controller)controller.abort();},8500);
+          try{
+            const response=await fetcher(tools.routeUrl(a,b),{signal:controller?controller.signal:undefined}); if(!response.ok)throw new Error('http');const road=tools.parseRoute(await response.json());if(!road)throw new Error('route');
+            if(version!==routeRequest||view!=='distance')return;distanceRoad=road;distanceRender(straight,road);distanceStatus('مسیر جاده‌ای از OSRM دریافت شد؛ زمان تقریبی است.','success');
+          }catch(e){if(version!==routeRequest||view!=='distance')return;const msg='مسیر جاده‌ای در دسترس یا تأییدشده نیست؛ فقط فاصلهٔ مستقیم نمایش داده شد.';distanceRoadError=msg;distanceRender(straight,null,msg);distanceStatus(msg,'error');}
+          finally{clearTimeout(timeout);}
+        }
+      }catch(e){if(version===routeRequest&&view==='distance')distanceStatus('بارگذاری مختصات ممکن نشد؛ دوباره تلاش کن.','error');}
+      finally{if(version===routeRequest){routeBusy=false;if(view==='distance'){const b=tool.querySelector('#distanceCalculate');if(b){b.disabled=false;b.innerHTML=icon('route')+' محاسبهٔ فاصله';}}}}
+    }
+    function pickerMarkup(which) {
+      const provinces=distanceMeta?distanceMeta.provinces:[];
+      return '<div class="svc-picker" id="placePicker" role="dialog" aria-modal="true" aria-labelledby="placePickerTitle"><div class="svc-picker-panel"><div class="svc-picker-head"><div><h3 id="placePickerTitle">انتخاب '+(which==='origin'?'مبدأ':'مقصد')+'</h3><p>جستجو در شهرها، روستاها و ۳۱ استان ایران</p></div><button type="button" id="placePickerClose" aria-label="بستن انتخاب مکان">'+icon('x')+'</button></div><label class="svc-search place-search">'+icon('search')+'<input id="placeQuery" type="search" placeholder="نام فارسی یا انگلیسی را بنویس…" autocomplete="off" maxlength="100" aria-label="جستجوی مکان"></label><div class="svc-grid place-filters"><label class="svc-field"><span>استان</span><select id="placeProvince"><option value="">همهٔ استان‌ها</option>'+provinces.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+'</option>').join('')+'</select></label><label class="svc-field"><span>نوع مکان</span><select id="placeKind"><option value="">همه</option><option value="1">شهر</option><option value="2">روستا / آبادی</option><option value="0">استان</option></select></label></div><div id="placeInfo" class="svc-place-info" aria-live="polite"></div><div id="placeResults" class="svc-place-results" role="list" aria-label="نتایج مکان‌ها"></div><button type="button" id="placeRetry" class="svc-secondary" hidden>تلاش دوباره</button></div></div>';
+    }
+    function pickerInfo(text) { if(!picker)return;const el=picker.querySelector('#placeInfo');if(el)el.textContent=text||''; }
+    function pickerRows(items) {
+      if(!picker)return;const list=picker.querySelector('#placeResults');if(!list)return;
+      if(!items.length){list.innerHTML='<div class="svc-place-empty">'+icon('search')+'<b>مکانی پیدا نشد</b><span>نام دیگری را امتحان کن یا فیلتر را تغییر بده.</span></div>';return;}
+      list.innerHTML=items.map(p=>'<button type="button" class="svc-place-row" data-place-id="'+esc(p.id)+'" data-place-province="'+p.province+'" role="listitem"><span class="svc-place-icon">'+icon(p.kind===2?'pin':p.kind===0?'globe':'pin')+'</span><span class="svc-place-copy"><b>'+esc(p.name)+'</b><small>'+esc(placeContext(p))+'</small></span><span class="svc-place-kind">'+kindNames[p.kind]+(p.hasCoordinates===false?'<i>بدون مختصات</i>':'')+'</span>'+icon('chev')+'</button>').join('');
+      list.querySelectorAll('[data-place-id]').forEach(b=>b.onclick=()=>{const p=items.find(x=>x.id===b.dataset.placeId);if(!p)return; if(p.hasCoordinates===false){pickerInfo('این مورد بدون مختصات است؛ برای محاسبه، گزینهٔ دارای مختصات را انتخاب کن.');} selectPlace(p);});
+    }
+    function pickerSearch() {
+      if(!picker)return;const query=picker.querySelector('#placeQuery').value,province=picker.querySelector('#placeProvince').value,kind=picker.querySelector('#placeKind').value;
+      const empty=!tools.placeKey(query)&&province===''&&kind==='';
+      if(empty){const items=distanceMeta&&distanceMeta.quick?distanceMeta.quick.map(p=>Object.assign({},p,{kind:1,context:'',hasCoordinates:true})):[];pickerInfo(items.length?'پیشنهادهای پرکاربرد؛ برای نام‌های تکراری یا جستجوی روستا، استان را انتخاب کن.':'در حال آماده‌سازی فهرست…');pickerRows(items);return;}
+      if(!globalIndex){pickerInfo('در حال بارگذاری فهرست مکان‌ها…');return;}
+      const found=tools.searchPlaces(globalIndex,query,{province,kind,limit:25});
+      pickerInfo(found.total?fa(found.total)+' نتیجه'+(found.total>25?'؛ ۲۵ مورد اول نمایش داده شد.':'.'):'');pickerRows(found.items);
+    }
+    function updatePickerProvinces() { if(!picker||!distanceMeta)return;const select=picker.querySelector('#placeProvince');if(select.options.length>1)return;distanceMeta.provinces.forEach((p,i)=>{const o=doc.createElement('option');o.value=String(i);o.textContent=p.name;select.appendChild(o);}); }
+    function openPicker(which) {
+      if(!tools||!fetcher){distanceStatus('فهرست مکان‌ها در دسترس نیست.','error');return;}
+      if(picker)closePicker();pickerVersion++;const ver=pickerVersion;pickerFocus=doc.activeElement;
+      const div=doc.createElement('div');div.innerHTML=pickerMarkup(which);picker=div.firstElementChild;picker.dataset.which=which;tool.appendChild(picker);
+      const close=()=>closePicker();picker.querySelector('#placePickerClose').onclick=close;picker.addEventListener('click',e=>{if(e.target===picker)close();});
+      picker.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}if(e.key==='Tab'){const focusable=Array.from(picker.querySelectorAll('button:not([hidden]),input,select'));if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&doc.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&doc.activeElement===last){e.preventDefault();first.focus();}}});
+      const input=picker.querySelector('#placeQuery');input.addEventListener('input',()=>{if(placeTimer)clearTimeout(placeTimer);placeTimer=setTimeout(pickerSearch,140);});
+      picker.querySelector('#placeProvince').onchange=()=>{pickerSearch();};picker.querySelector('#placeKind').onchange=()=>{pickerSearch();};
+      picker.querySelector('#placeRetry').onclick=()=>{picker.querySelector('#placeRetry').hidden=true;pickerInfo('در حال بارگذاری فهرست مکان‌ها…');loadPicker();};
+      function loadPicker(){placeLoadIndex().then(()=>{if(picker&&ver===pickerVersion){updatePickerProvinces();pickerSearch();}}).catch(()=>{if(picker&&ver===pickerVersion){pickerInfo('بارگذاری فهرست ممکن نشد؛ دوباره تلاش کن.');picker.querySelector('#placeRetry').hidden=false;}});}
+      placeLoadMeta().then(()=>{if(picker&&ver===pickerVersion){updatePickerProvinces();pickerSearch();}}).catch(()=>{});
+      pickerSearch();loadPicker();focus('#placeQuery');
+    }
+    function closePicker() {
+      if(placeTimer){clearTimeout(placeTimer);placeTimer=null;}pickerVersion++;if(picker&&picker.parentNode)picker.parentNode.removeChild(picker);picker=null;
+      if(pickerFocus&&pickerFocus.isConnected&&typeof pickerFocus.focus==='function'){try{pickerFocus.focus({preventScroll:true});}catch(e){}}pickerFocus=null;
+    }
+    function selectPlace(p) {
+      const which=picker&&picker.dataset.which;if(!which)return; if(which==='origin')origin=p;else destination=p;closePicker();distanceReset();distanceRefresh();distanceStatus(p.hasCoordinates===false?'این مکان مختصات تأییدشده ندارد؛ برای محاسبه گزینهٔ دیگری انتخاب کن.':'','' );
+    }
+    function wireDistance() {
+      tool.querySelector('#distanceOrigin').onclick=()=>openPicker('origin');tool.querySelector('#distanceDestination').onclick=()=>openPicker('destination');
+      tool.querySelector('#distanceSwap').onclick=()=>{const x=origin;origin=destination;destination=x;distanceReset();distanceRefresh();buzz();};
+      tool.querySelector('#distanceCalculate').onclick=distanceCalculate;
+      tool.querySelectorAll('[data-distance-mode]').forEach(b=>b.onclick=()=>{distanceMode=b.dataset.distanceMode;distanceReset();distanceRefresh();if(distanceMode==='road')distanceStatus('مسیر جاده‌ای اختیاری است و برای آن درخواست به OSRM ارسال می‌شود.','');else distanceStatus('','');});
+      tool.querySelector('#distanceSources').onclick=()=>{const x=tool.querySelector('#distanceSourceDetails');if(x){x.hidden=!x.hidden;tool.querySelector('#distanceSources').setAttribute('aria-expanded',String(!x.hidden));}};
+      distanceRefresh();
+      if(distanceValue!==null){distanceRender(distanceValue,distanceRoad,distanceRoadError);if(distanceMode==='road'&&!distanceRoad)distanceStatus('برای دریافت مسیر جاده‌ای دوباره محاسبه کن.','');}
+      placeLoadMeta().then(()=>{if(view==='distance'){distanceRefresh();const stats=tool.querySelector('#distanceStats');if(stats&&distanceMeta)stats.textContent=fa(distanceMeta.counts.provinces)+' استان · '+fa(distanceMeta.counts.cities)+' ثبت شهری · '+fa(distanceMeta.counts.officialVillages)+' ثبت رسمی روستا';if(distanceValue===null)distanceStatus('','');}}).catch(()=>{if(view==='distance')distanceStatus('فهرست هنوز بارگذاری نشده؛ دوباره وارد ابزار شو.','error');});
+      placeLoadIndex().catch(()=>{});
+    }
     function show(next) {
       flushNotes();
       closeConfirm();
+      if (picker) closePicker();
+      if (usernameTimer) { clearTimeout(usernameTimer); usernameTimer=null; }
+      if (view === 'distance' && next !== 'distance') { routeRequest++; routeBusy=false; }
       if (next === 'editor' && !editing) next = 'notes';
-      view = ['calculator', 'notes', 'editor'].includes(next) ? next : 'home';
+      view = ['calculator', 'notes', 'editor', 'username', 'distance'].includes(next) ? next : 'home';
       home.hidden = view !== 'home';
       tool.hidden = view === 'home';
       if (view === 'home') {
@@ -969,6 +1174,12 @@
       } else if (view === 'notes') {
         tool.innerHTML = notesMarkup();
         wireNotes();
+      } else if (view === 'username') {
+        tool.innerHTML = usernameMarkup();
+        wireUsername();
+      } else if (view === 'distance') {
+        tool.innerHTML = distanceMarkup();
+        wireDistance();
       } else {
         tool.innerHTML = editorMarkup(editing);
         wireEditor();
@@ -1026,7 +1237,8 @@
         show('notes');
         return true;
       }
-      if (view === 'calculator' || view === 'notes') {
+      if (picker) { closePicker(); return true; }
+      if (view === 'calculator' || view === 'notes' || view === 'username' || view === 'distance') {
         show('home');
         return true;
       }

@@ -1129,6 +1129,8 @@ input,textarea{font:inherit}
 <symbol id="i-services" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.1"/></symbol>
 <symbol id="i-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01" stroke-width="2"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M13.5 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2v-6.5M13.5 3.5V8H18M8.5 12h4M8.5 15.5h3.5M17 4.5l2.5 2.5M16 8l2-2"/><path d="M16 8l-.5 2 2-.5"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 000-6H9a3 3 0 010-6h6.8"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v15m-3-3 3 3 3-3M16 20V5m-3 3 3-3 3 3"/></symbol>
 <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5h10a2 2 0 012 2v10a2 2 0 01-2 2H9l-6-7z"/><path d="M12 9l5 6m0-6l-5 6"/></symbol>
 <symbol id="i-pushpin" viewBox="0 0 24 24"><path d="M8 3.5h8M9 3.5v5l-2.5 3.5v1.5h11V12L15 8.5v-5M12 13.5V21"/><path d="M9 8.5h6"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13"/><path d="M5.5 12h13"/></symbol>
@@ -1299,16 +1301,18 @@ input,textarea{font:inherit}
       <div class="services-overline"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> آسترا برای تو</div>
       <h2 id="servicesTitle">خدمات آسترا</h2>
       <p>ابزارهای کوچک برای کارهای مهمِ هر روز.</p>
-      <div class="services-status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>۲ ابزارِ آماده</span></div>
+      <div class="services-status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>۴ ابزارِ آماده</span></div>
      </div>
      <div class="services-tools" aria-label="ابزارهای خدمات">
       <button class="services-tool calculator" id="serviceCalculator" data-service="calculator" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-calculator"/></svg></span><span class="services-tool-copy"><b>ماشین‌حساب</b><em>حساب‌وکتاب سریع، دقیق و ساده</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
       <button class="services-tool notes" id="serviceNotes" data-service="notes" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-note"/></svg></span><span class="services-tool-copy"><b>یادداشت‌ها</b><em id="servicesNoteCount">۰ یادداشت</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+      <button class="services-tool username" id="serviceUsername" data-service="username" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span><span class="services-tool-copy"><b>سازندهٔ نام کاربری</b><em>نام‌های حرفه‌ای و خلاقانه، فارسی و انگلیسی</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+      <button class="services-tool distance" id="serviceDistance" data-service="distance" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-route"/></svg></span><span class="services-tool-copy"><b>فاصله در ایران</b><em>شهرها، روستاها و ۳۱ استان؛ مستقیم یا جاده‌ای</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
      </div>
-     <p class="services-note"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> ابزارها روی همین دستگاه در دسترس‌اند.</p>
+     <p class="services-note"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> یادداشت‌ها روی همین دستگاه؛ مسیر جاده‌ای به اینترنت نیاز دارد.</p>
      <button class="services-home" id="servicesBack" data-back="1" type="button"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> بازگشت به پیام‌ها</button>
     </section>
-    <section id="servicesTool" aria-labelledby="servicesToolTitle" hidden></section>
+    <section id="servicesTool" data-place-base="./assets/iran-places/" aria-labelledby="servicesToolTitle" hidden></section>
    </div>
    <div class="svc-dialog" id="servicesConfirm" hidden><div class="svc-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="servicesConfirmTitle" aria-describedby="servicesConfirmText"><h3 id="servicesConfirmTitle">حذف یادداشت؟</h3><p id="servicesConfirmText">این یادداشت برای همیشه از همین دستگاه پاک می‌شود.</p><div class="svc-dialog-actions"><button type="button" class="svc-secondary" data-service-cancel>انصراف</button><button type="button" class="svc-primary danger" data-service-delete>حذف</button></div></div></div>
   </div>
@@ -1522,6 +1526,8 @@ input,textarea{font:inherit}
 <script src="./assets/games-data.js"></script>
 <script src="./assets/games-engine.js"></script>
 <script src="./assets/games-chess.js"></script>
+<script src="./assets/service-tools.js"></script>
+<script src="./assets/vendor/fflate.min.js"></script>
 <script src="./assets/services.js"></script>
 <script>
 /* ═════════════════ پیام‌رسان آسترا — نسخهٔ مستقل ═════════════════
@@ -3377,7 +3383,7 @@ function paintBadge(){
 
 /* ═══════════════ گیم آسترا: شطرنج، کوییز، دوز و چینش کلمات ═══════════════ */
 const GAME_STATS_KEY='ax_game_stats';
-const GAME={open:false,screen:'home',level:'medium',quiz:null,chess:null,dooz:null,words:null,stats:null,quizSize:10,doozMode:'bot',doozLevel:'medium',wordMode:'letters',timers:{chess:null,dooz:null},confirm:null};
+const GAME={open:false,screen:'home',level:'medium',quiz:null,chess:null,dooz:null,words:null,stats:null,quizSize:10,wordSize:6,doozMode:'bot',doozLevel:'medium',wordMode:'letters',timers:{chess:null,dooz:null},confirm:null};
 const GAME_ENGINE=window.AstraGameEngine;
 const GAME_DATA=window.AstraGameData;
 const GAME_CATEGORIES=GAME_DATA.categories;
@@ -3393,7 +3399,10 @@ const DOOZ_LEVELS=[
  {id:'hard',name:'حرفه‌ای',desc:'تمام فرصت‌ها را بررسی می‌کند؛ شکست‌ناپذیر',mark:'چالشی'}
 ];
 const WORD_MODES=[{id:'letters',name:'چینش حروف',desc:'با حروفِ به‌هم‌ریخته یک کلمه بساز',icon:'i-words'},{id:'sentences',name:'چینش جمله',desc:'کلمات را به ترتیبِ درست بچین',icon:'i-file'}];
-const QUIZ_SIZES=[5,10,15];
+const QUIZ_SIZES=[5,10,15,20,25,30];
+const WORD_SIZES=[6,10,15,20];
+const GAME_STAGE_SIZE=5;
+function gameStage(i,total){return `مرحلهٔ ${fa(Math.floor(i/GAME_STAGE_SIZE)+1)} از ${fa(Math.ceil(total/GAME_STAGE_SIZE))}`}
 let CHESS_WORKER=null,CHESS_JOB=null,CHESS_JOB_ID=0;
 function chessStopWorker(){if(CHESS_JOB&&CHESS_JOB.timer!=null)clearTimeout(CHESS_JOB.timer);CHESS_JOB=null;if(CHESS_WORKER){try{CHESS_WORKER.terminate()}catch(e){}CHESS_WORKER=null}}
 function chessWorkerPick(pos,level,done){
@@ -3457,7 +3466,7 @@ function renderGameHome(){
    <button class="g-card chess" id="gameChess" type="button"><img class="g-card-art" src="./assets/game-chess.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>شطرنج</b><em>با حریفِ کامپیوتری بازی کن و سطحش را خودت انتخاب کن.</em><span class="g-tag">۳ سطحِ بازی</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
    <button class="g-card quiz" id="gameQuiz" type="button"><img class="g-card-art" src="./assets/game-quiz.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>کوییزِ چهارگزینه‌ای</b><em>از موضوع‌های مختلف انتخاب کن و به پرسش‌ها پاسخ بده.</em><span class="g-tag">${fa(GAME_CATEGORIES.length)} دسته · ${fa(GAME_MIX.q.length)} پرسش</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
    <button class="g-card dooz" id="gameDooz" type="button"><img class="g-card-art" src="./assets/game-dooz.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>دوز</b><em>سه علامت در یک خط؛ با ربات یا دونفره روی یک دستگاه.</em><span class="g-tag">تک‌نفره و دونفره</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
-   <button class="g-card words" id="gameWords" type="button"><img class="g-card-art" src="./assets/game-words.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>چینش کلمات</b><em>حروف به‌هم‌ریخته را بچین یا جملهٔ درست را بساز.</em><span class="g-tag">حروف و جمله</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+   <button class="g-card words" id="gameWords" type="button"><img class="g-card-art" src="./assets/game-words.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>چینش کلمات</b><em>حروف به‌هم‌ریخته را بچین یا جملهٔ درست را بساز.</em><span class="g-tag">${fa(GAME_DATA.letters.length)} حروف · ${fa(GAME_DATA.sentences.length)} جمله</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
    <button class="g-card scores" id="gameScores" type="button"><span class="g-card-ic"><svg class="ic"><use href="#i-verified"/></svg></span><span class="g-score-copy"><b>امتیازها</b><em>کارنامه و بهترین نتیجهٔ همهٔ بازی‌ها</em></span><span class="g-tag">${fa(s.points)} امتیاز</span></button>
   </div>
   <div class="g-sec"><svg class="ic"><use href="#i-info"/></svg> همه‌چیز آمادهٔ بازی است</div>
@@ -3527,17 +3536,17 @@ function renderQuizSetup(){
  const h=$('#gameBody'),cats=[GAME_MIX,...GAME_CATEGORIES];h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییزِ چهارگزینه‌ای','یک دسته‌بندی انتخاب کن · هر پاسخِ درست ۱۰ امتیاز')}
   <div class="g-sec"><svg class="ic"><use href="#i-clock"/></svg> تعداد پرسش‌ها در هر دور</div><div class="g-rounds">${QUIZ_SIZES.map(n=>`<button data-quiz-size="${n}" class="${GAME.quizSize===n?'sel':''}" aria-pressed="${GAME.quizSize===n}">${fa(n)} پرسش</button>`).join('')}</div>
   <div class="g-categories">${cats.map(x=>`<button class="g-category" data-cat="${x.id}"><span class="g-cat-ic ${x.color||''}"><svg class="ic"><use href="#${x.icon}"/></svg></span><span><b>${x.name}</b><em>${x.desc}</em></span><span class="g-count">${fa(x.q.length)} پرسش</span></button>`).join('')}</div>
-  <p class="g-note">گزینه‌ها هر بار جابه‌جا می‌شوند؛ پرسش‌های تکراری تا حد امکان عقب می‌افتند.</p></main>`;
+  <p class="g-note">هر مرحله ۵ پرسش دارد؛ گزینه‌ها هر بار جابه‌جا می‌شوند و پرسش‌های تکراری عقب می‌افتند.</p></main>`;
  gameWireBack();h.querySelectorAll('[data-quiz-size]').forEach(x=>x.onclick=()=>{GAME.quizSize=Number(x.dataset.quizSize);renderQuizSetup()});h.querySelectorAll('[data-cat]').forEach(x=>x.onclick=()=>startQuiz(x.dataset.cat))}
 function startQuiz(id){
- const cat=gameCat(id),s=GAME.stats||gameStatsLoad(),size=Math.min(GAME.quizSize,cat.q.length),qs=GAME_ENGINE.deck(cat.q,size,s.quizSeen[cat.id]);
+ const cat=gameCat(id),s=GAME.stats||gameStatsLoad(),size=Math.min(QUIZ_SIZES.includes(GAME.quizSize)?GAME.quizSize:10,cat.q.length),qs=GAME_ENGINE.deck(cat.q,size,s.quizSeen[cat.id]);
  GAME.quiz={cat:cat.id,qs,i:0,score:0,current:null,answered:false,selected:null,wasCorrect:false,saved:false,answers:[],review:false};quizPrepare();gameScreen('quiz')}
 function quizPrepare(){const z=GAME.quiz,q=z&&z.qs[z.i];if(!q)return;z.current={...q,opts:GAME_ENGINE.quizOptions(q)};z.answered=false;z.selected=null;z.wasCorrect=false}
-function quizMarkSeen(id,cat){const s=GAME.stats||gameStatsLoad(),keys=new Set(['mix',cat]);GAME_CATEGORIES.forEach(c=>{if(c.q.some(q=>q.id===id))keys.add(c.id)});keys.forEach(k=>{const old=Array.isArray(s.quizSeen[k])?s.quizSeen[k]:[];s.quizSeen[k]=old.filter(x=>x!==id).concat(id).slice(-300)});GAME.stats=s;gameStatsSave()}
+function quizMarkSeen(id,cat){const s=GAME.stats||gameStatsLoad(),keys=new Set(['mix',cat]);GAME_CATEGORIES.forEach(c=>{if(c.q.some(q=>q.id===id))keys.add(c.id)});keys.forEach(k=>{const old=Array.isArray(s.quizSeen[k])?s.quizSeen[k]:[];s.quizSeen[k]=old.filter(x=>x!==id).concat(id).slice(-600)});GAME.stats=s;gameStatsSave()}
 function renderQuiz(){
  const h=$('#gameBody'),z=GAME.quiz;if(!z){gameScreen('quiz-setup');return}
  const q=z.current,cat=gameCat(z.cat),pct=Math.round(((z.i+(z.answered?1:0))/z.qs.length)*100),letters=['الف','ب','ج','د'];
- const correct=q.opts.find(x=>x.correct);h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییز · '+cat.name,'امتیازِ این دور: '+fa(z.score))}
+ const correct=q.opts.find(x=>x.correct);h.innerHTML=`<main class="game-root g-screen">${gameHead('کوییز · '+cat.name,'امتیازِ این دور: '+fa(z.score)+' · '+gameStage(z.i,z.qs.length))}
   <section class="g-panel g-quiz-card"><div class="g-progress"><span>پرسشِ ${fa(z.i+1)} از ${fa(z.qs.length)}</span><span>${fa(z.score)} امتیاز</span></div><div class="g-progress-track" role="progressbar" aria-label="پیشرفت کوییز" aria-valuemin="0" aria-valuemax="${z.qs.length}" aria-valuenow="${z.i+(z.answered?1:0)}"><i style="width:${pct}%"></i></div>
    <h2 class="g-question">${esc(q.q)}</h2><div class="g-options">${q.opts.map((o,i)=>`<button class="g-option ${z.answered&&o.correct?'correct':''} ${z.answered&&z.selected===i&&!o.correct?'wrong':''}" data-answer="${i}" ${z.answered?'disabled':''}><span class="g-letter">${letters[i]}</span><span>${esc(o.text)}</span></button>`).join('')}</div>
    <div class="g-feedback ${z.answered?(z.wasCorrect?'good':'bad'):''}" aria-live="polite">${z.answered?(z.wasCorrect?'درست بود؛ ۱۰ امتیاز گرفتی.':`پاسخِ درست: ${esc(correct.text)}`):'یک گزینه را انتخاب کن.'}${z.answered&&q.e?`<small>${esc(q.e)}</small>`:''}</div>
@@ -3577,10 +3586,11 @@ function renderDooz(){
  gameWireBack();h.querySelectorAll('[data-dooz]').forEach(x=>x.onclick=()=>doozClick(Number(x.dataset.dooz)));const home=$('#doozHome'),again=$('#doozAgain'),restart=$('#doozRestart');if(home)home.onclick=()=>{GAME.dooz=null;gameScreen('home')};if(again)again.onclick=startDooz;if(restart)restart.onclick=()=>{if(d.moves)gameAsk('این دور ثبت نمی‌شود و از ابتدا شروع می‌کنی.',startDooz,'شروعِ دوباره؟');else startDooz()}}
 function renderWordsSetup(){const h=$('#gameBody');h.innerHTML=`<main class="game-root g-screen">${gameHead('چینش کلمات','کلمات یا حروف را به ترتیبِ درست بچین')}
  <div class="g-levels">${WORD_MODES.map(x=>`<button class="g-level ${GAME.wordMode===x.id?'sel':''}" data-word-mode="${x.id}" aria-pressed="${GAME.wordMode===x.id}"><span class="g-round">${GAME.wordMode===x.id?'<svg class="ic"><use href="#i-check"/></svg>':''}</span><span><b>${x.name}</b><em>${x.desc}</em></span><svg class="ic"><use href="#${x.icon}"/></svg></button>`).join('')}</div>
- <div class="g-panel g-info">هر دور ۶ معما دارد. پاسخ درست در تلاش اول ۱۰ امتیاز و پس از اشتباه ۵ امتیاز دارد. اگر گیر کردی، می‌توانی پاسخ را ببینی.</div><div class="g-actions"><button class="g-secondary" data-game-back>بازگشت</button><button class="g-primary" id="wordsStart"><svg class="ic"><use href="#i-play"/></svg> شروعِ بازی</button></div></main>`;gameWireBack();h.querySelectorAll('[data-word-mode]').forEach(x=>x.onclick=()=>{GAME.wordMode=x.dataset.wordMode;renderWordsSetup()});$('#wordsStart').onclick=()=>startWords(GAME.wordMode)}
-function startWords(mode){const key=mode==='sentences'?'sentences':'letters',items=GAME_DATA[key],s=GAME.stats||gameStatsLoad();GAME.words={mode:key,qs:GAME_ENGINE.deck(items,6,s.wordSeen[key]),i:0,score:0,current:null,selected:[],answered:false,correct:false,revealed:false,attempts:0,feedback:'',saved:false,answers:[]};wordPrepare();gameScreen('words')}
+ <div class="g-sec"><svg class="ic"><use href="#i-clock"/></svg> تعداد معماها در هر دور</div><div class="g-rounds">${WORD_SIZES.map(n=>`<button data-word-size="${n}" class="${GAME.wordSize===n?'sel':''}" aria-pressed="${GAME.wordSize===n}">${fa(n)} معما</button>`).join('')}</div>
+ <div class="g-panel g-info">هر مرحله ۵ معما دارد. پاسخ درست در تلاش اول ۱۰ امتیاز و پس از اشتباه ۵ امتیاز دارد. اگر گیر کردی، می‌توانی پاسخ را ببینی.</div><div class="g-actions"><button class="g-secondary" data-game-back>بازگشت</button><button class="g-primary" id="wordsStart"><svg class="ic"><use href="#i-play"/></svg> شروعِ بازی</button></div></main>`;gameWireBack();h.querySelectorAll('[data-word-mode]').forEach(x=>x.onclick=()=>{GAME.wordMode=x.dataset.wordMode;renderWordsSetup()});h.querySelectorAll('[data-word-size]').forEach(x=>x.onclick=()=>{GAME.wordSize=Number(x.dataset.wordSize);renderWordsSetup()});$('#wordsStart').onclick=()=>startWords(GAME.wordMode)}
+function startWords(mode){const key=mode==='sentences'?'sentences':'letters',items=GAME_DATA[key],s=GAME.stats||gameStatsLoad();GAME.words={mode:key,qs:GAME_ENGINE.deck(items,Math.min(WORD_SIZES.includes(GAME.wordSize)?GAME.wordSize:6,items.length),s.wordSeen[key]),i:0,score:0,current:null,selected:[],answered:false,correct:false,revealed:false,attempts:0,feedback:'',saved:false,answers:[]};wordPrepare();gameScreen('words')}
 function wordPrepare(){const w=GAME.words,q=w&&w.qs[w.i];if(!q)return;w.current=q;w.pool=GAME_ENGINE.wordShuffle(q,w.mode);w.selected=[];w.answered=false;w.correct=false;w.revealed=false;w.attempts=0;w.feedback=''}
-function wordMarkSeen(id,mode){const s=GAME.stats||gameStatsLoad(),old=s.wordSeen[mode]||[];s.wordSeen[mode]=old.filter(x=>x!==id).concat(id).slice(-300);GAME.stats=s;gameStatsSave()}
+function wordMarkSeen(id,mode){const s=GAME.stats||gameStatsLoad(),old=s.wordSeen[mode]||[];s.wordSeen[mode]=old.filter(x=>x!==id).concat(id).slice(-600);GAME.stats=s;gameStatsSave()}
 function wordPick(id){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered||w.selected.some(x=>x.id===id))return;const item=w.pool.find(x=>x.id===id);if(!item)return;w.selected.push(item);w.feedback='';renderWords()}
 function wordRemove(id){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered)return;const i=w.selected.findIndex(x=>x.id===id);if(i<0)return;w.selected.splice(i,1);w.feedback='';renderWords()}
 function wordUndo(){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered||!w.selected.length)return;w.selected.pop();w.feedback='';renderWords()}
@@ -3590,7 +3600,7 @@ function wordCheck(){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered
 function wordReveal(){const w=GAME.words;if(GAME.screen!=='words'||!w||w.answered)return;w.answered=true;w.revealed=true;w.correct=false;w.feedback='پاسخ درست را دیدی؛ این معما امتیاز ندارد.';wordRecord();renderWords()}
 function wordNext(){const w=GAME.words;if(GAME.screen!=='words'||!w||!w.answered)return;w.i++;if(w.i>=w.qs.length){finishWords();return}wordPrepare();renderWords();const h=$('#gameBody');if(h)h.scrollTop=0}
 function finishWords(){const w=GAME.words;if(!w||w.saved||w.answers.length!==w.qs.length)return;w.saved=true;const s=GAME.stats||gameStatsLoad();s.wordPlayed++;s.wordCorrect+=w.answers.filter(a=>a.correct).length;s.points+=w.score;s.wordBest=Math.max(s.wordBest,w.score);s.wordModeBest[w.mode]=Math.max(Number(s.wordModeBest[w.mode])||0,w.score);GAME.stats=s;gameStatsSave();gameScreen('words-result')}
-function renderWords(){const h=$('#gameBody'),w=GAME.words;if(!w){gameScreen('words-setup');return}const q=w.current,letter=w.mode==='letters',pct=Math.round(((w.i+(w.answered?1:0))/w.qs.length)*100),ready=w.selected.length===w.pool.length;h.innerHTML=`<main class="game-root g-screen">${gameHead('چینش کلمات',letter?'چینش حروف · '+q.cat:'چینش جمله · '+q.cat)}
+function renderWords(){const h=$('#gameBody'),w=GAME.words;if(!w){gameScreen('words-setup');return}const q=w.current,letter=w.mode==='letters',pct=Math.round(((w.i+(w.answered?1:0))/w.qs.length)*100),ready=w.selected.length===w.pool.length;h.innerHTML=`<main class="game-root g-screen">${gameHead('چینش کلمات',(letter?'چینش حروف · '+q.cat:'چینش جمله · '+q.cat)+' · '+gameStage(w.i,w.qs.length))}
  <section class="g-panel g-word-card"><div class="g-progress"><span>معمای ${fa(w.i+1)} از ${fa(w.qs.length)}</span><span>${fa(w.score)} امتیاز</span></div><div class="g-progress-track" role="progressbar" aria-label="پیشرفت چینش کلمات" aria-valuemin="0" aria-valuemax="${w.qs.length}" aria-valuenow="${w.i+(w.answered?1:0)}"><i style="width:${pct}%"></i></div>
  <h2 class="g-question">${letter?'کدام کلمه از این حروف ساخته می‌شود؟':'این کلمات را به ترتیبِ درست بچین.'}</h2><p class="g-word-hint">راهنما: ${esc(q.hint)}</p>
  <div class="g-word-answer ${letter?'letters':''} ${w.selected.length?'':'empty'}" aria-label="پاسخ انتخاب‌شده">${w.selected.map(x=>`<button class="g-word selected ${letter?'letter':''}" data-word-remove="${x.id}" aria-label="حذف ${esc(x.text)}" ${w.answered?'disabled':''}>${esc(x.text)}</button>`).join('')}</div>
@@ -3600,7 +3610,7 @@ function renderWords(){const h=$('#gameBody'),w=GAME.words;if(!w){gameScreen('wo
  ${w.answered?`<button class="g-primary" id="wordNext">${w.i===w.qs.length-1?'دیدنِ نتیجه':'معمای بعدی'} <svg class="ic"><use href="#i-back"/></svg></button>`:`<div class="g-actions"><button class="g-secondary" id="wordReveal">نمایشِ پاسخ</button><button class="g-primary" id="wordCheck" ${ready?'':'disabled'}>بررسیِ پاسخ</button></div>`}</section><p class="g-note">برای برگشت، روی کلمه یا حرفِ انتخاب‌شده بزن.</p></main>`;
  gameWireBack();h.querySelectorAll('[data-word-pick]').forEach(x=>x.onclick=()=>wordPick(Number(x.dataset.wordPick)));h.querySelectorAll('[data-word-remove]').forEach(x=>x.onclick=()=>wordRemove(Number(x.dataset.wordRemove)));const undo=$('#wordUndo'),clear=$('#wordClear'),check=$('#wordCheck'),reveal=$('#wordReveal'),next=$('#wordNext');if(undo)undo.onclick=wordUndo;if(clear)clear.onclick=wordClear;if(check)check.onclick=wordCheck;if(reveal)reveal.onclick=wordReveal;if(next)next.onclick=wordNext}
 function renderWordsResult(){const h=$('#gameBody'),w=GAME.words;if(!w){gameScreen('words-setup');return}const good=w.answers.filter(a=>a.correct).length;h.innerHTML=`<main class="game-root g-screen">${gameHead('کارنامهٔ چینش کلمات',w.mode==='letters'?'چینش حروف':'چینش جمله')}
- <section class="g-panel g-result"><div class="g-result-icon"><svg class="ic"><use href="#i-words"/></svg></div><h2>${good>=5?'عالی بود!':good>=3?'خوب پیش رفتی':'یک دورِ دیگر تمرین کن'}</h2><p>${fa(good)} درست از ${fa(w.qs.length)} معما</p><div class="g-score-big">${fa(w.score)}</div><p>امتیاز از ${fa(w.qs.length*10)}</p></section><div class="g-actions"><button class="g-secondary" id="wordsHome">بازگشت</button><button class="g-primary" id="wordsAgain">یک دورِ دیگر</button></div></main>`;gameWireBack();$('#wordsHome').onclick=()=>{GAME.words=null;gameScreen('home')};$('#wordsAgain').onclick=()=>startWords(w.mode)}
+ <section class="g-panel g-result"><div class="g-result-icon"><svg class="ic"><use href="#i-words"/></svg></div><h2>${good/w.qs.length>=.8?'عالی بود!':good/w.qs.length>=.5?'خوب پیش رفتی':'یک دورِ دیگر تمرین کن'}</h2><p>${fa(good)} درست از ${fa(w.qs.length)} معما</p><div class="g-score-big">${fa(w.score)}</div><p>امتیاز از ${fa(w.qs.length*10)}</p></section><div class="g-actions"><button class="g-secondary" id="wordsHome">بازگشت</button><button class="g-primary" id="wordsAgain">یک دورِ دیگر</button></div></main>`;gameWireBack();$('#wordsHome').onclick=()=>{GAME.words=null;gameScreen('home')};$('#wordsAgain').onclick=()=>startWords(w.mode)}
 function renderGameScores(){
  const h=$('#gameBody'),s=GAME.stats||gameStatsLoad();h.innerHTML=`<main class="game-root g-screen">${gameHead('امتیازها','کارنامهٔ بازی‌های تو روی همین دستگاه')}
   <section class="g-panel g-result" style="padding:16px"><div class="g-result-icon"><svg class="ic"><use href="#i-verified"/></svg></div><p>امتیازِ کل</p><div class="g-score-big">${fa(s.points)}</div><p>کوییز: هر پاسخ درست ۱۰ · شطرنج: برد ۳۰، مساوی ۱۰<br>دوز: برد ۲۰، مساوی ۸ · چینش کلمات: ۱۰ یا ۵ برای هر پاسخ درست</p></section>
@@ -3662,7 +3672,7 @@ function boot(){
   bootTabs();
   if(directTwitter){setTab('x')}
   else if(directGames){showList();openGame()}
-  else if(directServices){setTab('services');const tool=new URLSearchParams(location.search).get('tool');if(serviceUI&&(tool==='calculator'||tool==='notes'))serviceUI.open(tool)}
+  else if(directServices){setTab('services');const tool=new URLSearchParams(location.search).get('tool');if(serviceUI&&(['calculator','notes','username','distance'].includes(tool)))serviceUI.open(tool)}
   else if(inv){showList();openChat(inv)}
   else{showList();setTimeout(syncUnread,300)}
  }
