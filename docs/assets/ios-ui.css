@@ -46,6 +46,10 @@ body:not(.twitter-mode) #vList .pins{gap:8px;margin-bottom:3px}
 body:not(.twitter-mode) #vList .pin{min-height:70px;border-radius:19px;border-color:var(--line2);padding:10px 12px}
 body:not(.twitter-mode) #vList .pin:hover{border-color:color-mix(in srgb,var(--a1) 32%,var(--line2))}
 body:not(.twitter-mode) #vList .pin-ic{width:43px;height:43px;border-radius:14px}
+.pin-ic,.sup-ava,.shop-logo,.g-brand-ic{overflow:hidden;position:relative}
+.pin-ic img,.sup-ava img,.shop-logo img,.g-brand-ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.13);display:block}
+.prof-ava{overflow:hidden}
+.prof-ava img{object-fit:cover}
 body:not(.twitter-mode) #vList .pin-tx b{font-size:13px}
 body:not(.twitter-mode) #vList .pin-tx em{font-size:10.5px}
 body:not(.twitter-mode) #vList .row{border-radius:19px;background:var(--panel);border-color:var(--line2)}
@@ -87,7 +91,7 @@ body.twitter-mode #tabbar .tab.on:after{background:rgba(56,189,248,.13);box-shad
 
 /* Account: a real, editable local identity with grouped controls. */
 #vMe .body{padding:13px 18px 22px;gap:0;align-content:flex-start}
-#vMe button,.services-home{touch-action:manipulation}
+#vMe button{touch-action:manipulation}
 #vMe .acct-hero{margin:0 0 11px;padding:13px 14px 11px;gap:11px;border-radius:24px;border:1px solid color-mix(in srgb,var(--ios-accent) 25%,var(--ios-line));background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--ios-accent) 13%,transparent),transparent 62%),linear-gradient(145deg,var(--ios-surface),color-mix(in srgb,var(--ios-accent-2) 8%,var(--ios-surface)));box-shadow:0 15px 38px -24px rgba(0,0,0,.65);align-items:stretch}
 #vMe .acct-hero:before{inset:-85px auto auto -52px;width:180px;height:180px;background:radial-gradient(closest-side,color-mix(in srgb,var(--ios-accent) 19%,transparent),transparent)}
 #vMe .acct-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:var(--ios-muted);font-size:10px;font-weight:750;line-height:1.4}
@@ -151,26 +155,6 @@ body.twitter-mode #tabbar .tab.on:after{background:rgba(56,189,248,.13);box-shad
 #vMe .acct-notice{margin-top:10px;padding:8px 9px;border-radius:13px;color:var(--ios-muted);font-size:10px;line-height:1.7;border:1px dashed var(--ios-line);background:transparent}
 #vMe .acct-notice .ic{width:14px;height:14px;color:var(--ios-accent);margin-top:1px}
 
-/* Services is intentionally static and available to everyone. */
-#vServices .body{padding:15px 18px 22px;gap:0;align-content:flex-start}
-.services-content{width:100%;max-width:430px;margin:0 auto;min-height:min(100%,520px);flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
-.services-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid color-mix(in srgb,var(--ios-accent) 22%,var(--ios-line));border-radius:28px;background:radial-gradient(ellipse at 14% 0%,color-mix(in srgb,var(--ios-accent) 15%,transparent),transparent 60%),radial-gradient(ellipse at 90% 100%,color-mix(in srgb,var(--ios-accent-2) 14%,transparent),transparent 62%),var(--ios-surface);padding:27px 18px 23px;box-shadow:0 18px 42px -28px rgba(0,0,0,.7)}
-.services-card:before,.services-card:after{content:'';position:absolute;z-index:-1;pointer-events:none;border:1px solid color-mix(in srgb,var(--ios-accent) 15%,transparent);border-radius:50%;width:190px;height:190px;top:-94px;left:-83px}
-.services-card:after{width:240px;height:240px;top:-119px;left:-108px;opacity:.55}
-.services-mark{width:73px;height:73px;margin:0 auto 16px;border-radius:23px;display:grid;place-items:center;color:#081725;background:linear-gradient(145deg,#8ceaff,#56cdfa 58%,#8792ff);box-shadow:0 13px 30px rgba(56,189,248,.28),inset 0 1px 0 rgba(255,255,255,.45);transform:rotate(-5deg)}
-.services-mark .ic{width:35px;height:35px;stroke-width:1.75;transform:rotate(5deg)}
-.services-overline{margin:0 0 5px;color:var(--ios-accent);font-size:10px;font-weight:850;letter-spacing:.25px}
-.services-card h2{margin:0;color:var(--ios-ink);font-size:24px;font-weight:850;letter-spacing:-.3px;line-height:1.4}
-.services-card p{margin:7px auto 0;color:var(--ios-muted);font-size:13px;line-height:1.9;max-width:250px}
-.services-status{display:inline-flex;align-items:center;gap:6px;margin-top:17px;padding:6px 11px;border-radius:99px;color:var(--ios-accent);background:color-mix(in srgb,var(--ios-accent) 11%,transparent);border:1px solid color-mix(in srgb,var(--ios-accent) 24%,transparent);font-size:12px;font-weight:800}
-.services-status .ic{width:14px;height:14px;stroke-width:2}
-.services-note{margin:0;color:var(--ios-muted);font-size:11px;line-height:1.8}
-.services-home{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;width:min(100%,240px);margin:2px auto 0;border-radius:13px;border:1px solid var(--ios-line);background:var(--ios-surface);color:var(--ios-ink);font-size:11px;font-weight:750;transition:transform .2s var(--ios-ease),border-color .2s var(--ios-ease)}
-.services-home .ic{width:16px;height:16px;color:var(--ios-accent)}
-.services-home:active{transform:scale(.97)}
-.services-home:hover{border-color:color-mix(in srgb,var(--ios-accent) 42%,var(--ios-line))}
-.services-home:focus-visible{outline:2px solid var(--ios-accent);outline-offset:3px}
-
 /* Dynamic Island: transform/opacity only; it never captures touches. */
 .welcome-island{position:fixed;inset-inline:0;top:calc(7px + env(safe-area-inset-top));display:flex;justify-content:center;z-index:160;pointer-events:none}
 .welcome-island[hidden]{display:none!important}
@@ -214,11 +198,9 @@ body.twitter-mode #tabbar .tab.on:after{background:rgba(56,189,248,.13);box-shad
  #vMe .acct-stat em{font-size:9px}
  #vMe .pf-pick{gap:7px}
  #vMe .pf-pick button{width:32px;height:32px;border-radius:10px}
- .services-card{padding:22px 13px 19px}
- .services-card h2{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){
- .welcome-island__pill,.welcome-island__content,#tabbar .tab,#tabbar .tab .ic,.services-home{transition:none!important;animation:none!important}
+ .welcome-island__pill,.welcome-island__content,#tabbar .tab,#tabbar .tab .ic{transition:none!important;animation:none!important}
  .welcome-island__pill,.welcome-island.is-closing .welcome-island__pill{transform:none!important}
  .welcome-island__content,.welcome-island.is-closing .welcome-island__content{transform:none!important}
 }

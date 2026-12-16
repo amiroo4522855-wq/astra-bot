@@ -33,6 +33,17 @@ class TestMessengerGames(unittest.TestCase):
             self.assertIn(name, html)
         self.assertIn('viewParam===\'games\'', html)
 
+    def test_each_game_has_a_distinct_local_banner(self):
+        html = (ROOT / 'docs' / 'chat.html').read_text(encoding='utf-8')
+        css = (ROOT / 'docs' / 'assets' / 'games.css').read_text(encoding='utf-8')
+        for kind in ('chess', 'quiz', 'dooz', 'words'):
+            path = f'assets/game-{kind}.webp'
+            self.assertIn(path, html)
+            self.assertTrue((ROOT / 'docs' / path).is_file())
+            self.assertIn(f'id="game{kind.title()}"', html)
+        self.assertIn('.g-card-art', css)
+        self.assertIn('.g-card-copy', css)
+
 
 if __name__ == '__main__':
     unittest.main()

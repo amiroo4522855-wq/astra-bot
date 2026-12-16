@@ -1120,12 +1120,17 @@ input,textarea{font:inherit}
 <link rel="stylesheet" href="./twitter.css">
 <link rel="stylesheet" href="./assets/games.css">
 <link rel="stylesheet" href="./assets/ios-ui.css">
+<link rel="stylesheet" href="./assets/services.css">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.1-2.9-.4L4.5 20.5l1.3-3.4A6.9 6.9 0 013.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></symbol>
 <symbol id="i-services" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.1"/></symbol>
+<symbol id="i-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01" stroke-width="2"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M13.5 3.5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2v-6.5M13.5 3.5V8H18M8.5 12h4M8.5 15.5h3.5M17 4.5l2.5 2.5M16 8l2-2"/><path d="M16 8l-.5 2 2-.5"/></symbol>
+<symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5h10a2 2 0 012 2v10a2 2 0 01-2 2H9l-6-7z"/><path d="M12 9l5 6m0-6l-5 6"/></symbol>
+<symbol id="i-pushpin" viewBox="0 0 24 24"><path d="M8 3.5h8M9 3.5v5l-2.5 3.5v1.5h11V12L15 8.5v-5M12 13.5V21"/><path d="M9 8.5h6"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13"/><path d="M5.5 12h13"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.5L10.5 14"/><path d="M21 3.5l-6.8 17-3.7-6.5-6.5-3.7z"/></symbol>
@@ -1288,18 +1293,24 @@ input,textarea{font:inherit}
   <div class="page" id="vServices" hidden>
    <div class="phead"><button class="ico away" data-back="1" type="button" aria-label="بازگشت از خدمات"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><b>خدمات</b></div>
    <div class="body pad" id="servicesBody">
-    <section class="services-content" aria-labelledby="servicesTitle">
+    <section class="services-content" id="servicesHome" aria-labelledby="servicesTitle">
      <div class="services-card">
       <div class="services-mark" aria-hidden="true"><svg class="ic"><use href="#i-services"/></svg></div>
-      <div class="services-overline">آسترا برای تو</div>
+      <div class="services-overline"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> آسترا برای تو</div>
       <h2 id="servicesTitle">خدمات آسترا</h2>
-      <p>خدمات تازه به‌زودی اینجا در دسترس خواهند بود.</p>
-      <div class="services-status"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>در حال ساخت</span></div>
+      <p>ابزارهای کوچک برای کارهای مهمِ هر روز.</p>
+      <div class="services-status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>۲ ابزارِ آماده</span></div>
      </div>
-     <p class="services-note">این بخش برای همهٔ کاربران در حال آماده‌سازی است.</p>
+     <div class="services-tools" aria-label="ابزارهای خدمات">
+      <button class="services-tool calculator" id="serviceCalculator" data-service="calculator" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-calculator"/></svg></span><span class="services-tool-copy"><b>ماشین‌حساب</b><em>حساب‌وکتاب سریع، دقیق و ساده</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+      <button class="services-tool notes" id="serviceNotes" data-service="notes" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-note"/></svg></span><span class="services-tool-copy"><b>یادداشت‌ها</b><em id="servicesNoteCount">۰ یادداشت</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+     </div>
+     <p class="services-note"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> ابزارها روی همین دستگاه در دسترس‌اند.</p>
      <button class="services-home" id="servicesBack" data-back="1" type="button"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> بازگشت به پیام‌ها</button>
     </section>
+    <section id="servicesTool" aria-labelledby="servicesToolTitle" hidden></section>
    </div>
+   <div class="svc-dialog" id="servicesConfirm" hidden><div class="svc-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="servicesConfirmTitle" aria-describedby="servicesConfirmText"><h3 id="servicesConfirmTitle">حذف یادداشت؟</h3><p id="servicesConfirmText">این یادداشت برای همیشه از همین دستگاه پاک می‌شود.</p><div class="svc-dialog-actions"><button type="button" class="svc-secondary" data-service-cancel>انصراف</button><button type="button" class="svc-primary danger" data-service-delete>حذف</button></div></div></div>
   </div>
 
   <!-- کیکا شاپ (آگهی‌ها) -->
@@ -1511,6 +1522,7 @@ input,textarea{font:inherit}
 <script src="./assets/games-data.js"></script>
 <script src="./assets/games-engine.js"></script>
 <script src="./assets/games-chess.js"></script>
+<script src="./assets/services.js"></script>
 <script>
 /* ═════════════════ پیام‌رسان آسترا — نسخهٔ مستقل ═════════════════
    رله: PubNub (نشر + تاریخچه + long-poll لحظه‌ای، CORS باز)
@@ -1893,11 +1905,11 @@ function pinHtml(kind){
  const isShop=kind==='shop',isGame=kind==='game';
  const t=isShop?'شاپ آسترا':(isGame?'گیم آسترا':'پشتیبانی آسترا');
  const sub=isShop?'KIKA SHOP · فروشگاهِ فعال':(isGame?'شطرنج · کوییز · دوز · چینش کلمات':'پاسخ‌گویی رسمی · تا ۲۴ ساعت');
- const ic=isShop?'i-bag':(isGame?'i-spark':'i-life');
+ const art=isShop?'./assets/pv-shop.webp':(isGame?'./assets/pv-game.webp':'./assets/pv-support.webp');
  const cl='pin '+(isShop?'shop':(isGame?'game':'sup'));
  const badge=isShop?'رسمی':(isGame?'بازی کن':'پاسخ‌گو');
  return '<button class="'+cl+'" data-pin="'+kind+'">'
-  +'<span class="pin-ic"><svg class="ic"><use href="#'+ic+'"/></svg></span>'
+  +'<span class="pin-ic" aria-hidden="true"><img src="'+art+'" width="320" height="320" alt="" decoding="async"></span>'
   +'<span class="pin-tx"><b>'+t+' '+VF+'</b><em>'+sub+'</em></span>'
   +'<span class="pin-soon'+(isShop?' shop':'')+'">'+badge+'</span></button>'}
 
@@ -2350,6 +2362,7 @@ function tgBack(){
 function goBack(){
  buzz();
  if(S.tab==='x'&&window.AstraTwitter&&window.AstraTwitter.back())return;
+ if(S.tab==='services'&&serviceUI&&serviceUI.back())return;
  if(GAME.open){gameBack();return}
  if(ADM.open){closeAdmin();return}
  if(KADM.open){closeKikaAdmin();return}
@@ -2460,7 +2473,10 @@ function pubAva(code){
 
 /* ── منوی موبایلی (تب‌بار) ── */
 const TABS=['msgs','set','me','services','x'];
-let builtSet=false,builtMe=false;
+let builtSet=false,builtMe=false,serviceUI=null;
+function buildServices(){
+ if(!serviceUI&&window.AstraServices)serviceUI=window.AstraServices.mount({home:$('#servicesHome'),tool:$('#servicesTool'),scroller:$('#servicesBody'),dialog:$('#servicesConfirm'),esc,fa,toast,buzz,copy});
+ return serviceUI}
 
 function paintTabs(t){
  const bar=$('#tabbar');if(!bar)return;
@@ -2476,6 +2492,7 @@ function setHdrBack(mode){           /* 'chat' | 'page' | 'list' */
 
 function setTab(t,quiet){
  if(typeof GAME!=='undefined'&&GAME.open)gameReset()
+ if(serviceUI&&S.tab==='services'&&t!=='services')serviceUI.leave();
  const gameBar=$('#tabbar');if(gameBar)gameBar.classList.remove('game-on');
  if(ADM.open||KADM.open){ADM.open=false;ADM.items=[];ADM.replyTo=null;
   KADM.open=false;KADM.editing=null;KADM.imgs=[];KADM.step='list';
@@ -2497,6 +2514,7 @@ function setTab(t,quiet){
  setHdrBack('page');showHdr(false);
  if(t==='set')buildSet();
  if(t==='me')buildMe();
+ if(t==='services'){const ui=buildServices();if(ui)ui.open()}
  if(t==='x'){if(window.AstraTwitter)window.AstraTwitter.open();buzz()}
  else if(window.AstraTwitter)window.AstraTwitter.close();
  const bar2=$('#tabbar');if(bar2)bar2.hidden=false;syncTabbar();
@@ -2534,7 +2552,7 @@ function buildSupport(){
  const h=$('#supBody');if(!h)return;
  h.innerHTML=''
  +'<div class="sup-head">'
-  +'<div class="sup-ava"><svg class="ic"><use href="#i-life"/></svg></div>'
+  +'<div class="sup-ava" aria-hidden="true"><img src="./assets/pv-support.webp" width="320" height="320" alt="" decoding="async"></div>'
   +'<div class="sup-tx"><b>پشتیبانی آسترا '+VF+'</b><em>رسمی · پاسخ تا ۲۴ ساعت</em></div>'
   +'<svg class="lch ic" style="width:17px;height:17px;color:var(--mut)"><use href="#i-chev"/></svg>'
  +'</div>'
@@ -2617,7 +2635,7 @@ function buildSupChat(){
   if(form)form.hidden=true;
   if(acts)acts.hidden=false;
   $('#supTitle').textContent='پشتیبانی';
-  $('#supHead').innerHTML='<div class="sup-ava" style="width:38px;height:38px;border-radius:13px"><svg class="ic" style="width:19px;height:19px"><use href="#i-life"/></svg></div>'
+  $('#supHead').innerHTML='<div class="sup-ava" style="width:38px;height:38px;border-radius:13px" aria-hidden="true"><img src="./assets/pv-support.webp" width="320" height="320" alt="" decoding="async"></div>'
    +'<b style="display:flex;align-items:center;gap:6px">پشتیبانی آسترا '+VF+'</b>';
   return}
  if(acts)acts.hidden=true;
@@ -2631,7 +2649,7 @@ function buildSupChat(){
  const ci=$('#supCode');if(ci)ci.hidden=!isRep;
  const ct=$('#supContact');if(ct)ct.hidden=!isReq;
  const ta=$('#supTa');if(ta&&isReq)ta.placeholder=(SUP_REQUESTS[S.sup.reqType]||{}).placeholder||'جزئیات درخواست را بنویس…';
- $('#supHead').innerHTML='<div class="sup-ava" style="width:38px;height:38px;border-radius:13px"><svg class="ic" style="width:19px;height:19px"><use href="#i-life"/></svg></div>'
+ $('#supHead').innerHTML='<div class="sup-ava" style="width:38px;height:38px;border-radius:13px" aria-hidden="true"><img src="./assets/pv-support.webp" width="320" height="320" alt="" decoding="async"></div>'
   +'<b style="display:flex;align-items:center;gap:6px">پشتیبانی آسترا '+VF+'</b>'}
 
 /* کانالِ مشترکِ پشتیبانی — گزارش‌ها و پاسخ‌ها از این‌جا رد و بدل می‌شوند */
@@ -2688,7 +2706,7 @@ function openProfile(kind){
  +'<div class="body pad">'
   +'<div class="prof-hero">'
    +'<div class="prof-ava '+(isSup?'sup':'shop')+'">'
-    +(isSup?'<svg class="ic" style="width:46px;height:46px"><use href="#i-life"/></svg>':'<svg class="ic" style="width:46px;height:46px"><use href="#i-bag"/></svg>')
+    +(isSup?'<img src="./assets/pv-support.webp" width="320" height="320" alt="" decoding="async">':'<img src="./assets/pv-shop.webp" width="320" height="320" alt="" decoding="async">')
    +'</div>'
    +'<div class="prof-name">'+name+' '+VF+'</div>'
    +'<div class="prof-badge '+(isSup?'official':'off')+'">'
@@ -3124,7 +3142,7 @@ function buildShop(){
  h.innerHTML=''
  +'<div class="shop-hero">'
   +'<div class="shop-hero-in">'
-   +'<div class="shop-logo"><svg class="ic"><use href="#i-bag"/></svg></div>'
+   +'<div class="shop-logo" aria-hidden="true"><img src="./assets/pv-shop.webp" width="320" height="320" alt="" decoding="async"></div>'
    +'<div style="flex:1;min-width:0">'
     +'<div class="shop-h1">شاپ آسترا '+VF+'</div>'
     +'<p class="shop-sub">فروشگاهِ رسمیِ پیام‌رسان آسترا · خریدِ مطمئن، تحویلِ سریع</p>'
@@ -3431,16 +3449,16 @@ function renderGame(){
 function renderGameHome(){
  const h=$('#gameBody'),s=GAME.stats||gameStatsLoad();
  h.innerHTML=`<main class="game-root">
-  <section class="g-hero"><div class="g-brand"><span class="g-brand-ic"><svg class="ic"><use href="#i-spark"/></svg></span><div><h1 class="g-title">گیم آسترا</h1><p class="g-sub">چند دقیقه فکر، رقابت و سرگرمی</p></div></div>
+  <section class="g-hero"><div class="g-brand"><span class="g-brand-ic" aria-hidden="true"><img src="./assets/pv-game.webp" width="320" height="320" alt="" decoding="async"></span><div><h1 class="g-title">گیم آسترا</h1><p class="g-sub">چند دقیقه فکر، رقابت و سرگرمی</p></div></div>
    <div class="g-hero-foot"><span class="g-chip">۴ بازیِ فعال</span><span class="g-chip">امتیازِ شخصی</span><span class="g-chip">بدونِ دانلود</span></div></section>
   <section class="g-stats"><div class="g-panel g-stat"><b>${fa(s.points)}</b><em>امتیازِ کل</em></div><div class="g-panel g-stat"><b>${fa(s.quizPlayed+s.chessPlayed+s.doozPlayed+s.wordPlayed)}</b><em>بازی‌شده</em></div><div class="g-panel g-stat"><b>${fa(s.chessWins+s.doozWins)}</b><em>بردِ بازی‌ها</em></div></section>
   <div class="g-sec"><svg class="ic"><use href="#i-spark"/></svg> بازی‌ها</div>
   <div class="g-cards">
-   <button class="g-card chess" id="gameChess"><span class="g-card-ic"><svg class="ic"><use href="#i-crown"/></svg></span><b>شطرنج</b><em>با حریفِ کامپیوتری بازی کن و سطحش را خودت انتخاب کن.</em><span class="g-tag">۳ سطحِ بازی</span></button>
-   <button class="g-card quiz" id="gameQuiz"><span class="g-card-ic"><svg class="ic"><use href="#i-poll"/></svg></span><b>کوییزِ چهارگزینه‌ای</b><em>از موضوع‌های مختلف انتخاب کن و به پرسش‌ها پاسخ بده.</em><span class="g-tag">${fa(GAME_CATEGORIES.length)} دسته · ${fa(GAME_MIX.q.length)} پرسش</span></button>
-   <button class="g-card dooz" id="gameDooz"><span class="g-card-ic"><svg class="ic"><use href="#i-dooz"/></svg></span><b>دوز</b><em>سه علامت در یک خط؛ با ربات یا دونفره روی یک دستگاه.</em><span class="g-tag">تک‌نفره و دونفره</span></button>
-   <button class="g-card words" id="gameWords"><span class="g-card-ic"><svg class="ic"><use href="#i-words"/></svg></span><b>چینش کلمات</b><em>حروف به‌هم‌ریخته را بچین یا جملهٔ درست را بساز.</em><span class="g-tag">حروف و جمله</span></button>
-   <button class="g-card scores" id="gameScores"><span class="g-card-ic"><svg class="ic"><use href="#i-verified"/></svg></span><span class="g-score-copy"><b>امتیازها</b><em>کارنامه و بهترین نتیجهٔ همهٔ بازی‌ها</em></span><span class="g-tag">${fa(s.points)} امتیاز</span></button>
+   <button class="g-card chess" id="gameChess" type="button"><img class="g-card-art" src="./assets/game-chess.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>شطرنج</b><em>با حریفِ کامپیوتری بازی کن و سطحش را خودت انتخاب کن.</em><span class="g-tag">۳ سطحِ بازی</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+   <button class="g-card quiz" id="gameQuiz" type="button"><img class="g-card-art" src="./assets/game-quiz.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>کوییزِ چهارگزینه‌ای</b><em>از موضوع‌های مختلف انتخاب کن و به پرسش‌ها پاسخ بده.</em><span class="g-tag">${fa(GAME_CATEGORIES.length)} دسته · ${fa(GAME_MIX.q.length)} پرسش</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+   <button class="g-card dooz" id="gameDooz" type="button"><img class="g-card-art" src="./assets/game-dooz.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>دوز</b><em>سه علامت در یک خط؛ با ربات یا دونفره روی یک دستگاه.</em><span class="g-tag">تک‌نفره و دونفره</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+   <button class="g-card words" id="gameWords" type="button"><img class="g-card-art" src="./assets/game-words.webp" width="900" height="502" alt="" decoding="async" aria-hidden="true"><span class="g-card-copy"><b>چینش کلمات</b><em>حروف به‌هم‌ریخته را بچین یا جملهٔ درست را بساز.</em><span class="g-tag">حروف و جمله</span></span><span class="g-card-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+   <button class="g-card scores" id="gameScores" type="button"><span class="g-card-ic"><svg class="ic"><use href="#i-verified"/></svg></span><span class="g-score-copy"><b>امتیازها</b><em>کارنامه و بهترین نتیجهٔ همهٔ بازی‌ها</em></span><span class="g-tag">${fa(s.points)} امتیاز</span></button>
   </div>
   <div class="g-sec"><svg class="ic"><use href="#i-info"/></svg> همه‌چیز آمادهٔ بازی است</div>
   <div class="g-panel" style="padding:12px 13px;color:#9ba5b4;font-size:10.7px;line-height:1.9">امتیازها روی همین دستگاه نگه‌داری می‌شوند. بازی‌ها بدون نیاز به سرورِ بازی اجرا می‌شوند.</div>
@@ -3644,7 +3662,7 @@ function boot(){
   bootTabs();
   if(directTwitter){setTab('x')}
   else if(directGames){showList();openGame()}
-  else if(directServices){setTab('services')}
+  else if(directServices){setTab('services');const tool=new URLSearchParams(location.search).get('tool');if(serviceUI&&(tool==='calculator'||tool==='notes'))serviceUI.open(tool)}
   else if(inv){showList();openChat(inv)}
   else{showList();setTimeout(syncUnread,300)}
  }
