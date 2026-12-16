@@ -143,16 +143,24 @@ class TestMobileMenuAndProfile(unittest.TestCase):
         self.assertIn('aria-controls="vServices"', CHAT_HTML)
         self.assertIn("setAttribute('aria-current','page')", CHAT_JS)
 
-    def test_services_is_an_accessible_under_construction_page(self):
-        self.assertIn('id="vServices"', CHAT_HTML)
-        self.assertIn('id="servicesBack" data-back="1"', CHAT_HTML)
-        self.assertIn('id="servicesTitle"', CHAT_HTML)
-        self.assertIn('id="i-services"', CHAT_HTML)
-        self.assertRegex(CHAT_HTML, r'class="services-status"[^>]*>.*?<span>در حال ساخت</span>')
+    def test_services_is_an_accessible_calculator_and_notes_hub(self):
+        for bit in ('id="vServices"', 'id="servicesBack" data-back="1"',
+                    'id="servicesTitle"', 'id="servicesHome"', 'id="servicesTool"',
+                    'id="i-services"', 'id="serviceCalculator" data-service="calculator"',
+                    'id="serviceNotes" data-service="notes"', 'id="servicesConfirm"',
+                    'aria-labelledby="servicesToolTitle"', 'aria-modal="true"'):
+            self.assertIn(bit, CHAT_HTML)
+        self.assertRegex(CHAT_HTML, r'class="services-status"[^>]*>.*?<span>۲ ابزارِ آماده</span>')
         self.assertIn("services:'vServices'", CHAT_JS)
         self.assertIn("const directServices=viewParam==='services'", CHAT_JS)
         self.assertIn("setTab('services')", CHAT_JS)
+        self.assertIn("serviceUI.open(tool)", CHAT_JS)
+        self.assertIn("serviceUI.back()", CHAT_JS)
         self.assertIn("['vSupport','vShop','vGame','vSet','vMe','vServices','vX'", CHAT_JS)
+        for asset in ('assets/services.css', 'assets/services.js'):
+            self.assertIn(asset, CHAT_HTML)
+            self.assertTrue((ROOT / 'docs' / asset).is_file())
+        self.assertLess(CHAT_HTML.index('assets/services.js'), CHAT_HTML.index('function buildServices()'))
 
     def test_floating_dock_and_motion_styles_are_loaded(self):
         self.assertIn('./assets/ios-ui.css', CHAT_HTML)
@@ -188,13 +196,17 @@ class TestMobileMenuAndProfile(unittest.TestCase):
         self.assertIn("e.target.value=''", CHAT_JS)
         self.assertIn("document.execCommand('copy')", CHAT_JS)
 
-    def test_support_and_shop_are_pinned_on_top_of_list(self):
-        """پشتیبانی و شاپ آسترا دو موردِ ثابتِ ابتدای لیست‌اند."""
+    def test_support_shop_and_game_are_pinned_with_artwork(self):
+        """سه موردِ ثابتِ ابتدای لیست دارای تصویر اختصاصی‌اند."""
         self.assertIn("function pinHtml", CHAT_JS)
         self.assertIn("data-pin=", CHAT_JS)
-        self.assertIn("pinHtml('support')+pinHtml('shop')", CHAT_JS)
+        self.assertIn("pinHtml('support')+pinHtml('shop')+pinHtml('game')", CHAT_JS)
         self.assertIn("openSoon", CHAT_JS)
-        self.assertIn("در حال ساخت", CHAT_JS)
+        for kind in ('support', 'shop', 'game'):
+            path = f'assets/pv-{kind}.webp'
+            self.assertIn(path, CHAT_JS)
+            self.assertTrue((ROOT / 'docs' / path).is_file())
+        self.assertIn('<img src="\'+art+\'"', CHAT_JS)
 
     def test_shop_is_under_construction_with_profile(self):
         self.assertIn("در حال ساخت", CHAT_JS)

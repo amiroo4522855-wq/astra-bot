@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: تنظیم Node برای تست بازی‌های پیام‌رسان
+      - name: تنظیم Node برای تست بازی‌ها و خدمات پیام‌رسان
         uses: actions/setup-node@v4
         with:
           node-version: '20'
