@@ -1,0 +1,81 @@
+Astra Iran gazetteer — data attribution
+======================================
+
+GeoNames (https://www.geonames.org/), CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Place coordinates and Persian/Latin alternate names are derived from GeoNames.
+The FT place index (Saad388262/ft-places-data, snapshot 2026-12-02, commit
+977b9fc259ace6b2e8659ee7705661e90b83d7de) filtered populated places, selected
+alternate names and rounded coordinates to four decimal places. Astra further
+filters, normalizes Persian spelling, joins official administrative names,
+removes duplicate GeoNames IDs, and splits the data by province for offline use.
+https://github.com/Saad388262/ft-places-data
+
+GeoNames locality feature codes and subdivision references were also obtained
+from greta-devhub/geodata-kit (commit 78edbe4948900ebbe3ea496b34d0645c889ff5f0),
+which attributes GeoNames under CC BY 4.0. Astra uses feature codes to exclude
+city-district records and FIPS/subdivision references to disambiguate places.
+https://github.com/greta-devhub/geodata-kit
+
+Iranian administrative names (1396 / 2017): abooraja/IranLocations, commit
+cc2f69d632c7f7fafa38986ad5bbed662ca7a0db. The repository identifies the source
+as Iran Statistical Center (www.amar.org.ir), GEO96Xlsx.xlsx. The repository is
+MIT-licensed; the full notice follows. Astra retains every official village
+record, normalizes spelling and adds county/district context. The list is a
+historical administrative snapshot, not a claim of current legal boundaries.
+https://github.com/abooraja/IranLocations
+
+Modern cities and provincial-capital coordinates: MJavadSF/Iran-Cities,
+commit 73fbf16223cb03c51c623073cdc456d8d0ce7a96 (package 2.0.1). The project
+is MIT-licensed; city coordinates are GeoNames-derived and CC BY 4.0. The
+package author supplied provincial-capital coordinates (Wikipedia table),
+cross-checked against GeoNames; Astra prefers a close, unique major GeoNames
+point when a supplied coordinate is coarse. No boundary geometry is used.
+https://github.com/MJavadSF/Iran-Cities
+
+Road routing, when available, is provided by the public OSRM demo service
+(https://router.project-osrm.org/). Road data is © OpenStreetMap contributors
+(https://www.openstreetmap.org/copyright), ODbL. Astra does not bundle road
+network data and never substitutes a straight-line value for a road distance.
+
+MIT License — abooraja/IranLocations
+Copyright (c) 2019 Abolfazl
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT License — MJavadSF/Iran-Cities
+Copyright (c) 2026 Mohammad Javad Soleymani Fard
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
