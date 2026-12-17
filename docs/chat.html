@@ -1122,6 +1122,7 @@ input,textarea{font:inherit}
 <link rel="stylesheet" href="./assets/backgammon.css">
 <link rel="stylesheet" href="./assets/ios-ui.css">
 <link rel="stylesheet" href="./assets/services.css">
+<link rel="stylesheet" href="./assets/mine-souls.css">
 </head>
 <body>
 
@@ -1307,10 +1308,11 @@ input,textarea{font:inherit}
       <div class="services-overline"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> آسترا برای تو</div>
       <h2 id="servicesTitle">خدمات آسترا</h2>
       <p>ابزارهای کوچک برای کارهای مهمِ هر روز.</p>
-      <div class="services-status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>۵ ابزارِ آماده</span></div>
+      <div class="services-status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>۶ ابزارِ آماده</span></div>
      </div>
      <div class="services-tools" aria-label="ابزارهای خدمات">
       <button class="services-tool calculator" id="serviceCalculator" data-service="calculator" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-calculator"/></svg></span><span class="services-tool-copy"><b>ماشین‌حساب</b><em>حساب‌وکتاب سریع، دقیق و ساده</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
+      <button class="services-tool mine" id="serviceMine" data-service="mine" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><span class="services-tool-copy"><b>ماین سولز</b><em>سکهٔ سولز، گردونه و درآمد TON / USDT</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
       <button class="services-tool notes" id="serviceNotes" data-service="notes" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-note"/></svg></span><span class="services-tool-copy"><b>یادداشت‌ها</b><em id="servicesNoteCount">۰ یادداشت</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
       <button class="services-tool username" id="serviceUsername" data-service="username" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span><span class="services-tool-copy"><b>سازندهٔ نام کاربری</b><em>نام‌های حرفه‌ای و خلاقانه، فارسی و انگلیسی</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
       <button class="services-tool distance" id="serviceDistance" data-service="distance" type="button"><span class="services-tool-icon" aria-hidden="true"><svg class="ic"><use href="#i-route"/></svg></span><span class="services-tool-copy"><b>فاصله در ایران</b><em>شهرها، روستاها و ۳۱ استان؛ مستقیم یا جاده‌ای</em></span><span class="services-tool-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev"/></svg></span></button>
@@ -1537,6 +1539,8 @@ input,textarea{font:inherit}
 <script src="./assets/games-backgammon.js"></script>
 <script src="./assets/service-tools.js"></script>
 <script src="./assets/vendor/fflate.min.js"></script>
+<script src="./assets/mine-souls.js"></script>
+<script src="./assets/mine-souls-ui.js"></script>
 <script src="./assets/services.js"></script>
 <script>
 /* ═════════════════ پیام‌رسان آسترا — نسخهٔ مستقل ═════════════════
@@ -3749,7 +3753,7 @@ function boot(){
   bootTabs();
   if(directTwitter){setTab('x')}
   else if(directGames){showList();openGame()}
-  else if(directServices){setTab('services');const tool=new URLSearchParams(location.search).get('tool');if(serviceUI&&(['calculator','notes','username','distance','password','ai'].includes(tool)))serviceUI.open(tool)}
+  else if(directServices){setTab('services');const tool=new URLSearchParams(location.search).get('tool');if(serviceUI&&(['calculator','notes','username','distance','password','ai','mine'].includes(tool)))serviceUI.open(tool)}
   else if(inv){showList();openChat(inv)}
   else{showList();setTimeout(syncUnread,300)}
  }
