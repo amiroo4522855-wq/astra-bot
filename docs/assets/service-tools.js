@@ -1,4 +1,4 @@
-/* Pure helpers for Astra Services: username generation and Iran place/distance rules. */
+/* Pure helpers for Astra Services: passwords, usernames and Iran place/distance rules. */
 (function (root, factory) {
   'use strict';
   const api = factory();
@@ -14,10 +14,83 @@
   };
   const LETTERS = { 'ا':'a','آ':'a','ب':'b','پ':'p','ت':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'gh','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ه':'h','ء':'','ى':'i','ي':'i','ی':'i','و':'v' };
   const DEFAULT_USERNAME = { keyword: '', style: 'clean', platform: 'general', length: 12, separator: '_', numbers: true };
+  const PASSWORD_MIN_LENGTH = 8, PASSWORD_MAX_LENGTH = 64;
+  const PASSWORD_GROUPS = Object.freeze({ uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lowercase: 'abcdefghijklmnopqrstuvwxyz', numbers: '0123456789', symbols: '!@#$%^&*()-_=+[]{}:;,.?/~|' });
+  const PASSWORD_AMBIGUOUS = 'Il1O0o|';
+  const DEFAULT_PASSWORD = Object.freeze({ length: 16, uppercase: true, lowercase: true, numbers: true, symbols: true, excludeAmbiguous: true });
   const STYLES = { clean: ['lab','studio','space','hub','daily','notes','works','craft','club','line'], creative: ['nova','orbit','luna','pixel','echo','vibe','wave','moss','iris','frost','quartz','velvet','spark','cloud'], gaming: ['ace','ninja','ghost','blaze','shadow','storm','viper','raven','wolf','cyber','flux','drift','zero','prime'], minimal: ['x','io','co','hq','id','me','go','up'] };
   const BASES = ['astra','nova','orbit','luna','pixel','echo','mira','zen','sky','niko','raven','atlas','onyx','jade','vibe','wave','lumen','sage','aero','milo','iris','frost','cobalt','quartz','velvet','spark','moss','amber','river','cloud'];
   const PLATFORMS = { general: { min: 3, max: 30, separators: ['', '_', '.', '-'] }, instagram: { min: 3, max: 30, separators: ['', '_', '.'] }, telegram: { min: 5, max: 32, separators: ['', '_'] }, x: { min: 4, max: 15, separators: ['', '_'] } };
   function fa(value) { return String(value).replace(/[0-9]/g, d => FA[Number(d)]); }
+  function passwordOptions(options) {
+    const o = options && typeof options === 'object' ? options : {}, out = { length: DEFAULT_PASSWORD.length };
+    if (o.length !== '' && o.length != null && (typeof o.length === 'number' || typeof o.length === 'string')) {
+      const n = Number(o.length);
+      if (Number.isFinite(n)) out.length = Math.min(PASSWORD_MAX_LENGTH, Math.max(PASSWORD_MIN_LENGTH, Math.round(n)));
+    }
+    for (const key of ['uppercase', 'lowercase', 'numbers', 'symbols', 'excludeAmbiguous']) out[key] = typeof o[key] === 'boolean' ? o[key] : DEFAULT_PASSWORD[key];
+    return out;
+  }
+  function passwordGroups(options) {
+    const o = passwordOptions(options);
+    return Object.keys(PASSWORD_GROUPS).filter(key => o[key]).map(key => ({
+      id: key,
+      chars: o.excludeAmbiguous ? Array.from(PASSWORD_GROUPS[key]).filter(c => !PASSWORD_AMBIGUOUS.includes(c)).join('') : PASSWORD_GROUPS[key]
+    }));
+  }
+  function passwordCrypto(source) {
+    if (source === undefined) {
+      if (typeof globalThis !== 'undefined' && globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') source = globalThis.crypto;
+      else if (typeof module === 'object' && module.exports && typeof require === 'function') {
+        try { const node = require('crypto'); source = node.webcrypto || { getRandomValues: array => node.randomFillSync(array) }; } catch (e) {}
+      }
+    }
+    if (!source || typeof source.getRandomValues !== 'function') throw new Error('password-crypto');
+    return source;
+  }
+  function passwordRandom(source) {
+    const crypto = passwordCrypto(source), buffer = new Uint32Array(64);
+    let index = buffer.length;
+    return function (max) {
+      if (!Number.isInteger(max) || max < 1 || max > 0x100000000) throw new Error('password-range');
+      const range = 0x100000000, limit = range - (range % max);
+      for (let attempt = 0; attempt < 128; attempt++) {
+        if (index === buffer.length) {
+          try { crypto.getRandomValues(buffer); } catch (e) { throw new Error('password-crypto'); }
+          index = 0;
+        }
+        const value = buffer[index++];
+        if (value < limit) return value % max;
+      }
+      throw new Error('password-random');
+    };
+  }
+  function generatePassword(options, source) {
+    const o = passwordOptions(options), groups = passwordGroups(o);
+    if (!groups.length) throw new Error('password-groups');
+    const pool = groups.map(g => g.chars).join(''), random = passwordRandom(source);
+    // Rejection keeps the result uniform among passwords containing every selected group.
+    for (let attempt = 0; attempt < 128; attempt++) {
+      const chars = [];
+      for (let i = 0; i < o.length; i++) chars.push(pool[random(pool.length)]);
+      if (groups.every(group => chars.some(c => group.chars.includes(c)))) return chars.join('');
+    }
+    throw new Error('password-random');
+  }
+  function passwordStrength(options) {
+    const o = passwordOptions(options), groups = passwordGroups(o), pool = groups.reduce((n, group) => n + group.chars.length, 0);
+    if (!pool) return { pool: 0, bits: 0, score: 0, level: 'none' };
+    // Inclusion-exclusion accounts for the requirement that every selected group appears.
+    let probability = 0;
+    for (let mask = 0; mask < (1 << groups.length); mask++) {
+      let removed = 0, count = 0;
+      for (let i = 0; i < groups.length; i++) if (mask & (1 << i)) { removed += groups[i].chars.length; count++; }
+      probability += (count % 2 ? -1 : 1) * Math.pow((pool - removed) / pool, o.length);
+    }
+    const bits = Math.max(0, o.length * Math.log2(pool) + Math.log2(Math.max(Number.EPSILON, probability)));
+    const score = bits < 45 ? 1 : bits < 70 ? 2 : bits < 100 ? 3 : 4;
+    return { pool, bits: Math.round(bits), score, level: ['none', 'weak', 'medium', 'strong', 'excellent'][score] };
+  }
   function placeNormalize(value) {
     return String(value == null ? '' : value).normalize('NFKC').replace(/[يىئكۀةہأإآٱؤ]/g, c => PERSIAN[c] || c).replace(/[۰-۹٠-٩]/g, d => { const i=FA.indexOf(d); return String(i >= 0 ? i : AR.indexOf(d)); }).replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,'').replace(/[\u200c\u200d]/g,' ').toLowerCase().trim();
   }
@@ -198,5 +271,5 @@
     const text=typeof TextDecoder!=='undefined'?new TextDecoder().decode(lib.gunzipSync(bytes)):lib.strFromU8(lib.gunzipSync(bytes));
     return JSON.parse(text);
   }
-  return { fa, placeNormalize, placeKey, placeRow, makeIndex, searchPlaces, validCoordinates, haversine, distanceFormat, routeUrl, mapUrl, parseRoute, durationFormat, transliterate, usernameBase, usernameOptions, usernameCandidates, loadGzip, DEFAULT_USERNAME, PLATFORMS, STYLES };
+  return { fa, passwordOptions, passwordGroups, generatePassword, passwordStrength, DEFAULT_PASSWORD, PASSWORD_GROUPS, PASSWORD_AMBIGUOUS, PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, placeNormalize, placeKey, placeRow, makeIndex, searchPlaces, validCoordinates, haversine, distanceFormat, routeUrl, mapUrl, parseRoute, durationFormat, transliterate, usernameBase, usernameOptions, usernameCandidates, loadGzip, DEFAULT_USERNAME, PLATFORMS, STYLES };
 });

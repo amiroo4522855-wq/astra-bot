@@ -6,6 +6,7 @@ const test = require('node:test'),
 const root = path.resolve(__dirname, '..'),
   a = require(path.join(root, 'docs/assets/services.js'));
 const html = fs.readFileSync(path.join(root, 'docs/chat.html'), 'utf8');
+const services = fs.readFileSync(path.join(root, 'docs/assets/services.js'), 'utf8');
 
 test('calculator honors precedence, parentheses, unary operators and implicit multiplication', () => {
   const cases = {
@@ -215,6 +216,12 @@ test('services are wired as accessible static entry points and direct routes', (
     'data-service="notes"',
     'data-service="username"',
     'data-service="distance"',
+    'data-service="password"',
+    'data-service="ai"',
+    '۵ ابزارِ آماده',
+    'خدمات هوش مصنوعی',
+    'رمز ساز حرفه‌ای',
+    'در حال ساخت',
     'assets/service-tools.js',
     'data-place-base="./assets/iran-places/"',
     'id="servicesConfirm"',
@@ -226,5 +233,19 @@ test('services are wired as accessible static entry points and direct routes', (
   ])
     assert.ok(html.includes(bit), bit);
   assert.ok(html.indexOf('assets/services.js') < html.indexOf('function buildServices()'));
-  assert.ok(!html.includes('<span>در حال ساخت</span>'));
+  assert.equal((html.match(/data-service="(?:calculator|notes|username|distance|password|ai)"/g) || []).length, 6);
+  assert.match(html, /id="serviceAI" data-service="ai"[^>]*>.*?<em>در حال ساخت<\/em>/);
+  assert.ok(html.includes("['calculator','notes','username','distance','password','ai'].includes(tool)"));
+});
+
+test('password controls and AI construction state have accessible, local wiring', () => {
+  for (const bit of [
+    "'password', 'ai'", "view === 'password'", "view === 'ai'", 'function aiMarkup()', 'function passwordMarkup()',
+    'id="passwordValue"', 'id="passwordMasked"', 'id="passwordVisibility"', 'id="passwordGenerate"', 'id="passwordCopy"',
+    'id="passwordLength"', 'id="passwordLengthNumber"', 'data-password-preset', 'data-password-group', 'id="passwordExclude"',
+    'role="meter"', 'role="status" aria-live="polite"', 'id="aiStatus"', 'در حال ساخت', 'این بخش هنوز فعال نیست',
+    'tools.generatePassword(passwordOptions, passwordCrypto)', 'passwordClear()', 'navigator', 'writeText(value)', 'execCommand', 'passwordLegacyCopy'
+  ]) assert.ok(services.includes(bit), bit);
+  const password = services.slice(services.indexOf('function passwordMarkup()'), services.indexOf('function usernameMarkup()'));
+  assert.ok(!/Math\.random|localStorage|fetch\(/.test(password));
 });

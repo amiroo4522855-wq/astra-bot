@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestMessengerServices(unittest.TestCase):
-    def test_calculator_notes_username_and_distance(self):
+    def test_calculator_notes_username_distance_password_and_ai(self):
         node = shutil.which('node')
         if not node:
             self.skipTest('Node.js is needed to execute the standalone services tests')

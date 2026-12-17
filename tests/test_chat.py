@@ -143,15 +143,17 @@ class TestMobileMenuAndProfile(unittest.TestCase):
         self.assertIn('aria-controls="vServices"', CHAT_HTML)
         self.assertIn("setAttribute('aria-current','page')", CHAT_JS)
 
-    def test_services_is_an_accessible_four_tool_hub(self):
+    def test_services_is_an_accessible_five_tool_hub_with_ai_under_construction(self):
         for bit in ('id="vServices"', 'id="servicesBack" data-back="1"',
                     'id="servicesTitle"', 'id="servicesHome"', 'id="servicesTool"',
                     'id="i-services"', 'id="serviceCalculator" data-service="calculator"',
                     'id="serviceNotes" data-service="notes"', 'id="serviceUsername" data-service="username"',
-                    'id="serviceDistance" data-service="distance"', 'id="servicesConfirm"',
-                    'aria-labelledby="servicesToolTitle"', 'aria-modal="true"'):
+                    'id="serviceDistance" data-service="distance"', 'id="servicePassword" data-service="password"',
+                    'id="serviceAI" data-service="ai"', 'id="servicesConfirm"', 'id="i-eye-off"',
+                    'خدمات هوش مصنوعی', 'رمز ساز حرفه‌ای', 'aria-labelledby="servicesToolTitle"', 'aria-modal="true"'):
             self.assertIn(bit, CHAT_HTML)
-        self.assertRegex(CHAT_HTML, r'class="services-status"[^>]*>.*?<span>۴ ابزارِ آماده</span>')
+        self.assertRegex(CHAT_HTML, r'class="services-status"[^>]*>.*?<span>۵ ابزارِ آماده</span>')
+        self.assertRegex(CHAT_HTML, r'id="serviceAI" data-service="ai"[^>]*>.*?<em>در حال ساخت</em>')
         self.assertIn("services:'vServices'", CHAT_JS)
         self.assertIn("const directServices=viewParam==='services'", CHAT_JS)
         self.assertIn("setTab('services')", CHAT_JS)
@@ -166,7 +168,7 @@ class TestMobileMenuAndProfile(unittest.TestCase):
             self.assertTrue((ROOT / 'docs' / asset).is_file())
         self.assertLess(CHAT_HTML.index('assets/service-tools.js'), CHAT_HTML.index('assets/services.js'))
         self.assertLess(CHAT_HTML.index('assets/services.js'), CHAT_HTML.index('function buildServices()'))
-        self.assertIn("['calculator','notes','username','distance'].includes(tool)", CHAT_JS)
+        self.assertIn("['calculator','notes','username','distance','password','ai'].includes(tool)", CHAT_JS)
 
     def test_floating_dock_and_motion_styles_are_loaded(self):
         self.assertIn('./assets/ios-ui.css', CHAT_HTML)

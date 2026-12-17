@@ -374,7 +374,8 @@
       editingDirty = false,
       confirmId = null,
       focusBefore = null,
-      noteTimer = null;
+      noteTimer = null,
+      serviceFocus = null;
     const saveNotes = (immediate = false) => {
       if (noteTimer) {
         clearTimeout(noteTimer);
@@ -474,7 +475,7 @@
         '</p></div><span class="svc-tool-icon ' +
         name +
         '" aria-hidden="true">' +
-        icon(name === 'calculator' ? 'calculator' : name === 'username' ? 'user' : name === 'distance' ? 'route' : 'note') +
+        icon(name === 'calculator' ? 'calculator' : name === 'username' ? 'user' : name === 'distance' ? 'route' : name === 'password' ? 'key' : name === 'ai' ? 'spark' : 'note') +
         '</span></div>'
       );
     }
@@ -941,18 +942,17 @@
       show('editor');
     }
     function wireBack() {
-      const b = tool.querySelector('[data-svc-back]');
-      if (b)
-        b.onclick = () => {
-          buzz();
-          back();
-        };
+      tool.querySelectorAll('[data-svc-back]').forEach(b => {
+        b.onclick = () => { buzz(); back(); };
+      });
     }
     const tools = opt.tools || (typeof window !== 'undefined' && window.AstraServiceTools) || (typeof module === 'object' && module.exports ? require('./service-tools.js') : null);
     const placeBase = opt.placeBase || (tool.getAttribute && tool.getAttribute('data-place-base')) || './assets/iran-places/';
     const fetcher = opt.fetch || (typeof fetch === 'function' ? fetch.bind(typeof window !== 'undefined' ? window : globalThis) : null);
     const win = doc.defaultView || (typeof window !== 'undefined' ? window : null);
     let usernameOptions = Object.assign({}, tools && tools.DEFAULT_USERNAME), usernameResults = [], usernameTimer = null;
+    let passwordOptions = tools && tools.passwordOptions ? tools.passwordOptions() : { length: 16, uppercase: true, lowercase: true, numbers: true, symbols: true, excludeAmbiguous: true }, passwordValue = '', passwordVisible = true, passwordVersion = 0, passwordCopyBusy = false, passwordCopyTimer = null, passwordResizeTimer = null;
+    const passwordCrypto = Object.prototype.hasOwnProperty.call(opt, 'crypto') ? opt.crypto : (win && win.crypto) || undefined;
     let distanceMeta = null, globalIndex = null, indexPromise = null, placeTimer = null, picker = null, pickerFocus = null, pickerVersion = 0;
     let origin = null, destination = null, routeRequest = 0, routeBusy = false, distanceValue = null, distanceRoad = null, distanceRoadError = '', distanceMode = 'straight';
     const provinceCache = new Map();
@@ -965,6 +965,165 @@
       if (p.kind === 0) return 'مرکز استان: ' + (distanceMeta && distanceMeta.provinces[p.province] ? distanceMeta.provinces[p.province].capital : '');
       return parts.join(' / ');
     };
+    function aiMarkup() {
+      return head('خدمات هوش مصنوعی', 'آیندهٔ هوشمندِ خدمات آسترا.', 'ai') +
+        '<section class="svc-panel ai-panel" aria-labelledby="aiTitle" aria-describedby="aiDescription"><div class="svc-ai-art" aria-hidden="true"><span class="svc-ai-orbit"></span><span class="svc-ai-orbit second"></span><span class="svc-ai-core">' + icon('spark') + '</span><span class="svc-ai-dot one"></span><span class="svc-ai-dot two"></span></div><span class="svc-ai-status" id="aiStatus" role="status"><i aria-hidden="true"></i>در حال ساخت</span><h3 id="aiTitle">به‌زودی در آسترا</h3><p id="aiDescription">در حال آماده‌سازی تجربه‌ای حرفه‌ای برای ابزارهای هوش مصنوعی هستیم. این بخش هنوز فعال نیست؛ فعلاً می‌توانی از ابزارهای آمادهٔ خدمات استفاده کنی.</p><button type="button" class="svc-secondary svc-wide" id="aiBack" data-svc-back>' + icon('back') + ' بازگشت به خدمات</button></section>';
+    }
+    function passwordMarkup() {
+      const o = passwordOptions, groups = [ ['uppercase', 'حروف بزرگ', 'A–Z'], ['lowercase', 'حروف کوچک', 'a–z'], ['numbers', 'اعداد', '0–9'], ['symbols', 'نمادها', '!@#'] ];
+      return head('رمز ساز حرفه‌ای', 'رمزهای قوی و تصادفی، فقط روی دستگاه تو.', 'password') +
+        '<section class="svc-panel password-panel" aria-label="رمز ساز حرفه‌ای"><div class="svc-panel-intro"><span class="svc-panel-badge">' + icon('lock') + ' امن و محلی</span><p>برای هر حساب یک رمز مستقل بساز؛ هیچ رمزی ذخیره یا ارسال نمی‌شود.</p></div><div class="svc-password-output"><div class="svc-password-output-head"><span id="passwordOutputLabel">رمز عبور</span><span id="passwordCharCount"></span></div><div class="svc-password-field"><textarea id="passwordValue" rows="2" cols="64" readonly dir="ltr" aria-labelledby="passwordOutputLabel" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore></textarea><input id="passwordMasked" type="password" readonly dir="ltr" aria-labelledby="passwordOutputLabel" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore hidden><button type="button" id="passwordVisibility" aria-label="پنهان کردن رمز" title="پنهان کردن رمز">' + icon('eye-off') + '</button></div><div class="svc-password-strength" id="passwordStrength" role="meter" aria-label="قدرت رمز عبور" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div class="svc-password-strength-top"><span id="passwordStrengthText">قدرت نامشخص</span><span id="passwordEntropy"></span></div><div class="svc-password-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><p class="svc-password-advice" id="passwordAdvice"></p></div><div class="svc-password-actions"><button type="button" class="svc-primary" id="passwordGenerate">' + icon('reload') + ' ساخت رمز تازه</button><button type="button" class="svc-secondary" id="passwordCopy" aria-label="کپی رمز عبور" title="کپی رمز عبور">' + icon('copy') + ' کپی رمز</button></div><div class="svc-password-status" id="passwordStatus" role="status" aria-live="polite"></div></section>' +
+        '<section class="svc-panel password-settings" aria-labelledby="passwordSettingsTitle"><div class="svc-section-title"><h3 id="passwordSettingsTitle">' + icon('gear') + ' تنظیمات رمز</h3><span>۸ تا ۶۴ کاراکتر</span></div><div class="svc-password-length"><label for="passwordLength">طول رمز</label><div><input id="passwordLengthNumber" type="text" inputmode="numeric" maxlength="3" value="' + o.length + '" aria-label="طول رمز به عدد" aria-describedby="passwordLengthHint" autocomplete="off" spellcheck="false"><span>کاراکتر</span></div></div><input id="passwordLength" type="range" min="8" max="64" step="1" value="' + o.length + '" aria-label="طول رمز عبور" aria-describedby="passwordLengthHint"><div class="svc-password-presets"><span>سریع:</span><div role="group" aria-label="طول‌های پیشنهادی">' + [12, 16, 24, 32].map(n => '<button type="button" data-password-preset="' + n + '" aria-label="طول ' + fa(n) + ' کاراکتر" aria-pressed="' + (o.length === n) + '">' + fa(n) + '</button>').join('') + '</div></div><p id="passwordLengthHint" class="svc-password-hint">برای حساب‌های مهم، ۱۶ کاراکتر یا بیشتر پیشنهاد می‌شود.</p><fieldset class="svc-password-groups"><legend>گروه‌های کاراکتر</legend><div>' + groups.map(([key, label, example]) => '<label class="svc-password-option' + (o[key] ? ' is-on' : '') + '"><input type="checkbox" data-password-group="' + key + '" id="password' + key[0].toUpperCase() + key.slice(1) + '"' + (o[key] ? ' checked' : '') + '><span>' + label + '<small dir="ltr">' + esc(example) + '</small></span></label>').join('') + '</div></fieldset><label class="svc-password-exclude"><input id="passwordExclude" type="checkbox"' + (o.excludeAmbiguous ? ' checked' : '') + '><span>حذف کاراکترهای شبیه‌به‌هم<small dir="ltr">I, l, 1, O, 0, o, |</small></span></label><p class="svc-helper">' + icon('info') + ' هیچ رمزی در تاریخچه یا حافظهٔ دستگاه ذخیره نمی‌شود.</p></section>';
+    }
+    function passwordStatus(text, kind) {
+      if (view !== 'password') return;
+      const el = tool.querySelector('#passwordStatus');
+      if (!el) return;
+      if (el.textContent !== text) el.textContent = text;
+      el.className = 'svc-password-status' + (kind ? ' ' + kind : '');
+    }
+    function passwordCopyFeedback(copied) {
+      const button = tool.querySelector('#passwordCopy');
+      if (!button) return;
+      button.innerHTML = icon(copied ? 'check' : 'copy') + ' ' + (copied ? 'کپی شد' : 'کپی رمز');
+      button.classList.toggle('is-copied', !!copied);
+      button.disabled = !passwordValue || passwordCopyBusy;
+    }
+    function passwordFit() {
+      const field = tool.querySelector('#passwordValue');
+      if (!field || field.hidden || !passwordValue) return;
+      field.style.height = 'auto';
+      field.style.height = Math.max(64, field.scrollHeight + 2) + 'px';
+    }
+    function passwordVisibilityRender() {
+      const text = tool.querySelector('#passwordValue'), masked = tool.querySelector('#passwordMasked'), button = tool.querySelector('#passwordVisibility');
+      if (!text || !masked || !button) return;
+      text.hidden = !passwordVisible; masked.hidden = passwordVisible;
+      text.value = passwordVisible ? passwordValue : ''; masked.value = passwordVisible ? '' : passwordValue;
+      button.disabled = !passwordValue;
+      button.innerHTML = icon(passwordVisible ? 'eye-off' : 'eye');
+      const label = passwordVisible ? 'پنهان کردن رمز' : 'نمایش رمز';
+      button.setAttribute('aria-label', label); button.title = label;
+      passwordFit();
+    }
+    function passwordStrengthRender() {
+      const meter = tool.querySelector('#passwordStrength'), label = tool.querySelector('#passwordStrengthText'), bits = tool.querySelector('#passwordEntropy'), advice = tool.querySelector('#passwordAdvice');
+      if (!meter || !label || !bits || !advice) return;
+      const strength = passwordValue && tools && tools.passwordStrength ? tools.passwordStrength(passwordOptions) : { level: 'none', score: 0, bits: 0 };
+      const names = { none: 'قدرت نامشخص', weak: 'ضعیف', medium: 'متوسط', strong: 'قوی', excellent: 'بسیار قوی' };
+      meter.dataset.level = strength.level; meter.setAttribute('aria-valuenow', String(strength.score)); meter.setAttribute('aria-valuetext', names[strength.level] + (strength.bits ? '؛ حدود ' + fa(strength.bits) + ' بیت' : ''));
+      meter.querySelectorAll('.svc-password-bars i').forEach((bar, i) => bar.classList.toggle('on', i < strength.score));
+      label.textContent = names[strength.level]; bits.textContent = strength.bits ? 'حدود ' + fa(strength.bits) + ' بیت' : '';
+      const groupCount = Object.keys({ uppercase: 1, lowercase: 1, numbers: 1, symbols: 1 }).filter(key => passwordOptions[key]).length;
+      advice.textContent = !passwordValue ? 'قدرت پس از ساخت موفق رمز نمایش داده می‌شود.' : passwordOptions.length < 12 ? 'طول بیشتر، امنیت بیشتری می‌دهد؛ ۱۶ کاراکتر یا بیشتر پیشنهاد می‌شود.' : groupCount < 2 ? 'برای امنیت بیشتر، علاوه بر این گروه، یک گروه دیگر هم فعال کن.' : passwordOptions.length < 16 ? 'برای حساب‌های مهم، ۱۶ کاراکتر یا بیشتر پیشنهاد می‌شود.' : 'برای هر حساب رمز جدا بساز و آن را در مدیر رمز عبور نگه دار.';
+    }
+    function passwordControls(syncNumber) {
+      if (view !== 'password') return;
+      const range = tool.querySelector('#passwordLength'), number = tool.querySelector('#passwordLengthNumber'), exclude = tool.querySelector('#passwordExclude');
+      if (!range || !number || !exclude) return;
+      range.value = String(passwordOptions.length); range.setAttribute('aria-valuetext', fa(passwordOptions.length) + ' کاراکتر');
+      if (syncNumber) { number.value = String(passwordOptions.length); number.removeAttribute('aria-invalid'); }
+      tool.querySelectorAll('[data-password-preset]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.passwordPreset) === passwordOptions.length)));
+      tool.querySelectorAll('[data-password-group]').forEach(input => { const key = input.dataset.passwordGroup; input.checked = !!passwordOptions[key]; input.closest('label').classList.toggle('is-on', input.checked); });
+      exclude.checked = passwordOptions.excludeAmbiguous;
+    }
+    function passwordGenerate(announce) {
+      if (view !== 'password') return;
+      passwordVersion++; passwordValue = ''; passwordCopyBusy = false;
+      if (passwordCopyTimer) { clearTimeout(passwordCopyTimer); passwordCopyTimer = null; }
+      try {
+        if (!tools || typeof tools.generatePassword !== 'function') throw new Error('password-tools');
+        passwordValue = tools.generatePassword(passwordOptions, passwordCrypto);
+        passwordStatus(announce ? 'رمز تازه ساخته شد.' : '', '');
+        if (announce) buzz();
+      } catch (e) {
+        passwordStatus(e.message === 'password-groups' ? 'حداقل یک گروه باید فعال باشد.' : e.message === 'password-tools' ? 'ابزار در دسترس نیست؛ صفحه را دوباره بارگذاری کن.' : 'تولید امن در این مرورگر در دسترس نیست؛ مرورگر را به‌روز کن یا دوباره تلاش کن.', 'error');
+      }
+      const count = tool.querySelector('#passwordCharCount'); if (count) count.textContent = passwordValue ? fa(passwordValue.length) + ' کاراکتر' : '';
+      passwordVisibilityRender(); passwordStrengthRender(); passwordCopyFeedback(false);
+    }
+    function passwordChangeLength(value, syncNumber) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return;
+      const length = Math.min(64, Math.max(8, Math.round(n)));
+      if (length !== passwordOptions.length) { passwordOptions.length = length; passwordGenerate(false); }
+      passwordControls(syncNumber);
+    }
+    function passwordNumber(value) {
+      return String(value).replace(/[۰-۹٠-٩]/g, d => { const i = FA.indexOf(d); return String(i >= 0 ? i : AR.indexOf(d)); });
+    }
+    function passwordNumberCommit() {
+      const number = tool.querySelector('#passwordLengthNumber'); if (!number) return;
+      const raw = passwordNumber(number.value).trim(), n = Number(raw);
+      if (!/^\d+$/.test(raw)) { passwordControls(true); passwordStatus('طول باید عددی بین ۸ تا ۶۴ باشد.', 'error'); return; }
+      if (n < 8 || n > 64) { passwordChangeLength(n, true); passwordStatus('طول باید بین ۸ تا ۶۴ باشد؛ به ' + fa(passwordOptions.length) + ' تنظیم شد.', 'error'); return; }
+      passwordChangeLength(n, true);
+      passwordStatus('', '');
+    }
+    function passwordClear() {
+      passwordVersion++; passwordValue = ''; passwordVisible = true; passwordCopyBusy = false;
+      if (passwordCopyTimer) { clearTimeout(passwordCopyTimer); passwordCopyTimer = null; }
+      if (passwordResizeTimer) { clearTimeout(passwordResizeTimer); passwordResizeTimer = null; }
+      const field = tool.querySelector('#passwordValue'), masked = tool.querySelector('#passwordMasked');
+      if (field) field.value = ''; if (masked) masked.value = '';
+    }
+    function passwordLegacyCopy(value) {
+      if (!doc.body || typeof doc.execCommand !== 'function') return false;
+      const previous = doc.activeElement, field = doc.createElement('textarea'); let copied = false;
+      field.value = value; field.setAttribute('readonly', ''); field.setAttribute('tabindex', '-1');
+      field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;font-size:16px';
+      doc.body.appendChild(field);
+      try { field.focus({ preventScroll: true }); field.select(); field.setSelectionRange(0, value.length); copied = !!doc.execCommand('copy'); } catch (e) {}
+      field.remove();
+      if (previous && previous.isConnected && typeof previous.focus === 'function') { try { previous.focus({ preventScroll: true }); } catch (e) {} }
+      return copied;
+    }
+    async function passwordCopy() {
+      if (view !== 'password' || !passwordValue || passwordCopyBusy) return;
+      const value = passwordValue, version = passwordVersion, nav = win && win.navigator;
+      passwordCopyBusy = true; passwordCopyFeedback(false);
+      let copied = false;
+      if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+        try { await nav.clipboard.writeText(value); copied = true; } catch (e) {}
+      }
+      if (view !== 'password' || version !== passwordVersion) return;
+      if (!copied) copied = passwordLegacyCopy(value);
+      if (view !== 'password' || version !== passwordVersion) return;
+      passwordCopyBusy = false; passwordCopyFeedback(copied);
+      if (copied) {
+        passwordStatus('رمز کپی شد.', 'success'); buzz();
+        passwordCopyTimer = setTimeout(() => { passwordCopyTimer = null; if (view === 'password' && version === passwordVersion) passwordCopyFeedback(false); }, 1800);
+      } else {
+        const field = passwordVisible ? tool.querySelector('#passwordValue') : null;
+        if (field) { try { field.focus({ preventScroll: true }); field.select(); } catch (e) {} }
+        passwordStatus(field ? 'کپی خودکار ممکن نشد؛ رمز انتخاب شد، دستی کپی کن.' : 'کپی خودکار ممکن نشد؛ ابتدا رمز را نمایش بده و دستی کپی کن.', 'error');
+      }
+    }
+    function wirePassword() {
+      const range = tool.querySelector('#passwordLength'), number = tool.querySelector('#passwordLengthNumber');
+      range.addEventListener('input', () => { passwordChangeLength(range.value, true); passwordStatus('', ''); });
+      number.addEventListener('input', () => {
+        const raw = passwordNumber(number.value);
+        if (/^\d+$/.test(raw)) {
+          const n = Number(raw);
+          if (n >= 8 && n <= 64) { number.removeAttribute('aria-invalid'); passwordChangeLength(n, false); passwordStatus('', ''); }
+          else number.setAttribute('aria-invalid', 'true');
+        } else if (raw) number.setAttribute('aria-invalid', 'true');
+      });
+      number.addEventListener('blur', passwordNumberCommit);
+      number.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); passwordNumberCommit(); } });
+      tool.querySelectorAll('[data-password-preset]').forEach(button => button.onclick = () => { passwordChangeLength(button.dataset.passwordPreset, true); passwordStatus('', ''); });
+      tool.querySelectorAll('[data-password-group]').forEach(input => input.addEventListener('change', () => {
+        const key = input.dataset.passwordGroup, checked = input.checked;
+        if (!checked && !Array.from(tool.querySelectorAll('[data-password-group]')).some(other => other.checked)) { input.checked = true; passwordStatus('حداقل یک گروه باید فعال باشد.', 'error'); return; }
+        passwordOptions[key] = checked; passwordControls(false); passwordGenerate(false);
+      }));
+      tool.querySelector('#passwordExclude').addEventListener('change', e => { passwordOptions.excludeAmbiguous = e.target.checked; passwordGenerate(false); });
+      tool.querySelector('#passwordVisibility').onclick = () => { if (!passwordValue) return; passwordVisible = !passwordVisible; passwordVisibilityRender(); };
+      tool.querySelector('#passwordGenerate').onclick = () => passwordGenerate(true);
+      tool.querySelector('#passwordCopy').onclick = passwordCopy;
+      passwordControls(true); passwordGenerate(false);
+    }
     function usernameMarkup() {
       const o=tools.usernameOptions(usernameOptions), platform=tools.PLATFORMS[o.platform];
       const option = (value,label,selected) => '<option value="'+esc(value)+'"'+(selected?' selected':'')+'>'+esc(label)+'</option>';
@@ -1156,8 +1315,10 @@
       if (picker) closePicker();
       if (usernameTimer) { clearTimeout(usernameTimer); usernameTimer=null; }
       if (view === 'distance' && next !== 'distance') { routeRequest++; routeBusy=false; }
+      if (view === 'password' && next !== 'password') passwordClear();
       if (next === 'editor' && !editing) next = 'notes';
-      view = ['calculator', 'notes', 'editor', 'username', 'distance'].includes(next) ? next : 'home';
+      view = ['calculator', 'notes', 'editor', 'username', 'distance', 'password', 'ai'].includes(next) ? next : 'home';
+      if (view !== 'home' && view !== 'editor') serviceFocus = view;
       home.hidden = view !== 'home';
       tool.hidden = view === 'home';
       if (view === 'home') {
@@ -1180,6 +1341,11 @@
       } else if (view === 'distance') {
         tool.innerHTML = distanceMarkup();
         wireDistance();
+      } else if (view === 'password') {
+        tool.innerHTML = passwordMarkup();
+        wirePassword();
+      } else if (view === 'ai') {
+        tool.innerHTML = aiMarkup();
       } else {
         tool.innerHTML = editorMarkup(editing);
         wireEditor();
@@ -1189,15 +1355,12 @@
       if (view !== 'home') focus('[data-svc-back]');
     }
     doc.addEventListener('keydown', (e) => {
-      if (
-        view !== 'calculator' ||
-        e.defaultPrevented ||
-        e.ctrlKey ||
-        e.metaKey ||
-        e.altKey ||
-        (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName))
-      )
+      if (!['calculator', 'password', 'ai'].includes(view) || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (view !== 'calculator') {
+        if (e.key === 'Escape') { e.preventDefault(); back(); }
         return;
+      }
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
       const k = e.key;
       if (k === 'Escape') {
         e.preventDefault();
@@ -1226,7 +1389,12 @@
     doc.addEventListener('visibilitychange', () => {
       if (doc.visibilityState === 'hidden') flushNotes();
     });
-    if (doc.defaultView) doc.defaultView.addEventListener('pagehide', flushNotes);
+    if (doc.defaultView) doc.defaultView.addEventListener('pagehide', () => { flushNotes(); if (view === 'password') passwordClear(); });
+    if (win) win.addEventListener('resize', () => {
+      if (view !== 'password') return;
+      if (passwordResizeTimer) clearTimeout(passwordResizeTimer);
+      passwordResizeTimer = setTimeout(() => { passwordResizeTimer = null; if (view === 'password') passwordFit(); }, 90);
+    });
     function back() {
       if (confirmId) {
         closeConfirm();
@@ -1238,8 +1406,10 @@
         return true;
       }
       if (picker) { closePicker(); return true; }
-      if (view === 'calculator' || view === 'notes' || view === 'username' || view === 'distance') {
+      if (view === 'calculator' || view === 'notes' || view === 'username' || view === 'distance' || view === 'password' || view === 'ai') {
         show('home');
+        const entry = serviceFocus && home.querySelector('[data-service="' + serviceFocus + '"]');
+        if (entry) { try { entry.focus(); } catch (e) {} }
         return true;
       }
       return false;
