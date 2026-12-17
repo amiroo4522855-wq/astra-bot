@@ -6,6 +6,71 @@ const meta=JSON.parse(fs.readFileSync(path.join(dir,'index.json'),'utf8'));
 const readGzip=file=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir,file))));
 function seeded(seed=23){let x=seed;return ()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
 
+const passwordOnly = key => ({ uppercase: false, lowercase: false, numbers: false, symbols: false, [key]: true });
+const secure = require('node:crypto').webcrypto;
+
+test('password options normalize length and retain explicitly disabled groups', () => {
+  assert.deepEqual(a.passwordOptions(), a.DEFAULT_PASSWORD);
+  assert.equal(a.passwordOptions({ length: 1 }).length, 8);
+  assert.equal(a.passwordOptions({ length: 99 }).length, 64);
+  assert.equal(a.passwordOptions({ length: 12.6 }).length, 13);
+  assert.equal(a.passwordOptions({ length: '' }).length, 16);
+  assert.equal(a.passwordOptions({ length: 'invalid' }).length, 16);
+  assert.equal(a.passwordOptions({ length: Symbol('invalid') }).length, 16);
+  assert.equal(a.passwordOptions({ length: '24', symbols: false }).symbols, false);
+  assert.equal(a.passwordGroups(passwordOnly('numbers')).length, 1);
+  assert.equal(a.passwordGroups({ uppercase: false, lowercase: false, numbers: false, symbols: false }).length, 0);
+  assert.throws(() => a.generatePassword({ uppercase: false, lowercase: false, numbers: false, symbols: false }, secure), /password-groups/);
+});
+
+test('passwords use secure randomness, exact lengths, and each selected group', () => {
+  const results = new Set();
+  for (const length of [8, 12, 16, 24, 32, 64]) {
+    for (const excludeAmbiguous of [true, false]) {
+      const options = { length, excludeAmbiguous }, groups = a.passwordGroups(options), pool = groups.map(g => g.chars).join('');
+      for (let i = 0; i < 20; i++) {
+        const value = a.generatePassword(options, secure);
+        assert.equal(value.length, length); assert.ok(Array.from(value).every(c => pool.includes(c)), value);
+        for (const group of groups) assert.ok(Array.from(value).some(c => group.chars.includes(c)), group.id + ': ' + value);
+        if (excludeAmbiguous) assert.ok(!Array.from(value).some(c => a.PASSWORD_AMBIGUOUS.includes(c)), value);
+        if (length === 16) results.add(value);
+      }
+    }
+  }
+  assert.equal(results.size, 40);
+  assert.equal(a.generatePassword({ ...passwordOnly('numbers'), length: 8, excludeAmbiguous: true }, secure).length, 8);
+  assert.match(a.generatePassword({ ...passwordOnly('numbers'), length: 64, excludeAmbiguous: true }, secure), /^[2-9]{64}$/);
+  assert.match(a.generatePassword({ ...passwordOnly('symbols'), length: 64, excludeAmbiguous: true }, secure), /^[!@#$%^&*()\-_=+[\]{}:;,.?/~]{64}$/);
+  assert.ok(a.passwordGroups({ ...passwordOnly('symbols'), excludeAmbiguous: false })[0].chars.includes('|'));
+  assert.ok(!a.passwordGroups({ ...passwordOnly('symbols'), excludeAmbiguous: true })[0].chars.includes('|'));
+});
+
+test('password rejection sampling avoids modulo bias and never falls back to Math.random', () => {
+  let calls = 0;
+  const rejecting = { getRandomValues(array) { calls++; array.fill(0xffffffff); return array; } };
+  assert.throws(() => a.generatePassword({ ...passwordOnly('lowercase'), length: 8, excludeAmbiguous: false }, rejecting), /password-random/);
+  assert.ok(calls >= 2);
+  const boundary = { getRandomValues(array) { array.fill(0); if (calls++ === 0) array[0] = 0xffffffff; return array; } };
+  calls = 0;
+  assert.equal(a.generatePassword({ ...passwordOnly('lowercase'), length: 8, excludeAmbiguous: false }, boundary), 'aaaaaaaa');
+  assert.throws(() => a.generatePassword({}, null), /password-crypto/);
+  assert.throws(() => a.generatePassword({}, {}), /password-crypto/);
+  assert.throws(() => a.generatePassword({}, { getRandomValues() { throw new Error('disabled'); } }), /password-crypto/);
+  assert.throws(() => a.generatePassword({ length: 8 }, { getRandomValues(array) { array.fill(0); return array; } }), /password-random/);
+});
+
+test('password strength estimates the configured pool and distinguishes weak and strong settings', () => {
+  assert.deepEqual(a.passwordStrength({ uppercase: false, lowercase: false, numbers: false, symbols: false }), { pool: 0, bits: 0, score: 0, level: 'none' });
+  const weak = a.passwordStrength({ ...passwordOnly('numbers'), length: 8, excludeAmbiguous: true });
+  assert.equal(weak.pool, 8); assert.equal(weak.level, 'weak'); assert.equal(weak.score, 1);
+  const medium = a.passwordStrength({ ...passwordOnly('numbers'), length: 18, excludeAmbiguous: true });
+  assert.equal(medium.level, 'medium');
+  const strong = a.passwordStrength({ length: 12 }); assert.equal(strong.level, 'strong');
+  assert.equal(a.passwordStrength({ length: 8 }).bits, 50);
+  const excellent = a.passwordStrength(); assert.equal(excellent.level, 'excellent'); assert.equal(excellent.score, 4); assert.ok(excellent.bits >= 100);
+  assert.ok(a.passwordStrength({ length: 64 }).bits > excellent.bits);
+});
+
 test('username generation transliterates Persian, normalizes input and respects all platform rules',()=>{
  assert.equal(a.usernameBase('آسترا'),'astra');assert.equal(a.usernameBase('سارا'),'sara');assert.equal(a.usernameBase('محمد رضا'),'mohammad reza');assert.equal(a.usernameBase('Sára ۱۲۳'),'sara 123');assert.equal(a.usernameBase('<script>!'),'script');
  for(const platform of Object.keys(a.PLATFORMS))for(const style of Object.keys(a.STYLES))for(const separator of ['', '_', '.', '-']){

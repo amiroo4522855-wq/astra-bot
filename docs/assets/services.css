@@ -225,3 +225,88 @@
 @media(max-width:360px){.svc-panel{padding:10px;border-radius:20px}.svc-grid{gap:6px}.svc-panel .svc-field select{font-size:12px}.svc-helper{font-size:9px}.svc-username b{font-size:12px}.svc-picker{padding:10px}.svc-picker-panel{padding:10px}.svc-place-kind{font-size:8px}}
 @media(max-width:600px){.svc-panel .svc-field select,.svc-picker select{font-size:16px}.svc-panel .svc-field input[type=range]{min-height:38px}.svc-place-results{max-height:43vh}}
 .svc-distance-stats{margin-top:7px!important;color:var(--ios-green)!important;font-size:9.5px!important}
+
+/* Password generator and the AI construction screen. */
+#vServices{--password-accent:var(--svc-accent);--password-button-start:#70dfff;--password-button-end:#8b91ff;--password-button-ink:#0b2033;--password-weak:#fb7185;--password-medium:#fbbf24;--password-strong:var(--ios-green);--password-excellent:#70dfff;--ai-accent:var(--svc-accent-2)}
+:root[data-theme="light"] #vServices{--password-accent:#006b99;--password-button-start:#0676a5;--password-button-end:#635bff;--password-button-ink:#fff;--password-weak:#b42345;--password-medium:#925100;--password-strong:#08765b;--password-excellent:#006b99;--ai-accent:#5548d8}
+.services-tool.password{--tool-color:var(--password-accent);--tool-rgb:56,189,248}.services-tool.ai{--tool-color:var(--ai-accent);--tool-rgb:139,92,246}
+.svc-tool-icon.password{border-color:color-mix(in srgb,var(--password-accent) 33%,transparent);background:color-mix(in srgb,var(--password-accent) 13%,transparent);color:var(--password-accent)}
+.svc-tool-icon.ai{border-color:color-mix(in srgb,var(--ai-accent) 33%,transparent);background:color-mix(in srgb,var(--ai-accent) 13%,transparent);color:var(--ai-accent)}
+.services-tool.ai .services-tool-copy em{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:1px 6px;border-radius:7px;border:1px solid color-mix(in srgb,var(--ai-accent) 29%,transparent);background:color-mix(in srgb,var(--ai-accent) 11%,transparent);color:var(--ai-accent);font-size:9px;font-weight:750;line-height:1.5}
+.services-tool.ai .services-tool-copy em:before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.password-panel .svc-panel-badge{color:var(--password-accent)}
+.svc-password-output{min-width:0;padding:10px;border-radius:17px;border:1px solid color-mix(in srgb,var(--password-accent) 25%,var(--svc-line));background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--password-accent) 10%,transparent),transparent 72%),var(--svc-surface-2)}
+.svc-password-output-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;color:var(--svc-muted);font-size:11px;font-weight:750;line-height:1.4}
+#passwordCharCount{font-size:10px;font-weight:650;white-space:nowrap}
+.svc-password-field{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:6px;min-width:0}
+#passwordValue,#passwordMasked{width:100%;min-width:0;min-height:64px;height:64px;padding:7px 8px;border:1px solid var(--svc-line);border-radius:11px;background:var(--svc-surface);color:var(--svc-ink);outline:none;font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:16px;font-weight:700;line-height:1.4;text-align:left;direction:ltr;caret-color:var(--password-accent);font-variant-numeric:tabular-nums;letter-spacing:.2px;overflow-wrap:anywhere;word-break:break-all;white-space:pre-wrap;resize:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--password-accent) 35%,transparent) transparent}
+#passwordValue:focus-visible,#passwordMasked:focus-visible{border-color:color-mix(in srgb,var(--password-accent) 58%,var(--svc-line));outline:1px solid var(--password-accent);outline-offset:1px}
+#passwordMasked{letter-spacing:2px}
+#passwordVisibility{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--svc-line);border-radius:11px;background:var(--svc-surface);color:var(--svc-muted);transition:color .18s,border-color .18s,transform .18s}
+#passwordVisibility .ic{width:20px;height:20px;stroke-width:1.8}
+#passwordVisibility:hover{color:var(--password-accent);border-color:color-mix(in srgb,var(--password-accent) 50%,var(--svc-line))}
+#passwordVisibility:active{transform:scale(.93)}
+#passwordVisibility:disabled{opacity:.45;cursor:not-allowed}
+.svc-password-strength{--strength-color:var(--svc-muted);margin-top:9px;min-width:0}
+.svc-password-strength[data-level="weak"]{--strength-color:var(--password-weak)}.svc-password-strength[data-level="medium"]{--strength-color:var(--password-medium)}.svc-password-strength[data-level="strong"]{--strength-color:var(--password-strong)}.svc-password-strength[data-level="excellent"]{--strength-color:var(--password-excellent)}
+.svc-password-strength-top{display:flex;justify-content:space-between;gap:6px;align-items:center;color:var(--svc-muted);font-size:10px;line-height:1.4;white-space:nowrap}
+#passwordStrengthText{color:var(--strength-color);font-weight:850}
+.svc-password-bars{display:flex;gap:4px;margin-top:5px;direction:rtl}
+.svc-password-bars i{flex:1;min-width:0;height:4px;border-radius:8px;background:var(--svc-line);transition:background .18s}
+.svc-password-bars i.on{background:var(--strength-color);box-shadow:0 0 8px color-mix(in srgb,var(--strength-color) 25%,transparent)}
+.svc-password-advice{margin:6px 0 0;color:var(--svc-muted);font-size:10px;line-height:1.6;min-height:15px}
+.svc-password-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.svc-password-actions .svc-primary,.svc-password-actions .svc-secondary{width:100%;min-width:0;min-height:44px;margin:0;font-size:11px;gap:5px}
+.svc-password-actions .svc-primary{background:linear-gradient(135deg,var(--password-button-start),var(--password-button-end));color:var(--password-button-ink);border-color:transparent;box-shadow:0 7px 17px color-mix(in srgb,var(--password-accent) 23%,transparent),inset 0 1px 0 rgba(255,255,255,.23)}
+.svc-password-actions .svc-primary:hover{box-shadow:0 9px 22px color-mix(in srgb,var(--password-accent) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
+.svc-password-actions .svc-secondary{color:var(--password-accent);border-color:color-mix(in srgb,var(--password-accent) 30%,var(--svc-line));background:color-mix(in srgb,var(--password-accent) 8%,var(--svc-surface-2))}
+.svc-password-actions .svc-secondary:hover{border-color:color-mix(in srgb,var(--password-accent) 56%,var(--svc-line))}
+.svc-password-actions .svc-secondary.is-copied{color:var(--password-strong);border-color:color-mix(in srgb,var(--password-strong) 48%,var(--svc-line));background:color-mix(in srgb,var(--password-strong) 10%,var(--svc-surface-2))}
+.svc-password-actions button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.svc-password-status{min-height:15px;margin-top:5px;color:var(--svc-muted);font-size:10px;line-height:1.5}
+.svc-password-status.success{color:var(--password-strong)}.svc-password-status.error{color:var(--password-weak)}
+.password-settings .svc-section-title{margin:0 0 10px}.password-settings .svc-section-title h3{color:var(--svc-ink)}.password-settings .svc-section-title h3 .ic{color:var(--password-accent)}.password-settings .svc-section-title>span{color:var(--svc-muted);font-size:10px;white-space:nowrap}
+.svc-password-length{display:flex;justify-content:space-between;align-items:center;gap:7px;color:var(--svc-ink);font-size:12px;font-weight:750}
+.svc-password-length>div{display:flex;align-items:center;gap:5px;color:var(--svc-muted);font-size:10px;font-weight:600}
+#passwordLengthNumber{width:53px;height:36px;min-width:0;border:1px solid color-mix(in srgb,var(--password-accent) 35%,var(--svc-line));border-radius:9px;background:var(--svc-surface-2);color:var(--password-accent);font-size:14px;font-weight:850;text-align:center;direction:ltr;font-variant-numeric:tabular-nums;outline:none}
+#passwordLengthNumber:focus-visible{outline:1px solid var(--password-accent);outline-offset:1px}
+#passwordLengthNumber[aria-invalid="true"]{border-color:var(--password-weak);color:var(--password-weak)}
+#passwordLength{display:block;width:100%;height:34px;margin:2px 0 0;padding:0;accent-color:var(--password-accent);cursor:pointer;direction:ltr;outline:none}
+#passwordLength:focus-visible{outline:1px solid var(--password-accent);outline-offset:2px;border-radius:8px}
+.svc-password-presets{display:flex;align-items:center;gap:6px;margin-top:1px;color:var(--svc-muted);font-size:10px}
+.svc-password-presets>div{display:flex;gap:5px;flex:1;min-width:0}
+.svc-password-presets button{flex:1;min-width:0;min-height:36px;border:1px solid var(--svc-line);border-radius:9px;background:var(--svc-surface-2);color:var(--svc-muted);font-size:11px;font-weight:750;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.svc-password-presets button:hover{border-color:color-mix(in srgb,var(--password-accent) 42%,var(--svc-line));color:var(--password-accent)}
+.svc-password-presets button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--password-accent) 52%,var(--svc-line));background:color-mix(in srgb,var(--password-accent) 11%,var(--svc-surface-2));color:var(--password-accent)}
+.svc-password-presets button:active{transform:scale(.94)}
+.svc-password-hint{margin:6px 0 10px;color:var(--svc-muted);font-size:10px;line-height:1.6}
+.svc-password-groups{border:0;padding:0;margin:0;min-width:0}
+.svc-password-groups legend{padding:0;margin-bottom:6px;color:var(--svc-ink);font-size:11px;font-weight:750}
+.svc-password-groups>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+.svc-password-option{min-width:0;min-height:48px;padding:5px 7px;display:flex;gap:6px;align-items:center;border:1px solid var(--svc-line);border-radius:11px;background:var(--svc-surface-2);color:var(--svc-ink);cursor:pointer;transition:background .18s,border-color .18s}
+.svc-password-option:hover,.svc-password-option.is-on{border-color:color-mix(in srgb,var(--password-accent) 34%,var(--svc-line))}.svc-password-option.is-on{background:color-mix(in srgb,var(--password-accent) 7%,var(--svc-surface-2))}
+.svc-password-option>span{display:flex;flex:1;min-width:0;justify-content:space-between;align-items:center;gap:3px;font-size:11px;font-weight:750;white-space:nowrap}
+.svc-password-option small{color:var(--svc-muted);font-size:10px;font-weight:600;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.svc-password-option input,.svc-password-exclude input{appearance:none;width:18px;height:18px;flex:none;margin:0;border:1px solid color-mix(in srgb,var(--svc-muted) 65%,var(--svc-line));border-radius:5px;background:var(--svc-surface);display:grid;place-content:center;cursor:pointer;transition:background .18s,border-color .18s}
+.svc-password-option input:checked,.svc-password-exclude input:checked{background:var(--password-accent);border-color:var(--password-accent)}
+.svc-password-option input:checked:after,.svc-password-exclude input:checked:after{content:'';width:8px;height:4px;border-left:2px solid var(--svc-surface);border-bottom:2px solid var(--svc-surface);transform:translateY(-1px) rotate(-45deg)}
+.svc-password-exclude{display:flex;gap:6px;align-items:center;min-height:44px;margin-top:8px;padding:4px 2px;color:var(--svc-ink);cursor:pointer;font-size:11px;font-weight:750}
+.svc-password-exclude>span{display:flex;flex:1;min-width:0;justify-content:space-between;gap:5px;align-items:center;flex-wrap:wrap}
+.svc-password-exclude small{color:var(--svc-muted);font-size:10px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;white-space:nowrap}
+.password-settings .svc-helper{margin-top:4px}
+.ai-panel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:25px 17px 18px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--svc-accent-2) 14%,transparent),transparent 62%),var(--svc-surface);border-color:color-mix(in srgb,var(--svc-accent-2) 28%,var(--svc-line))}
+.svc-ai-art{position:relative;isolation:isolate;width:136px;height:122px;display:grid;place-items:center;margin:0 0 2px}
+.svc-ai-orbit{position:absolute;width:105px;height:105px;border-radius:50%;border:1px solid color-mix(in srgb,var(--svc-accent-2) 28%,transparent);transform:rotate(-24deg) scaleY(.75);pointer-events:none}
+.svc-ai-orbit.second{width:123px;height:123px;transform:rotate(28deg) scaleY(.75);opacity:.55}
+.svc-ai-core{display:grid;place-items:center;width:68px;height:68px;border-radius:23px;border:1px solid color-mix(in srgb,var(--svc-accent-2) 47%,transparent);color:var(--svc-accent-2);background:linear-gradient(145deg,color-mix(in srgb,var(--svc-accent-2) 21%,var(--svc-surface)),var(--svc-surface-2));box-shadow:0 14px 35px color-mix(in srgb,var(--svc-accent-2) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.10);transform:rotate(-8deg)}
+.svc-ai-core .ic{width:37px;height:37px;stroke-width:1.65;transform:rotate(8deg)}
+.svc-ai-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--svc-accent-2);box-shadow:0 0 12px color-mix(in srgb,var(--svc-accent-2) 55%,transparent);pointer-events:none}.svc-ai-dot.one{top:21px;left:17px}.svc-ai-dot.two{right:15px;bottom:20px;width:5px;height:5px;background:var(--svc-accent)}
+.svc-ai-status{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ai-accent) 35%,transparent);background:color-mix(in srgb,var(--ai-accent) 11%,transparent);color:var(--ai-accent);font-size:11px;font-weight:850;white-space:nowrap}
+.svc-ai-status i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.ai-panel h3{margin:2px 0 0;color:var(--svc-ink);font-size:20px;font-weight:850;line-height:1.4}
+.ai-panel p{margin:0;color:var(--svc-muted);font-size:12px;line-height:1.9;max-width:310px}
+.ai-panel .svc-secondary{margin-top:8px;max-width:240px}
+@media(max-width:360px){.svc-password-output{padding:8px}.svc-password-field{grid-template-columns:minmax(0,1fr) 38px;gap:5px}#passwordVisibility{width:38px;height:38px}#passwordValue,#passwordMasked{font-size:14px;padding:6px;height:64px}.svc-password-option{padding:5px;gap:4px}.svc-password-option>span{font-size:9px}.svc-password-option small{font-size:8px}.svc-password-exclude{font-size:9px}.svc-password-exclude small{font-size:8px}.svc-password-actions .svc-primary,.svc-password-actions .svc-secondary{font-size:10px}.ai-panel{padding:20px 12px 15px}.svc-ai-art{width:122px;height:112px}}
+@media(min-width:361px) and (max-width:600px){#vServices .services-card{min-height:128px;padding:16px 15px}#vServices .services-tools{gap:8px}#vServices .services-tool{min-height:70px;padding:8px 10px;gap:9px}#vServices .services-tool-icon{width:44px;height:44px;border-radius:14px}#vServices .services-tool-icon .ic{width:23px;height:23px}}
+@media(max-width:600px){#passwordLengthNumber{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#vServices .svc-password-bars i,#vServices .svc-password-option,#vServices .svc-password-presets button{transition:none}}
