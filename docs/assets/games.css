@@ -1,14 +1,22 @@
 /* Astra game hub additions. All controls stay inside the messenger viewport. */
-#vGame{position:relative}
+#vGame{position:relative;animation:none}
+#vGame .game-root,#vGame .g-screen{animation:none}
+#vGame .g-chess-info{width:100%;padding:9px 11px;display:flex;justify-content:space-between;gap:8px;color:#9ba5b4;font-size:10px}
+#vGame .g-square-content{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1}
+#vGame .g-square[aria-disabled="true"]{cursor:default}
+#vGame .g-square.piece-moved .g-piece{animation:chessPieceMove .2s ease-out}
+@keyframes chessPieceMove{from{transform:scale(.84)}to{transform:scale(1)}}
 #vGame .g-cards{grid-template-columns:1fr;gap:10px}
 #vGame .g-card:not(.scores){isolation:isolate;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;min-height:139px;padding:14px 16px 14px 12px;border-radius:22px;border:1px solid rgba(165,180,252,.19);background:#0e111b;box-shadow:0 15px 35px -27px rgba(0,0,0,.9);gap:0;touch-action:manipulation}
 #vGame .g-card:not(.scores):before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(270deg,#10131e 0%,rgba(16,19,30,.97) 13%,rgba(16,19,30,.88) 29%,rgba(16,19,30,.43) 48%,rgba(16,19,30,.04) 73%)}
 #vGame .g-card:not(.scores):after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(8,11,18,.28),transparent 34%);border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-#vGame .g-card.chess{--game-accent:#a5b4fc}#vGame .g-card.quiz{--game-accent:#5eead4}#vGame .g-card.dooz{--game-accent:#fda4af}#vGame .g-card.words{--game-accent:#7dd3fc}
+#vGame .g-card.chess{--game-accent:#a5b4fc}#vGame .g-card.backgammon{--game-accent:#f4bd72}#vGame .g-card.quiz{--game-accent:#5eead4}#vGame .g-card.dooz{--game-accent:#fda4af}#vGame .g-card.words{--game-accent:#7dd3fc}
 #vGame .g-card:not(.scores):hover{border-color:color-mix(in srgb,var(--game-accent) 50%,rgba(165,180,252,.19));box-shadow:0 17px 36px -25px rgba(0,0,0,.95)}
 #vGame .g-card:not(.scores):focus-visible{outline:2px solid var(--game-accent);outline-offset:2px}
 #vGame .g-card-art{position:absolute;left:0;top:0;width:78%;height:100%;object-fit:cover;object-position:45% 53%;z-index:0;pointer-events:none;transition:transform .35s cubic-bezier(.22,1,.36,1)}
 #vGame .g-card.chess .g-card-art{object-fit:contain;object-position:left center}
+#vGame .g-card.backgammon .g-card-art{object-position:43% 53%}
+#vGame .g-card.backgammon .g-tag{color:#f6d48c;background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.22)}
 #vGame .g-card:not(.scores):hover .g-card-art{transform:scale(1.035)}
 #vGame .g-card-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:57%;min-width:0;text-align:right;pointer-events:none}
 #vGame .g-card-copy b{color:#f4f6fc;font-size:15px;font-weight:850;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.8)}
