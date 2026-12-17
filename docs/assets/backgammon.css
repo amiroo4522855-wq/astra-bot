@@ -1,0 +1,128 @@
+/* Backgammon: locally rendered walnut board, ivory/onyx checkers and physical dice. */
+#vGame .bg-root,#vGame .bg-setup{--bg-amber:#f4bd72;--bg-cyan:#70e2df;--bg-muted:#9caab8;--bg-line:rgba(255,224,170,.15);min-width:0;animation:none}
+#vGame .bg-setup-hero{position:relative;isolation:isolate;overflow:hidden;min-height:135px;border-radius:21px;border:1px solid rgba(244,189,114,.23);background:#151116;display:flex;align-items:center;padding:13px 15px;margin-bottom:7px;box-shadow:0 18px 35px -28px #000}
+#vGame .bg-setup-hero img{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:43% 52%;z-index:-2}
+#vGame .bg-setup-hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#151116 0%,rgba(21,17,22,.96) 19%,rgba(21,17,22,.71) 40%,rgba(21,17,22,.05) 76%)}
+#vGame .bg-setup-hero div{width:62%;position:relative;z-index:1}
+#vGame .bg-setup-hero div>span{font-size:9px;color:#f4bd72;font-weight:780;letter-spacing:.15px}
+#vGame .bg-setup-hero h3{font-size:18px;margin:3px 0;color:#fff1df;line-height:1.3}
+#vGame .bg-setup-hero p{font-size:10.5px;color:#c8b6a6;line-height:1.8;margin:0}
+#vGame .bg-setup .g-modes button.sel{color:#ffe3b3;background:rgba(244,189,114,.13);border-color:rgba(244,189,114,.5)}
+#vGame .bg-setup .g-level.sel{border-color:rgba(244,189,114,.53);background:rgba(244,189,114,.09);box-shadow:0 0 0 2px rgba(244,189,114,.06)}
+#vGame .bg-setup .g-level.sel .g-round{background:#f4bd72;border-color:#f4bd72;color:#1b1411}
+#vGame .bg-setup .g-level .g-level-mark{color:#f4bd72}
+#vGame .bg-setup-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;color:#9caab8;font-size:10px}
+#vGame .bg-sound{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;min-width:82px;padding:5px 8px;border-radius:11px;border:1px solid rgba(244,189,114,.22);background:rgba(244,189,114,.07);color:#f4c98b;font-size:10px;font-weight:750;white-space:nowrap;touch-action:manipulation}
+#vGame .bg-sound .ic{width:15px;height:15px;flex:none;stroke-width:2}
+#vGame .bg-sound[aria-pressed="false"]{color:#9caab8;border-color:rgba(255,255,255,.11);background:rgba(255,255,255,.035)}
+#vGame .bg-sound:focus-visible,#vGame .bg-point:focus-visible,#vGame .bg-bar button:focus-visible,#vGame .bg-trays button:focus-visible,#vGame .bg-dice:focus-visible,#vGame .bg-moves button:focus-visible{outline:2px solid #70e2df;outline-offset:2px;z-index:5}
+#vGame .bg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+#vGame .bg-players{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+#vGame .bg-player{display:flex;align-items:center;gap:6px;min-width:0;flex:1;padding:6px 7px;border-radius:11px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);color:#aeb8c6;transition:border-color .18s,background .18s}
+#vGame .bg-player.active{border-color:rgba(244,189,114,.48);background:rgba(244,189,114,.08);color:#ffead0}
+#vGame .bg-player i{width:16px;height:16px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:radial-gradient(circle at 36% 28%,#fff9e8 4%,#e1c595 41%,#967149 88%);box-shadow:0 2px 4px #0009}
+#vGame .bg-player[data-bg-player="b"] i{border-color:#68717e;background:radial-gradient(circle at 34% 27%,#657183 3%,#2a3546 35%,#111722 82%)}
+#vGame .bg-player span{min-width:0;display:block;line-height:1.2}
+#vGame .bg-player b{display:block;font-size:10.3px;font-weight:810;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vGame .bg-player small{display:block;font-size:8.5px;color:#8f9baa;margin-top:3px;white-space:nowrap}
+#vGame .bg-status{display:flex;align-items:center;gap:7px;width:100%;min-height:39px;padding:8px 10px;margin-bottom:8px;border-radius:12px;border:1px solid rgba(112,226,223,.19);background:rgba(112,226,223,.065);color:#d8f5f3;font-size:10.5px;font-weight:710;line-height:1.65}
+#vGame .bg-status i{width:7px;height:7px;border-radius:50%;background:#70e2df;box-shadow:0 0 8px rgba(112,226,223,.65);flex:none}
+#vGame .bg-table{width:min(100%,530px);margin:0 auto;direction:ltr}
+#vGame .bg-board{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) clamp(21px,6vw,31px) repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:0;width:100%;aspect-ratio:1.12;padding:9px;border:6px solid #261a17;border-radius:19px;background:repeating-linear-gradient(92deg,rgba(244,189,114,.045) 0 1px,transparent 1px 7px),linear-gradient(110deg,#30201b,#160f10 48%,#33201a);box-shadow:0 15px 38px -20px #000,0 0 0 1px #79543a,inset 0 0 0 2px #593b2b,inset 0 0 14px #000b;touch-action:manipulation}
+#vGame .bg-board:before{content:'';position:absolute;inset:3px;border:1px solid rgba(244,189,114,.27);border-radius:13px;pointer-events:none;z-index:4}
+#vGame .bg-board:after{content:'';position:absolute;left:6px;right:6px;top:50%;height:1px;background:rgba(244,189,114,.15);pointer-events:none;z-index:2}
+#vGame .bg-point{position:relative;display:block;min-width:0;min-height:0;width:100%;height:100%;padding:0;border:0;background:transparent;touch-action:manipulation;cursor:pointer;overflow:visible;isolation:isolate;direction:ltr}
+#vGame .bg-triangle{position:absolute;left:4%;width:92%;height:87%;top:0;z-index:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(100deg,#a96843,#edb778 49%,#a5663f);filter:drop-shadow(0 2px 1px #0009);pointer-events:none}
+#vGame .bg-point.dark .bg-triangle{background:linear-gradient(100deg,#1b1b22,#3c3b3e 48%,#1c1d23)}
+#vGame .bg-point.bottom .bg-triangle{top:auto;bottom:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#vGame .bg-point:before{content:'';position:absolute;inset:0;z-index:1;border-radius:7px;pointer-events:none;transition:box-shadow .15s,background .15s}
+#vGame .bg-point.source:before{box-shadow:inset 0 0 0 1px rgba(112,226,223,.24)}
+#vGame .bg-point.source:hover:before{background:rgba(112,226,223,.10)}
+#vGame .bg-point.selected:before{box-shadow:inset 0 0 0 2px #70e2df;background:rgba(112,226,223,.13)}
+#vGame .bg-point.last:before{box-shadow:inset 0 0 0 1px rgba(244,189,114,.45)}
+#vGame .bg-point.target:before{box-shadow:inset 0 0 0 2px #70e2df;background:rgba(112,226,223,.19)}
+#vGame .bg-point.target.hit:before{box-shadow:inset 0 0 0 2px #fda4af;background:rgba(251,113,133,.22)}
+#vGame .bg-target{position:absolute;top:50%;left:50%;width:clamp(8px,2vw,13px);height:clamp(8px,2vw,13px);border-radius:50%;transform:translate(-50%,-50%);background:#70e2df;box-shadow:0 0 8px #70e2df;z-index:4;opacity:0;pointer-events:none}
+#vGame .bg-point.target .bg-target{opacity:.95}
+#vGame .bg-point.target.hit .bg-target{background:#fda4af;box-shadow:0 0 8px #fda4af}
+#vGame .bg-point-number{position:absolute;bottom:3px;left:0;right:0;z-index:4;text-align:center;color:#f5ddba;font-size:clamp(7px,2vw,10px);font-weight:750;text-shadow:0 1px 3px #000;pointer-events:none}
+#vGame .bg-point.bottom .bg-point-number{top:3px;bottom:auto}
+#vGame .bg-checkers{position:absolute;left:0;right:0;top:3px;bottom:auto;height:100%;pointer-events:none;z-index:3;display:block}
+#vGame .bg-point.bottom .bg-checkers{top:auto;bottom:3px}
+#vGame .bg-checker{position:absolute;display:block;left:50%;width:clamp(17px,5.3vw,29px);height:clamp(17px,5.3vw,29px);border-radius:50%;transform:translateX(-50%);top:calc(var(--i,0) * clamp(13px,3.8vw,23px));border:1px solid #f5d8a4;background:radial-gradient(circle at 35% 27%,#fff9e8 2%,#f3dfaa 28%,#d2a96e 64%,#885c36 93%);box-shadow:0 2px 3px #000b,inset 0 0 0 1px #fff5d563,inset 0 -3px 4px rgba(76,45,22,.36);pointer-events:none}
+#vGame .bg-checker:after{content:'';position:absolute;inset:17%;border-radius:50%;border:1px solid rgba(118,78,38,.30);box-shadow:0 1px 1px rgba(255,255,255,.27)}
+#vGame .bg-checker.b{border-color:#778190;background:radial-gradient(circle at 34% 26%,#7b8799 2%,#465266 26%,#263247 64%,#0d1420 93%);box-shadow:0 2px 3px #000b,inset 0 0 0 1px #c6d2e044,inset 0 -3px 4px #070b13b0}
+#vGame .bg-checker.b:after{border-color:rgba(9,15,25,.7);box-shadow:0 1px 1px rgba(190,204,221,.24)}
+#vGame .bg-point.bottom .bg-checker{top:auto;bottom:calc(var(--i,0) * clamp(13px,3.8vw,23px))}
+#vGame .bg-checker-count{position:absolute;left:50%;top:3px;transform:translateX(-50%);min-width:13px;height:13px;display:grid;place-items:center;padding:0 2px;border-radius:8px;color:#261d13;background:#f4d69c;font-size:8px;font-weight:900;line-height:1;box-shadow:0 1px 3px #000a;z-index:5}
+#vGame .bg-checker-count.b{color:#eef4ff;background:#344356}
+#vGame .bg-point.bottom .bg-checker-count{top:auto;bottom:3px}
+#vGame .bg-bar{grid-row:1/3;grid-column:7;position:relative;z-index:3;display:flex;flex-direction:column;justify-content:space-between;align-items:center;border-left:1px solid rgba(244,189,114,.23);border-right:1px solid rgba(244,189,114,.23);background:repeating-linear-gradient(0deg,rgba(244,189,114,.05) 0 1px,transparent 1px 6px),linear-gradient(90deg,#211714,#412a21 47%,#1b1211);box-shadow:inset 1px 0 3px #0009,inset -1px 0 3px #0009}
+#vGame .bg-bar button{position:relative;display:block;width:100%;height:42%;border:0;background:transparent;padding:0;touch-action:manipulation}
+#vGame .bg-bar button.source{box-shadow:inset 0 0 0 1px #70e2df;border-radius:5px}
+#vGame .bg-bar button.selected{box-shadow:inset 0 0 0 2px #70e2df;background:rgba(112,226,223,.13);border-radius:5px}
+#vGame .bg-bar button b{position:absolute;left:0;right:0;top:6px;color:#fff5df;font-size:8px;z-index:3;text-shadow:0 1px 3px #000}
+#vGame .bg-bar button[data-bg-bar="w"] b{top:auto;bottom:6px}
+#vGame .bg-bar-stack{position:absolute;inset:0;display:block;pointer-events:none}
+#vGame .bg-bar .bg-checker{top:8px;width:clamp(15px,4.8vw,26px);height:clamp(15px,4.8vw,26px)}
+#vGame .bg-bar button[data-bg-bar="w"] .bg-checker{top:auto;bottom:8px}
+#vGame .bg-bar-mark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#e5aa66;opacity:.75;pointer-events:none}
+#vGame .bg-bar-mark .ic{width:clamp(13px,4vw,20px);height:clamp(13px,4vw,20px);stroke-width:1.5}
+#vGame .bg-trays{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+#vGame .bg-trays button{display:flex;align-items:center;gap:5px;min-width:0;min-height:33px;padding:5px 7px;border-radius:10px;border:1px solid rgba(244,189,114,.20);background:rgba(244,189,114,.055);color:#c8b7a3;text-align:right;font-size:9px;touch-action:manipulation}
+#vGame .bg-trays button i{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid #eed29d;background:radial-gradient(circle at 35% 27%,#fff9e8,#d2a96e 68%,#885c36)}
+#vGame .bg-trays button[data-bg-off="b"] i{border-color:#778190;background:radial-gradient(circle at 35% 27%,#7b8799,#263247 68%,#0d1420)}
+#vGame .bg-trays button b{margin-inline-start:auto;color:#ffdfab;font-size:9px;white-space:nowrap}
+#vGame .bg-trays button.target{border-color:#70e2df;color:#e1fffe;background:rgba(112,226,223,.13);box-shadow:0 0 0 1px rgba(112,226,223,.3)}
+#vGame .bg-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:9px 10px;border-radius:15px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035)}
+#vGame .bg-dice-area{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#vGame .bg-dice{display:flex;align-items:center;gap:9px;flex:none;min-width:81px;height:45px;padding:0 3px;border:0;background:transparent;direction:ltr;perspective:400px;touch-action:manipulation;cursor:pointer}
+#vGame .bg-die{--half:17px;--rx:-13deg;--ry:-15deg;display:inline-block;position:relative;width:34px;height:34px;perspective:350px;flex:none;filter:drop-shadow(0 5px 5px #000a);transition:opacity .18s}
+#vGame .bg-die[data-empty="true"]{opacity:.58}
+#vGame .bg-die[data-value="2"]{--rx:-103deg;--ry:-15deg}
+#vGame .bg-die[data-value="3"]{--rx:-13deg;--ry:-105deg}
+#vGame .bg-die[data-value="4"]{--rx:-13deg;--ry:75deg}
+#vGame .bg-die[data-value="5"]{--rx:77deg;--ry:-15deg}
+#vGame .bg-die[data-value="6"]{--rx:-13deg;--ry:165deg}
+#vGame .bg-die-cube{position:absolute;inset:0;display:block;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#vGame .bg-die-face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;padding:4px;box-sizing:border-box;border-radius:6px;border:1px solid #fff3d4;background:linear-gradient(145deg,#fff8e6,#e5ca93 82%);box-shadow:inset 0 0 0 1px #b98b52,inset 0 2px 5px rgba(255,255,255,.7);backface-visibility:hidden}
+#vGame .bg-die-face i{border-radius:50%;width:100%;height:100%;display:block;background:transparent}
+#vGame .bg-die-face i.on{background:radial-gradient(circle at 34% 28%,#3e2c22,#130e0d 75%);box-shadow:0 1px 1px #fff8e8,inset 0 1px 2px #000}
+#vGame .bg-die-face.front{transform:translateZ(var(--half))}
+#vGame .bg-die-face.back{transform:rotateY(180deg) translateZ(var(--half))}
+#vGame .bg-die-face.right{transform:rotateY(90deg) translateZ(var(--half))}
+#vGame .bg-die-face.left{transform:rotateY(-90deg) translateZ(var(--half))}
+#vGame .bg-die-face.top{transform:rotateX(90deg) translateZ(var(--half))}
+#vGame .bg-die-face.bottom{transform:rotateX(-90deg) translateZ(var(--half))}
+#vGame .bg-die.used{opacity:.48}
+#vGame .bg-die-used{position:absolute;bottom:-6px;right:-3px;width:13px;height:13px;border-radius:50%;display:none;place-items:center;background:#70e2df;color:#0b2226;font-size:8px;font-weight:900;box-shadow:0 2px 4px #0008;z-index:5}
+#vGame .bg-die.used .bg-die-used,#vGame .bg-die.double .bg-die-used{display:grid}
+#vGame .bg-die-used .ic{width:9px;height:9px;stroke-width:3}
+#vGame .bg-dice.rolling .bg-die-cube{animation:bgDiceRoll .65s cubic-bezier(.18,.65,.3,1) both}
+#vGame .bg-dice.rolling .bg-die:nth-child(2) .bg-die-cube{animation-name:bgDiceRollTwo}
+@keyframes bgDiceRoll{0%{transform:translateY(-5px) rotateX(-25deg) rotateY(-25deg)}22%{transform:translateY(-14px) rotateX(125deg) rotateY(135deg)}46%{transform:translateY(1px) rotateX(265deg) rotateY(270deg)}68%{transform:translateY(-5px) rotateX(355deg) rotateY(340deg)}85%{transform:translateY(1px) rotateX(355deg) rotateY(350deg)}100%{transform:translateY(0) rotateX(var(--rx)) rotateY(var(--ry))}}
+@keyframes bgDiceRollTwo{0%{transform:translateY(-5px) rotateX(-35deg) rotateY(25deg)}22%{transform:translateY(-12px) rotateX(160deg) rotateY(-125deg)}46%{transform:translateY(1px) rotateX(295deg) rotateY(-270deg)}68%{transform:translateY(-4px) rotateX(360deg) rotateY(-335deg)}85%{transform:translateY(1px) rotateX(365deg) rotateY(-350deg)}100%{transform:translateY(0) rotateX(var(--rx)) rotateY(var(--ry))}}
+#vGame .bg-dice-info{min-width:0;line-height:1.3}
+#vGame .bg-dice-info b{display:block;color:#ffe3b3;font-size:10.2px;font-weight:810;white-space:nowrap}
+#vGame .bg-dice-info span{display:block;margin-top:4px;color:#9caab8;font-size:8.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vGame .bg-roll{width:auto;min-width:87px;min-height:38px;padding:6px 9px;border-radius:11px;font-size:10px;flex:none;background:linear-gradient(135deg,#e5a75c,#a96937);border-color:#f4bd7280;color:#1c120d;box-shadow:0 8px 18px -13px #e5a75c}
+#vGame .bg-roll .ic{width:15px;height:15px;stroke-width:2.1}
+#vGame .bg-hint{min-height:28px;margin-top:7px;color:#9caab8;font-size:9.7px;line-height:1.7;text-align:center}
+#vGame .bg-moves{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:1px 0 7px;direction:rtl}
+#vGame .bg-moves button{display:inline-flex;align-items:center;gap:4px;min-height:29px;padding:4px 6px;border-radius:9px;border:1px solid rgba(112,226,223,.28);background:rgba(112,226,223,.08);color:#d8f5f3;font-size:9px;touch-action:manipulation}
+#vGame .bg-moves button .ic{width:11px;height:11px;stroke-width:2}
+#vGame .bg-moves button b{display:grid;place-items:center;width:15px;height:15px;border-radius:5px;background:#70e2df;color:#0b2226;font-size:9px;font-weight:850}
+#vGame .bg-actions{display:flex;gap:6px;margin-top:2px}
+#vGame .bg-actions>button{flex:1;min-width:0;min-height:35px;padding:6px 5px;font-size:9.5px;border-radius:11px;white-space:nowrap}
+#vGame .bg-actions .ic{width:13px;height:13px;stroke-width:2}
+#vGame .bg-rules{margin-top:10px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(255,255,255,.025);color:#9caab8;font-size:10px;line-height:1.8}
+#vGame .bg-rules summary{display:flex;align-items:center;gap:6px;min-height:36px;padding:7px 9px;list-style:none;color:#d3dce7;font-weight:750;cursor:pointer}
+#vGame .bg-rules summary::-webkit-details-marker{display:none}
+#vGame .bg-rules summary .ic{width:14px;height:14px;color:#f4bd72}
+#vGame .bg-rules summary .bg-chevron{margin-inline-start:auto;width:12px;height:12px;transition:transform .18s}
+#vGame .bg-rules[open] summary .bg-chevron{transform:rotate(180deg)}
+#vGame .bg-rules div{padding:0 10px 8px}
+#vGame .bg-rules p{margin:4px 0}
+@media(min-width:480px){#vGame .bg-setup-hero{min-height:155px}#vGame .bg-setup-hero img{width:67%}#vGame .bg-board{padding:12px;border-width:8px}#vGame .bg-status{font-size:11.5px}#vGame .bg-player b{font-size:11px}#vGame .bg-player small{font-size:9px}#vGame .bg-controls{padding:10px 13px}#vGame .bg-roll{min-width:110px;font-size:11px}#vGame .bg-dice-info b{font-size:11px}#vGame .bg-dice-info span{font-size:9px}#vGame .bg-hint{font-size:10.5px}#vGame .bg-actions>button{font-size:10.5px}}
+@media(max-width:360px){#vGame .bg-root .g-screen-head{margin-bottom:8px}#vGame .bg-top{margin-bottom:6px}#vGame .bg-status{margin-bottom:6px}#vGame .bg-board{padding:6px;border-width:5px;border-radius:15px;aspect-ratio:1.2}#vGame .bg-board:before{inset:2px;border-radius:10px}#vGame .bg-player{padding:5px;gap:4px}#vGame .bg-player i{width:13px;height:13px}#vGame .bg-player b{font-size:9px}#vGame .bg-player small{font-size:7.8px}#vGame .bg-sound{min-width:69px;font-size:9px;padding:4px 6px;gap:4px}#vGame .bg-sound .ic{width:13px;height:13px}#vGame .bg-status{font-size:9.6px;padding:7px 8px}#vGame .bg-controls{gap:6px;padding:7px 6px;margin-top:7px}#vGame .bg-dice-area{gap:5px}#vGame .bg-dice{min-width:72px;gap:7px}#vGame .bg-die{width:30px;height:30px;--half:15px}#vGame .bg-die-face{gap:1px;padding:4px}#vGame .bg-dice-info b{font-size:9px}#vGame .bg-dice-info span{font-size:8px}#vGame .bg-roll{min-width:74px;font-size:9px;padding:5px 6px}#vGame .bg-roll .ic{width:13px;height:13px}#vGame .bg-hint{font-size:9px;min-height:22px;margin-top:5px}#vGame .bg-actions>button{font-size:8.8px}}
+@media(prefers-reduced-motion:reduce){#vGame .bg-dice.rolling .bg-die-cube{animation:none!important}#vGame .bg-die-cube{transition:none!important}}

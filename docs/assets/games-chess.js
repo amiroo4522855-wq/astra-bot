@@ -69,6 +69,7 @@ function chessAiPick(pos,level){
   CHESS_SEARCH_NODES=0;let local=-Infinity,options=[];try{for(const m of chessOrder(pos,chessShuffle(moves))){const score=-chessSearch(chessApply(pos,m),depth-1,-32000,32000);if(score>local){local=score;options=[m]}else if(score===local)options.push(m)}if(local>best||options.length){best=local;chosen=options[Math.random()*options.length|0]}}catch(e){if(e!==CHESS_ABORT)throw e;break}
  }
  return chosen}
+function chessQuickPick(pos,level){const moves=chessLegal(pos);if(!moves.length)return null;if(level==='easy')return moves[Math.random()*moves.length|0];let best=null,score=-Infinity;for(const m of chessOrder(pos,moves).slice(0,10)){const next=chessApply(pos,m),value=chessEval(next,pos.turn)+(m.promo?chessValue(m.promo):0)+(chessInCheck(next,next.turn)?45:0);if(value>score){score=value;best=m}}return best||moves[0]}
 
-if(typeof module==='object'&&module.exports)module.exports={chessParseSquare,chessSquareName,chessParseFen,chessInitial,chessColor,chessInside,chessIsAttacked,chessInCheck,chessPushPawn,chessPseudo,chessApply,chessLegal,chessHash,chessInsufficient,chessOutcome,chessValue,chessEval,chessOrder,chessSearch,chessAiPick};
+if(typeof module==='object'&&module.exports)module.exports={chessParseSquare,chessSquareName,chessParseFen,chessInitial,chessColor,chessInside,chessIsAttacked,chessInCheck,chessPushPawn,chessPseudo,chessApply,chessLegal,chessHash,chessInsufficient,chessOutcome,chessValue,chessEval,chessOrder,chessSearch,chessAiPick,chessQuickPick};
 if(typeof document==='undefined'&&typeof self!=='undefined')self.onmessage=event=>{const data=event.data||{};try{const move=chessAiPick(data.pos,data.level);self.postMessage({id:data.id,move})}catch(error){self.postMessage({id:data.id,error:String(error)})}};
