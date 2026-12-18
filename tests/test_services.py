@@ -10,11 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestMessengerServices(unittest.TestCase):
-    def test_calculator_notes_username_distance_password_and_ai(self):
+    def test_calculator_notes_username_distance_password_ai_and_mine(self):
         node = shutil.which('node')
         if not node:
             self.skipTest('Node.js is needed to execute the standalone services tests')
-        result = subprocess.run([node, '--test', 'tests/services.test.js', 'tests/service-tools.test.js'], cwd=ROOT,
+        result = subprocess.run([node, '--test', 'tests/services.test.js', 'tests/service-tools.test.js', 'tests/mine-souls.test.js'], cwd=ROOT,
                                 text=True, capture_output=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 

@@ -475,7 +475,7 @@
         '</p></div><span class="svc-tool-icon ' +
         name +
         '" aria-hidden="true">' +
-        icon(name === 'calculator' ? 'calculator' : name === 'username' ? 'user' : name === 'distance' ? 'route' : name === 'password' ? 'key' : name === 'ai' ? 'spark' : 'note') +
+        icon(name === 'calculator' ? 'calculator' : name === 'username' ? 'user' : name === 'distance' ? 'route' : name === 'password' ? 'key' : name === 'ai' || name === 'mine' ? 'spark' : 'note') +
         '</span></div>'
       );
     }
@@ -947,6 +947,8 @@
       });
     }
     const tools = opt.tools || (typeof window !== 'undefined' && window.AstraServiceTools) || (typeof module === 'object' && module.exports ? require('./service-tools.js') : null);
+    const mineUI = opt.mineUI || (typeof window !== 'undefined' && window.AstraMineSoulsUI) || (typeof module === 'object' && module.exports ? require('./mine-souls-ui.js') : null);
+    let mineInstance = null;
     const placeBase = opt.placeBase || (tool.getAttribute && tool.getAttribute('data-place-base')) || './assets/iran-places/';
     const fetcher = opt.fetch || (typeof fetch === 'function' ? fetch.bind(typeof window !== 'undefined' ? window : globalThis) : null);
     const win = doc.defaultView || (typeof window !== 'undefined' ? window : null);
@@ -1310,14 +1312,16 @@
       placeLoadIndex().catch(()=>{});
     }
     function show(next) {
+      if (view === 'mine' && next === 'mine' && mineInstance) return;
       flushNotes();
       closeConfirm();
       if (picker) closePicker();
       if (usernameTimer) { clearTimeout(usernameTimer); usernameTimer=null; }
       if (view === 'distance' && next !== 'distance') { routeRequest++; routeBusy=false; }
       if (view === 'password' && next !== 'password') passwordClear();
+      if (view === 'mine' && next !== 'mine' && mineInstance) { mineInstance.destroy(); mineInstance = null; }
       if (next === 'editor' && !editing) next = 'notes';
-      view = ['calculator', 'notes', 'editor', 'username', 'distance', 'password', 'ai'].includes(next) ? next : 'home';
+      view = ['calculator', 'notes', 'editor', 'username', 'distance', 'password', 'ai', 'mine'].includes(next) ? next : 'home';
       if (view !== 'home' && view !== 'editor') serviceFocus = view;
       home.hidden = view !== 'home';
       tool.hidden = view === 'home';
@@ -1346,6 +1350,10 @@
         wirePassword();
       } else if (view === 'ai') {
         tool.innerHTML = aiMarkup();
+      } else if (view === 'mine') {
+        tool.innerHTML = head('ماین سولز', 'ماین کن، سول جمع کن و مسیرت را بساز.', 'mine') + '<div id="mineRoot"></div>';
+        const host = tool.querySelector('#mineRoot');
+        if (mineUI && host) mineInstance = mineUI.mount({ host, document: doc, storage, esc, fa, toast, buzz, copy, scroller, economy: opt.mineEconomy });
       } else {
         tool.innerHTML = editorMarkup(editing);
         wireEditor();
@@ -1355,7 +1363,7 @@
       if (view !== 'home') focus('[data-svc-back]');
     }
     doc.addEventListener('keydown', (e) => {
-      if (!['calculator', 'password', 'ai'].includes(view) || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!['calculator', 'password', 'ai', 'mine'].includes(view) || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       if (view !== 'calculator') {
         if (e.key === 'Escape') { e.preventDefault(); back(); }
         return;
@@ -1406,7 +1414,7 @@
         return true;
       }
       if (picker) { closePicker(); return true; }
-      if (view === 'calculator' || view === 'notes' || view === 'username' || view === 'distance' || view === 'password' || view === 'ai') {
+      if (view === 'calculator' || view === 'notes' || view === 'username' || view === 'distance' || view === 'password' || view === 'ai' || view === 'mine') {
         show('home');
         const entry = serviceFocus && home.querySelector('[data-service="' + serviceFocus + '"]');
         if (entry) { try { entry.focus(); } catch (e) {} }
