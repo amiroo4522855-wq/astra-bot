@@ -143,16 +143,16 @@ class TestMobileMenuAndProfile(unittest.TestCase):
         self.assertIn('aria-controls="vServices"', CHAT_HTML)
         self.assertIn("setAttribute('aria-current','page')", CHAT_JS)
 
-    def test_services_is_an_accessible_five_tool_hub_with_ai_under_construction(self):
+    def test_services_is_an_accessible_six_tool_hub_with_ai_under_construction(self):
         for bit in ('id="vServices"', 'id="servicesBack" data-back="1"',
                     'id="servicesTitle"', 'id="servicesHome"', 'id="servicesTool"',
                     'id="i-services"', 'id="serviceCalculator" data-service="calculator"',
                     'id="serviceNotes" data-service="notes"', 'id="serviceUsername" data-service="username"',
                     'id="serviceDistance" data-service="distance"', 'id="servicePassword" data-service="password"',
-                    'id="serviceAI" data-service="ai"', 'id="servicesConfirm"', 'id="i-eye-off"',
-                    'خدمات هوش مصنوعی', 'رمز ساز حرفه‌ای', 'aria-labelledby="servicesToolTitle"', 'aria-modal="true"'):
+                    'id="serviceAI" data-service="ai"', 'id="serviceMine" data-service="mine"', 'id="servicesConfirm"', 'id="i-eye-off"',
+                    'خدمات هوش مصنوعی', 'رمز ساز حرفه‌ای', 'ماین سولز', 'aria-labelledby="servicesToolTitle"', 'aria-modal="true"'):
             self.assertIn(bit, CHAT_HTML)
-        self.assertRegex(CHAT_HTML, r'class="services-status"[^>]*>.*?<span>۵ ابزارِ آماده</span>')
+        self.assertRegex(CHAT_HTML, r'class="services-status"[^>]*>.*?<span>۶ ابزارِ آماده</span>')
         self.assertRegex(CHAT_HTML, r'id="serviceAI" data-service="ai"[^>]*>.*?<em>در حال ساخت</em>')
         self.assertIn("services:'vServices'", CHAT_JS)
         self.assertIn("const directServices=viewParam==='services'", CHAT_JS)
@@ -160,15 +160,20 @@ class TestMobileMenuAndProfile(unittest.TestCase):
         self.assertIn("serviceUI.open(tool)", CHAT_JS)
         self.assertIn("serviceUI.back()", CHAT_JS)
         self.assertIn("['vSupport','vShop','vGame','vSet','vMe','vServices','vX'", CHAT_JS)
-        for asset in ('assets/services.css', 'assets/service-tools.js', 'assets/services.js'):
+        for asset in ('assets/services.css', 'assets/service-tools.js', 'assets/services.js',
+                      'assets/mine-souls.js', 'assets/mine-souls-ui.js', 'assets/mine-souls.css'):
             self.assertIn(asset, CHAT_HTML)
             self.assertTrue((ROOT / 'docs' / asset).is_file())
+        self.assertTrue((ROOT / 'docs/assets/mine-souls-coin.webp').is_file())
+        self.assertIn('assets/mine-souls-coin.webp', (ROOT / 'docs/assets/mine-souls-ui.js').read_text(encoding='utf-8'))
         self.assertIn('data-place-base="./assets/iran-places/"', CHAT_HTML)
         for asset in ('assets/iran-places/index.json', 'assets/iran-places/search.json.gz'):
             self.assertTrue((ROOT / 'docs' / asset).is_file())
         self.assertLess(CHAT_HTML.index('assets/service-tools.js'), CHAT_HTML.index('assets/services.js'))
         self.assertLess(CHAT_HTML.index('assets/services.js'), CHAT_HTML.index('function buildServices()'))
-        self.assertIn("['calculator','notes','username','distance','password','ai'].includes(tool)", CHAT_JS)
+        self.assertIn("['calculator','notes','username','distance','password','ai','mine'].includes(tool)", CHAT_JS)
+        self.assertLess(CHAT_HTML.index('assets/mine-souls.js'), CHAT_HTML.index('assets/mine-souls-ui.js'))
+        self.assertLess(CHAT_HTML.index('assets/mine-souls-ui.js'), CHAT_HTML.index('assets/services.js'))
 
     def test_floating_dock_and_motion_styles_are_loaded(self):
         self.assertIn('./assets/ios-ui.css', CHAT_HTML)

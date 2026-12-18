@@ -218,11 +218,15 @@ test('services are wired as accessible static entry points and direct routes', (
     'data-service="distance"',
     'data-service="password"',
     'data-service="ai"',
-    '۵ ابزارِ آماده',
+    'data-service="mine"',
+    '۶ ابزارِ آماده',
     'خدمات هوش مصنوعی',
     'رمز ساز حرفه‌ای',
     'در حال ساخت',
     'assets/service-tools.js',
+    'assets/mine-souls.js',
+    'assets/mine-souls-ui.js',
+    'assets/mine-souls.css',
     'data-place-base="./assets/iran-places/"',
     'id="servicesConfirm"',
     'aria-modal="true"',
@@ -233,9 +237,11 @@ test('services are wired as accessible static entry points and direct routes', (
   ])
     assert.ok(html.includes(bit), bit);
   assert.ok(html.indexOf('assets/services.js') < html.indexOf('function buildServices()'));
-  assert.equal((html.match(/data-service="(?:calculator|notes|username|distance|password|ai)"/g) || []).length, 6);
+  assert.equal((html.match(/data-service="(?:calculator|notes|username|distance|password|ai|mine)"/g) || []).length, 7);
   assert.match(html, /id="serviceAI" data-service="ai"[^>]*>.*?<em>در حال ساخت<\/em>/);
-  assert.ok(html.includes("['calculator','notes','username','distance','password','ai'].includes(tool)"));
+  assert.ok(html.includes("['calculator','notes','username','distance','password','ai','mine'].includes(tool)"));
+  assert.ok(html.indexOf('assets/mine-souls.js') < html.indexOf('assets/mine-souls-ui.js'));
+  assert.ok(html.indexOf('assets/mine-souls-ui.js') < html.indexOf('assets/services.js'));
 });
 
 test('password controls and AI construction state have accessible, local wiring', () => {
